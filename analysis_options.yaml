@@ -19,6 +19,8 @@ analyzer:
     # of its own; build_runner output does not.
     - "**/*.g.dart"
     - lib/l10n/app_localizations*.dart
+    - android/**
+    - ios/**
 
 linter:
   # Project-specific overrides go here. Disable a rule with `rule: false` or
