@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/shared/widgets/banner_ad_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _adInterval = 12;
 

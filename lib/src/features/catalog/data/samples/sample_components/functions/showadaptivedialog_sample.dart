@@ -1,6 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -17,26 +15,24 @@ class ShowAdaptiveDialogSample extends StatelessWidget {
   const ShowAdaptiveDialogSample({super.key});
 
   void _showAdaptiveDialog(BuildContext context) {
-    unawaited(
-      showAdaptiveDialog<void>(
-        context: context,
-        builder: (context) {
-          return AlertDialog.adaptive(
-            title: const Text('Title'),
-            content: const Text(
-              'Renders as Material on Android and Cupertino on iOS.',
+    showAdaptiveDialog<void>(
+      context: context,
+      builder: (context) {
+        return AlertDialog.adaptive(
+          title: const Text('Title'),
+          content: const Text(
+            'Renders as Material on Android and Cupertino on iOS.',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Ok'),
             ),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: const Text('Ok'),
-              ),
-            ],
-          );
-        },
-      ),
+          ],
+        );
+      },
     );
   }
 

@@ -1,5 +1,4 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/di/floating_bar_clearance_provider.dart';
 import 'package:flutter_guide/src/core/di/main_navigation_notifier_provider.dart';
@@ -12,6 +11,7 @@ import 'package:flutter_guide/src/features/catalog/presentation/screens/elements
 import 'package:flutter_guide/src/features/home/home_screen.dart';
 import 'package:flutter_guide/src/features/settings/presentation/screens/settings/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Root navigation shell hosting the app's four primary tabs.
 ///

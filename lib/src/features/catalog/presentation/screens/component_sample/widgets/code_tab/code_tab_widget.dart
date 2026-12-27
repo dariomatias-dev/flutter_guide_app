@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/di/theme_notifier_provider.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/widgets/code_tab/code_tab_controller.dart';
 import 'package:flutter_guide/src/features/code_theme_selector/presentation/providers/code_theme_view_model_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_syntax_highlighter/flutter_syntax_highlighter.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tab showing the sample's source code, lazily loaded and syntax highlighted.
 ///

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Floating pill to decrease or increase the code font size, showing the
 /// current size between the two actions.

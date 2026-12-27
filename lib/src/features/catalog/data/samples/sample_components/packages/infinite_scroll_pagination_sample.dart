@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -27,7 +27,7 @@ class _InfiniteScrollPaginationSampleState
 
   late final _controller = PagingController<int, int>(
     getNextPageKey: (state) {
-      final isLastPage = (state.keys?.length ?? 0) >= _maxPages;
+      final isLastPage = state.keys.length >= _maxPages;
 
       return isLastPage ? null : state.nextIntPageKey;
     },

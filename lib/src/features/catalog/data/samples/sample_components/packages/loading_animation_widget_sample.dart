@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 const MaterialColor _color = Colors.blue;
 const MaterialColor _leftDotColor = _color;

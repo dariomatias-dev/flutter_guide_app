@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:material_ui/material_ui.dart' hide LoadingIndicator;
 
 const _indicatorTypes = <Indicator>[
   Indicator.audioEqualizer,

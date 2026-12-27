@@ -1,10 +1,9 @@
 import 'dart:async';
-
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _UserModel {
   const _UserModel({
@@ -61,11 +60,9 @@ class _HttpSampleState extends State<HttpSample> {
       );
       final response = await http.get(url);
 
-      final results =
-          json.decode(
-                response.body,
-              )
-              as List;
+      final results = json.decode(
+        response.body,
+      ) as List;
 
       final users = <_UserModel>[];
       for (final result in results) {

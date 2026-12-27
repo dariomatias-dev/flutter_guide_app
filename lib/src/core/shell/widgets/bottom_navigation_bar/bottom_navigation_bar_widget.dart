@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/shell/widgets/bottom_navigation_bar/navigation_bar_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Edge-to-edge, translucent bottom bar wrapping the [NavigationBarWidget].
 ///

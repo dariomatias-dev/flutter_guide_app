@@ -1,7 +1,5 @@
-import 'dart:async';
-
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -18,31 +16,29 @@ class CupertinoAlertDialogSample extends StatelessWidget {
   const CupertinoAlertDialogSample({super.key});
 
   void _showAlertDialog(BuildContext context) {
-    unawaited(
-      showCupertinoDialog<void>(
-        context: context,
-        builder: (context) {
-          return CupertinoAlertDialog(
-            title: const Text('Title'),
-            content: const Text('Description'),
-            actions: <Widget>[
-              CupertinoDialogAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: const Text('Ok'),
-              ),
-              CupertinoDialogAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                isDestructiveAction: true,
-                child: const Text('Cancel'),
-              ),
-            ],
-          );
-        },
-      ),
+    showCupertinoDialog<void>(
+      context: context,
+      builder: (context) {
+        return CupertinoAlertDialog(
+          title: const Text('Title'),
+          content: const Text('Description'),
+          actions: <Widget>[
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Ok'),
+            ),
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              isDestructiveAction: true,
+              child: const Text('Cancel'),
+            ),
+          ],
+        );
+      },
     );
   }
 

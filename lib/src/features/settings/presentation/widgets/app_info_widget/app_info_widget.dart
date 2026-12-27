@@ -1,9 +1,9 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/features/settings/presentation/providers/app_version_view_model_provider.dart';
 import 'package:flutter_guide/src/features/settings/presentation/widgets/app_info_widget/source_code_button_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the app icon, name and version, plus a source code button.
 class AppInfoWidget extends ConsumerWidget {

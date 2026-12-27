@@ -1,6 +1,6 @@
 import 'package:app_ui/src/tokens/app_radius.dart';
 import 'package:app_ui/src/tokens/app_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A rounded surface grouping related rows, such as a block of settings.
 class SectionCardWidget extends StatelessWidget {

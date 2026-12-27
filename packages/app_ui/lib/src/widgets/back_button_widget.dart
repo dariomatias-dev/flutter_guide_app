@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Circular back button that pops the current route.
 class BackButtonWidget extends StatelessWidget {

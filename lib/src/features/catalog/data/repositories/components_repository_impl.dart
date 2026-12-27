@@ -9,10 +9,9 @@ import 'package:flutter_guide/src/features/catalog/domain/repositories/component
 class ComponentsRepositoryImpl implements ComponentsRepository {
   /// Creates a [ComponentsRepositoryImpl].
   ComponentsRepositoryImpl({
-    required ComponentsLocalDatasource datasource,
-    required Locale locale,
-  }) : _datasource = datasource,
-       _locale = locale;
+    required this._datasource,
+    required this._locale,
+  });
 
   final ComponentsLocalDatasource _datasource;
   final Locale _locale;

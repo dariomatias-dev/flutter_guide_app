@@ -3,8 +3,8 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -37,8 +37,7 @@ class _ImageLoaderSampleState extends State<ImageLoaderSample> {
               height: 160,
               child: ImageLoader(
                 key: GlobalKey(),
-                url:
-                    'https://storage.googleapis.com/cms-storage-bucket/4fd0db61df0567c0f352.png',
+                url: 'https://storage.googleapis.com/cms-storage-bucket/4fd0db61df0567c0f352.png',
               ),
             ),
             const SizedBox(height: 24),

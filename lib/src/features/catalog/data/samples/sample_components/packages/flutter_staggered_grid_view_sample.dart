@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _Photo {
   const _Photo(this.asset, this.crossAxisCellCount, this.mainAxisCellCount);

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Lazily loads source code in chunks as the user scrolls.
 class CodeTabController {

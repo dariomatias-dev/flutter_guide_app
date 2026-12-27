@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/di/ads_enabled_provider.dart';
 import 'package:flutter_guide/src/core/di/shared_preferences_provider.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_guide/src/features/catalog/presentation/screens/elements
 import 'package:flutter_guide/src/features/catalog/presentation/view_models/elements_screen_tab_index_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../../helpers/pump_app.dart';

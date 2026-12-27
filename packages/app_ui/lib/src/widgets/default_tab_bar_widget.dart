@@ -1,6 +1,6 @@
 import 'package:app_ui/src/tokens/app_radius.dart';
 import 'package:app_ui/src/tokens/app_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A segmented [TabBar]: a rounded track with a pill over the selected tab.
 ///

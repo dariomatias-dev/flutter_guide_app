@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_paths.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/component_sample_args.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Resolves the [ComponentSampleArgs] used to render a component sample.
 ///

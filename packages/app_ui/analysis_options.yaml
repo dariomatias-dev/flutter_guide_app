@@ -1,8 +1,4 @@
 analyzer:
-  errors:
-    # Flutter 3.50 deprecates the bundled Material and Cupertino imports.
-    # Remove once the app imports material_ui and cupertino_ui instead.
-    deprecated_member_use: ignore
   exclude:
     - build/**
 include: package:very_good_analysis/analysis_options.yaml

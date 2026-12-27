@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/di/floating_bar_clearance_provider.dart';
 import 'package:flutter_guide/src/core/enums/interface_type_enum.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_guide/src/core/navigation/navigators/catalog_navigator.d
 import 'package:flutter_guide/src/features/home/widgets/border_list_tile_item_widget.dart';
 import 'package:flutter_guide/src/features/home/widgets/component_groups/component_groups_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Home tab: entry points to elements, UIs and component groups.
 class HomeScreen extends ConsumerWidget {

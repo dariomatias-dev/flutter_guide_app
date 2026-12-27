@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A themed [InkWell] wrapper with rounded corners and hover overlay.
 class InkWellButtonWidget extends StatelessWidget {

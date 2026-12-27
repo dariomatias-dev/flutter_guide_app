@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -38,9 +38,7 @@ class _FlutterRatingBarSampleState extends State<FlutterRatingBarSample> {
           children: <Widget>[
             RatingBar.builder(
               direction: _direction,
-              itemPadding: const EdgeInsets.symmetric(
-                horizontal: 4,
-              ),
+              itemSpacing: 8,
               allowHalfRating: _allowHalfRating,
               itemBuilder: (context, index) {
                 return const Icon(

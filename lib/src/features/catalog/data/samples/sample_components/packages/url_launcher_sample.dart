@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const _standardUrl = 'https://flutterguide.app/';
@@ -35,26 +35,24 @@ class _UrlLauncherSampleState extends State<UrlLauncherSample> {
         : _urlController.text;
 
     if (!_url.startsWith('https://') || !await launchUrl(Uri.parse(_url))) {
-      unawaited(
-        showDialog<void>(
-          context: _getContext(),
-          builder: (context) {
-            return AlertDialog(
-              title: const Text('Error'),
-              content: Text(
-                'Unable to open the link: $_url',
+      showDialog<void>(
+        context: _getContext(),
+        builder: (context) {
+          return AlertDialog(
+            title: const Text('Error'),
+            content: Text(
+              'Unable to open the link: $_url',
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text('Ok'),
               ),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Ok'),
-                ),
-              ],
-            );
-          },
-        ),
+            ],
+          );
+        },
       );
     }
   }

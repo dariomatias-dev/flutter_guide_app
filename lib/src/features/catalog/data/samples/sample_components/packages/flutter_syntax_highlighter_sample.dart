@@ -1,9 +1,11 @@
+// This package still needs the Material bundled with Flutter.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_syntax_highlighter/flutter_syntax_highlighter.dart';
 
 /// Code snippet shown in the highlighter sample.
 const sampleCode = r'''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sample demonstrating `CounterPage`.
 class CounterPage extends StatefulWidget {

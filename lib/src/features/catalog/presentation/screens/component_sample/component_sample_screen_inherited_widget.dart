@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Exposes the current sample's file name and component name to descendants.
 class ComponentSampleScreenInheritedWidget extends InheritedWidget {

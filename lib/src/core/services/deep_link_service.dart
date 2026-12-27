@@ -1,24 +1,23 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/helpers/deep_link_handler.dart';
 import 'package:flutter_guide/src/core/services/deep_link_source.dart';
 import 'package:flutter_guide/src/shared/utils/snack_bar_utils.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Listens for incoming deep links and forwards them to a [DeepLinkHandler].
 class DeepLinkService {
   /// Creates a deep link service with its collaborators.
   DeepLinkService({
-    required DeepLinkHandler handler,
-    required DeepLinkSource source,
+    required this._handler,
+    required this._source,
     required this.logger,
     required this.router,
     required this.scaffoldMessengerKey,
-  }) : _handler = handler,
-       _source = source;
+  });
 
   final DeepLinkHandler _handler;
   final DeepLinkSource _source;

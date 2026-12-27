@@ -1,7 +1,5 @@
-import 'dart:async';
-
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -18,38 +16,36 @@ class CupertinoDialogActionSample extends StatelessWidget {
   const CupertinoDialogActionSample({super.key});
 
   void _showDialog(BuildContext context) {
-    unawaited(
-      showCupertinoDialog<void>(
-        context: context,
-        builder: (context) {
-          return CupertinoAlertDialog(
-            title: const Text('Delete item'),
-            content: const Text('This action cannot be undone.'),
-            actions: <Widget>[
-              CupertinoDialogAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: const Text('Cancel'),
-              ),
-              CupertinoDialogAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                isDefaultAction: true,
-                child: const Text('Ok'),
-              ),
-              CupertinoDialogAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                isDestructiveAction: true,
-                child: const Text('Delete'),
-              ),
-            ],
-          );
-        },
-      ),
+    showCupertinoDialog<void>(
+      context: context,
+      builder: (context) {
+        return CupertinoAlertDialog(
+          title: const Text('Delete item'),
+          content: const Text('This action cannot be undone.'),
+          actions: <Widget>[
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Cancel'),
+            ),
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              isDefaultAction: true,
+              child: const Text('Ok'),
+            ),
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              isDestructiveAction: true,
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
     );
   }
 

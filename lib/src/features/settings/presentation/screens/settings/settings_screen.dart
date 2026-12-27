@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/l10n/l10n.dart';
 import 'package:flutter_guide/src/core/constants/links/app_links.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_guide/src/features/settings/presentation/widgets/docs_an
 import 'package:flutter_guide/src/features/settings/presentation/widgets/select_language_widget.dart';
 import 'package:flutter_guide/src/shared/utils/open_url/open_url.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Settings tab with app info, language, links and about dialogs.
 class SettingsScreen extends ConsumerWidget {

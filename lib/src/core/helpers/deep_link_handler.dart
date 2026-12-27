@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/di/main_navigation_notifier_provider.dart';
 import 'package:flutter_guide/src/core/enums/interface_type_enum.dart';
@@ -17,6 +16,7 @@ import 'package:flutter_guide/src/features/catalog/presentation/view_models/elem
 import 'package:flutter_guide/src/shared/utils/snack_bar_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Resolves incoming deep links to in-app navigation.
 class DeepLinkHandler {

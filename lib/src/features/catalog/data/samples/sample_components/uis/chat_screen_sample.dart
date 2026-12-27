@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sample demonstrating `ItemsNotifier`.
 class ItemsNotifier extends ValueNotifier<List<Widget>> {

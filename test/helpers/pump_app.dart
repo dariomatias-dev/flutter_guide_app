@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
+import 'package:flutter_guide/src/core/constants/languages_app.dart';
+import 'package:flutter_guide/src/core/theme/legacy_material_bridge.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Test extensions for pumping widgets inside the app's shell.
 extension PumpApp on WidgetTester {
@@ -11,7 +13,8 @@ extension PumpApp on WidgetTester {
   Future<void> pumpApp(Widget widget) {
     return pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: LanguagesApp.localizationsDelegates,
+        builder: LegacyMaterialBridge.builder,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: widget),
       ),
@@ -32,7 +35,8 @@ extension PumpApp on WidgetTester {
     return pumpWidget(
       wrap(
         MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: LanguagesApp.localizationsDelegates,
+          builder: LegacyMaterialBridge.builder,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: child),
         ),

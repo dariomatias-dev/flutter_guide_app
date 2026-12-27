@@ -1,6 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 import 'package:validatorless/validatorless.dart';
 
@@ -600,20 +598,18 @@ class _ComposeEmailFloatingActionButtonWidgetState
   Widget build(BuildContext context) {
     return FloatingActionButton.extended(
       onPressed: () {
-        unawaited(
-          showDialog<void>(
-            context: context,
-            useSafeArea: false,
-            builder: (context) {
-              return CreateEmailWidget(
-                titleFieldTextStyle: _defaultTitleFieldTextStyle,
-                inputDecoration: _defaultInputDecoration,
-                padding: _defaultPadding,
-                emailsNotifier: widget.emailsNotifier,
-                showEmails: widget.showEmails,
-              );
-            },
-          ),
+        showDialog<void>(
+          context: context,
+          useSafeArea: false,
+          builder: (context) {
+            return CreateEmailWidget(
+              titleFieldTextStyle: _defaultTitleFieldTextStyle,
+              inputDecoration: _defaultInputDecoration,
+              padding: _defaultPadding,
+              emailsNotifier: widget.emailsNotifier,
+              showEmails: widget.showEmails,
+            );
+          },
         );
       },
       backgroundColor: Theme.of(context).colorScheme.onSurface,
@@ -983,16 +979,14 @@ class _EmailWidgetState extends State<EmailWidget> {
   }
 
   void _showModalBottomSheet() {
-    unawaited(
-      showModalBottomSheet<void>(
-        context: context,
-        builder: (context) {
-          return ModalBottomSheetWidget(
-            emailId: widget.email.id,
-            removeEmail: widget.removeEmail,
-          );
-        },
-      ),
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        return ModalBottomSheetWidget(
+          emailId: widget.email.id,
+          removeEmail: widget.removeEmail,
+        );
+      },
     );
   }
 

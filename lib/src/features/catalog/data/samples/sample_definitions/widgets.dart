@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
 import 'package:flutter_guide/src/features/catalog/data/models/component_model.dart';
 // Samples
@@ -145,6 +144,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/visibility_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/wrap_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_names/widget_names.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// All widget samples shown in the catalog.
 const widgets = <ComponentModel>[

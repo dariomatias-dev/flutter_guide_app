@@ -1,9 +1,7 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/shared/utils/open_url/open_url_error_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../helpers/pump_app.dart';
 
@@ -33,13 +31,11 @@ void main() {
         builder: (context) {
           return ElevatedButton(
             onPressed: () {
-              unawaited(
-                showDialog<void>(
-                  context: context,
-                  builder: (context) {
-                    return const OpenUrlErrorDialog(url: url);
-                  },
-                ),
+              showDialog<void>(
+                context: context,
+                builder: (context) {
+                  return const OpenUrlErrorDialog(url: url);
+                },
               );
             },
             child: const Text('Open'),

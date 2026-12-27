@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_guide/src/core/constants/languages_app.dart';
 import 'package:flutter_guide/src/core/constants/shared_preferences_keys.dart';
@@ -12,6 +11,7 @@ import 'package:flutter_guide/src/features/settings/presentation/providers/langu
 import 'package:flutter_guide/src/flutter_guide_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_deep_link_source.dart';

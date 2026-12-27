@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/di/floating_bar_clearance_provider.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
 import 'package:flutter_guide/src/core/navigation/floating_bar_clearance_notifier.dart';
@@ -7,6 +6,7 @@ import 'package:flutter_guide/src/features/catalog/domain/entities/component.dar
 import 'package:flutter_guide/src/features/catalog/presentation/screens/components/components_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../../../helpers/mocks.dart';

@@ -1,5 +1,5 @@
 import 'package:app_ui/src/tokens/app_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Content of a popup menu entry: an icon followed by its label.
 class MenuItemLabelWidget extends StatelessWidget {

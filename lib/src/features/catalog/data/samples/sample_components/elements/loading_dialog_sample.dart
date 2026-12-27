@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -26,22 +26,20 @@ class _LoadingDialogSampleState extends State<LoadingDialogSample> {
   Future<void> _showLoading() async {
     _openDialog = true;
 
-    unawaited(
-      showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        barrierColor: Colors.black.withAlpha(204),
-        builder: (context) {
-          return PopScope(
-            onPopInvokedWithResult: (didPop, result) {
-              _openDialog = false;
-            },
-            child: const Center(
-              child: CircularProgressIndicator(),
-            ),
-          );
-        },
-      ),
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black.withAlpha(204),
+      builder: (context) {
+        return PopScope(
+          onPopInvokedWithResult: (didPop, result) {
+            _openDialog = false;
+          },
+          child: const Center(
+            child: CircularProgressIndicator(),
+          ),
+        );
+      },
     );
 
     await Future<void>.delayed(

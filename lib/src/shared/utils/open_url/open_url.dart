@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/shared/utils/open_url/open_url_error_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Opens [url] in an external browser.
@@ -13,15 +13,13 @@ Future<void> openUrl(
   String url,
 ) async {
   if (!(await launchUrl(Uri.parse(url)))) {
-    unawaited(
-      showDialog<void>(
-        context: getContext(),
-        builder: (context) {
-          return OpenUrlErrorDialog(
-            url: url,
-          );
-        },
-      ),
+    showDialog<void>(
+      context: getContext(),
+      builder: (context) {
+        return OpenUrlErrorDialog(
+          url: url,
+        );
+      },
     );
   }
 }

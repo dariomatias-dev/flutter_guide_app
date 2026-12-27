@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
+import 'package:flutter_guide/src/core/constants/languages_app.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<AppLocalizations> _localizationsFor(
   WidgetTester tester,
@@ -12,7 +13,7 @@ Future<AppLocalizations> _localizationsFor(
     MaterialApp(
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: LanguagesApp.localizationsDelegates,
       home: Builder(
         builder: (context) {
           localizations = AppLocalizations.of(context);

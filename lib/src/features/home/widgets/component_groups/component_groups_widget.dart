@@ -1,8 +1,8 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/features/home/widgets/component_groups/component_group/component_group_widget.dart';
 import 'package:flutter_guide/src/features/home/widgets/component_groups/component_groups.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Section listing all component groups on the home screen.
 class ComponentGroupsWidget extends StatelessWidget {

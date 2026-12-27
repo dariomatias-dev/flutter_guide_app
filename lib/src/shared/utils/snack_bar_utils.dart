@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_guide/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Helpers for showing snack bars from a context or messenger key.
 abstract final class SnackBarUtils {

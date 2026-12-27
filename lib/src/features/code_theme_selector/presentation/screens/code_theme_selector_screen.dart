@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/enums/theme_type_enum.dart';
 import 'package:flutter_guide/src/features/code_theme_selector/domain/entities/code_theme.dart';
@@ -9,10 +8,11 @@ import 'package:flutter_guide/src/features/code_theme_selector/presentation/prov
 import 'package:flutter_guide/src/features/code_theme_selector/presentation/widgets/theme_list_widget.dart';
 import 'package:flutter_guide/src/shared/widgets/standard_app_bar_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Code snippet shown in the theme previews.
 const sampleCode = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const CounterApp());
 

@@ -1,8 +1,8 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/enums/theme_type_enum.dart';
 import 'package:flutter_guide/src/features/code_theme_selector/presentation/widgets/theme_card_widget.dart';
 import 'package:flutter_syntax_highlighter/flutter_syntax_highlighter.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Scrollable list of [ThemeCardWidget]s for a set of themes.
 class ThemeListWidget extends StatelessWidget {

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_names/widget_names.dart';
 import 'package:flutter_guide/src/features/home/widgets/component_groups/component_group_model.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The predefined component groups shown on the home screen.
 final componentGroups = <ComponentGroupModel>[

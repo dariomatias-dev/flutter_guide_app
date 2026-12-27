@@ -1,7 +1,5 @@
-import 'dart:async';
-
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -18,37 +16,35 @@ class CupertinoActionSheetSample extends StatelessWidget {
   const CupertinoActionSheetSample({super.key});
 
   void _showActionSheet(BuildContext context) {
-    unawaited(
-      showCupertinoModalPopup<void>(
-        context: context,
-        builder: (context) {
-          return CupertinoActionSheet(
-            title: const Text('Options'),
-            message: const Text('Choose an action'),
-            actions: <Widget>[
-              CupertinoActionSheetAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: const Text('Share'),
-              ),
-              CupertinoActionSheetAction(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                isDestructiveAction: true,
-                child: const Text('Delete'),
-              ),
-            ],
-            cancelButton: CupertinoActionSheetAction(
+    showCupertinoModalPopup<void>(
+      context: context,
+      builder: (context) {
+        return CupertinoActionSheet(
+          title: const Text('Options'),
+          message: const Text('Choose an action'),
+          actions: <Widget>[
+            CupertinoActionSheetAction(
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('Cancel'),
+              child: const Text('Share'),
             ),
-          );
-        },
-      ),
+            CupertinoActionSheetAction(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              isDestructiveAction: true,
+              child: const Text('Delete'),
+            ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: const Text('Cancel'),
+          ),
+        );
+      },
     );
   }
 

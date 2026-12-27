@@ -1,6 +1,6 @@
 import 'package:battery_plus/battery_plus.dart';
-import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 final _battery = Battery();
 

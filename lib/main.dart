@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_guide/src/core/config/app_env_providers.dart';
 import 'package:flutter_guide/src/core/config/dotenv_app_env.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_guide/src/flutter_guide_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _logger = Logger();

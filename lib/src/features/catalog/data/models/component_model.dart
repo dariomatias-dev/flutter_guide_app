@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [ComponentModel] fixed to [ComponentType.package].
 class PackageModel extends ComponentModel {

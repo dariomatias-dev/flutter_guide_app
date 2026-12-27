@@ -1,7 +1,7 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/enums/theme_type_enum.dart';
 import 'package:flutter_syntax_highlighter/flutter_syntax_highlighter.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef _CardColors = ({
   Color background,

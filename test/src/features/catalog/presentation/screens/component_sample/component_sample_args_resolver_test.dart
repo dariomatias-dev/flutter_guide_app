@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/component_sample_args_resolver.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('resolve builds ComponentSampleArgs with resolved file path', () {

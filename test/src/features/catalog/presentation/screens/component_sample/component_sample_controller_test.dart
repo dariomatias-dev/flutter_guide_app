@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/component_sample_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _filePath =
     'lib/src/features/catalog/data/samples/'

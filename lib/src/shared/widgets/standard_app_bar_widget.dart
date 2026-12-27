@@ -1,6 +1,6 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/shared/widgets/change_theme_button_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// App bar with a standard theme toggle and optional back button.
 class StandardAppBarWidget extends StatelessWidget

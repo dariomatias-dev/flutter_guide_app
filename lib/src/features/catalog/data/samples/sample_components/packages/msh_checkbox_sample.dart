@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:msh_checkbox/msh_checkbox.dart';
 
 const _mshCheckboxStyles = <MSHCheckboxStyle>[

@@ -1,10 +1,8 @@
-import 'dart:async';
-
 import 'package:app_ui/app_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/features/settings/domain/entities/language.dart';
 import 'package:flutter_guide/src/features/settings/presentation/providers/select_language_view_model_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Settings row that opens a menu to change the app language.
 class SelectLanguageWidget extends ConsumerWidget {
@@ -35,31 +33,29 @@ class SelectLanguageWidget extends ConsumerWidget {
       Offset.zero & overlay.size,
     );
 
-    unawaited(
-      showMenu<Language>(
-        context: context,
-        position: position,
-        items: List.generate(
-          Language.all.length,
-          (index) {
-            final language = Language.all[index];
+    showMenu<Language>(
+      context: context,
+      position: position,
+      items: List.generate(
+        Language.all.length,
+        (index) {
+          final language = Language.all[index];
 
-            return PopupMenuItem(
-              onTap: () {
-                ref
-                    .read(selectLanguageViewModelProvider.notifier)
-                    .selectLanguage(language.code);
-              },
-              value: language,
-              child: Text(
-                language.name,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
+          return PopupMenuItem(
+            onTap: () {
+              ref
+                  .read(selectLanguageViewModelProvider.notifier)
+                  .selectLanguage(language.code);
+            },
+            value: language,
+            child: Text(
+              language.name,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

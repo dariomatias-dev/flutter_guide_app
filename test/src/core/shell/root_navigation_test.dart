@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
+import 'package:flutter_guide/src/core/constants/languages_app.dart';
 import 'package:flutter_guide/src/core/di/ads_enabled_provider.dart';
 import 'package:flutter_guide/src/core/di/floating_bar_clearance_provider.dart';
 import 'package:flutter_guide/src/core/di/main_navigation_notifier_provider.dart';
@@ -16,6 +16,7 @@ import 'package:flutter_guide/src/features/settings/presentation/screens/setting
 import 'package:flutter_guide/src/shared/utils/snack_bar_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A [MainNavigationNotifier] that starts on an arbitrary tab.
@@ -56,7 +57,7 @@ void main() {
         container: container,
         child: MaterialApp(
           theme: lightMode,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: LanguagesApp.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const RootNavigation(),
         ),
