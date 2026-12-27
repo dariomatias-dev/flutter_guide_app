@@ -90,11 +90,11 @@ Widgets are Material and Cupertino, functions are core Dart functions, and packa
 | Category   | Count   |
 | ---------- | ------- |
 | Widgets    | 166     |
-| Packages   | 46      |
+| Packages   | 52      |
 | Functions  | 15      |
 | Elements   | 9       |
 | UI samples | 5       |
-| **Total**  | **241** |
+| **Total**  | **247** |
 
 ## Tech Stack
 

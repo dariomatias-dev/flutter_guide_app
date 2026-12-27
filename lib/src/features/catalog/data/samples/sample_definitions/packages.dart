@@ -15,6 +15,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_card_swiper_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_chat_bubble_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_rating_bar_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_riverpod_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_slidable_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_spinkit_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_staggered_grid_view_sample.dart';
@@ -22,16 +23,20 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/flutter_syntax_highlighter_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/font_awesome_flutter_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/glass_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/go_router_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/google_fonts_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/google_mobile_ads_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/grouped_list_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/http_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/infinite_scroll_pagination_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/intl_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/like_button_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/loading_animation_widget_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/loading_indicator_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/logger_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/msh_checkbox_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/network_info_plus_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/package_info_plus_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/photo_view_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/pinput_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/salomon_bottom_bar_sample.dart';
@@ -45,6 +50,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/toastification_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/url_launcher_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/uuid_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/validatorless_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/video_player_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_names/package_names.dart';
 import 'package:material_ui/material_ui.dart';
@@ -128,6 +134,11 @@ const packages = <PackageModel>[
     sample: FlutterRatingBarSample(),
   ),
   PackageModel(
+    name: PackageNames.flutterRiverpodPackage,
+    icon: Icons.water_drop_outlined,
+    sample: FlutterRiverpodSample(),
+  ),
+  PackageModel(
     name: PackageNames.flutterSlidablePackage,
     icon: Icons.more_horiz,
     videoId: 'QFcFEpFmNJ8',
@@ -165,6 +176,11 @@ const packages = <PackageModel>[
     sample: GlassSample(),
   ),
   PackageModel(
+    name: PackageNames.goRouterPackage,
+    icon: Icons.alt_route,
+    sample: GoRouterSample(),
+  ),
+  PackageModel(
     name: PackageNames.googleFontsPackage,
     icon: Icons.font_download_outlined,
     videoId: '8Vzv2CdbEY0',
@@ -191,6 +207,11 @@ const packages = <PackageModel>[
     sample: InfiniteScrollPaginationSample(),
   ),
   PackageModel(
+    name: PackageNames.intlPackage,
+    icon: Icons.translate,
+    sample: IntlSample(),
+  ),
+  PackageModel(
     name: PackageNames.likeButtonPackage,
     icon: Icons.thumb_up,
     sample: LikeButtonSample(),
@@ -206,6 +227,11 @@ const packages = <PackageModel>[
     sample: LoadingIndicatorSample(),
   ),
   PackageModel(
+    name: PackageNames.loggerPackage,
+    icon: Icons.receipt_long,
+    sample: LoggerSample(),
+  ),
+  PackageModel(
     name: PackageNames.mshCheckboxPackage,
     icon: Icons.check_box_outlined,
     sample: MshCheckboxSample(),
@@ -214,6 +240,11 @@ const packages = <PackageModel>[
     name: PackageNames.networkInfoPlusPackage,
     icon: Icons.wifi_outlined,
     sample: NetworkInfoPlusSample(),
+  ),
+  PackageModel(
+    name: PackageNames.packageInfoPlusPackage,
+    icon: Icons.info_outline,
+    sample: PackageInfoPlusSample(),
   ),
   PackageModel(
     name: PackageNames.photoViewPackage,
@@ -281,6 +312,11 @@ const packages = <PackageModel>[
     name: PackageNames.uuidPackage,
     icon: Icons.vpn_key,
     sample: UuidSample(),
+  ),
+  PackageModel(
+    name: PackageNames.validatorlessPackage,
+    icon: Icons.rule,
+    sample: ValidatorlessSample(),
   ),
   PackageModel(
     name: PackageNames.videoPlayerPackage,

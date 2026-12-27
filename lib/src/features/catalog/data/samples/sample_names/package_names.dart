@@ -45,6 +45,9 @@ abstract final class PackageNames {
   /// Display name of the `flutter_rating_bar` component.
   static const flutterRatingBarPackage = 'flutter_rating_bar';
 
+  /// Display name of the `flutter_riverpod` component.
+  static const flutterRiverpodPackage = 'flutter_riverpod';
+
   /// Display name of the `flutter_slidable` component.
   static const flutterSlidablePackage = 'flutter_slidable';
 
@@ -66,6 +69,9 @@ abstract final class PackageNames {
   /// Display name of the `glass` component.
   static const glassPackage = 'glass';
 
+  /// Display name of the `go_router` component.
+  static const goRouterPackage = 'go_router';
+
   /// Display name of the `google_fonts` component.
   static const googleFontsPackage = 'google_fonts';
 
@@ -81,6 +87,9 @@ abstract final class PackageNames {
   /// Display name of the `infinite_scroll_pagination` component.
   static const infiniteScrollPaginationPackage = 'infinite_scroll_pagination';
 
+  /// Display name of the `intl` component.
+  static const intlPackage = 'intl';
+
   /// Display name of the `like_button` component.
   static const likeButtonPackage = 'like_button';
 
@@ -90,11 +99,17 @@ abstract final class PackageNames {
   /// Display name of the `loading_indicator` component.
   static const loadingIndicatorPackage = 'loading_indicator';
 
+  /// Display name of the `logger` component.
+  static const loggerPackage = 'logger';
+
   /// Display name of the `msh_checkbox` component.
   static const mshCheckboxPackage = 'msh_checkbox';
 
   /// Display name of the `network_info_plus` component.
   static const networkInfoPlusPackage = 'network_info_plus';
+
+  /// Display name of the `package_info_plus` component.
+  static const packageInfoPlusPackage = 'package_info_plus';
 
   /// Display name of the `photo_view` component.
   static const photoViewPackage = 'photo_view';
@@ -134,6 +149,9 @@ abstract final class PackageNames {
 
   /// Display name of the `uuid` component.
   static const uuidPackage = 'uuid';
+
+  /// Display name of the `validatorless` component.
+  static const validatorlessPackage = 'validatorless';
 
   /// Display name of the `video_player` component.
   static const videoPlayerPackage = 'video_player';
