@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_syntax_highlighter/flutter_syntax_highlighter.dart';
 
 /// Tab showing the sample's source code, lazily loaded and syntax highlighted.
+///
+/// Lines never wrap: a wrapped one can leave its indentation alone on the first
+/// row, which reads as a blank line in the source.
 class CodeTabWidget extends ConsumerStatefulWidget {
   /// Creates a [CodeTabWidget].
   const CodeTabWidget({
@@ -43,6 +46,18 @@ class _CodeTabWidgetState extends ConsumerState<CodeTabWidget> {
     super.dispose();
   }
 
+  /// Characters of room to reserve for the line numbers.
+  ///
+  /// The highlighter assumes narrow digits and ignores the text scale, so the
+  /// widest number's length alone leaves the gutter too tight: it is scaled,
+  /// plus one character of slack for fonts with wider digits.
+  int _gutterCharCount(BuildContext context, double fontSize) {
+    final digits = widget.lineCountNotifier.value.toString().length;
+    final scale = MediaQuery.textScalerOf(context).scale(fontSize) / fontSize;
+
+    return (digits * scale).ceil() + 1;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = ref.watch(themeNotifierProvider) == ThemeMode.dark;
@@ -65,29 +80,47 @@ class _CodeTabWidgetState extends ConsumerState<CodeTabWidget> {
         child: ValueListenableBuilder<String>(
           valueListenable: _controller.codeNotifier,
           builder: (context, codeString, child) {
-            return SingleChildScrollView(
-              controller: _controller.scrollController,
-              padding: const EdgeInsets.only(
-                top: 16,
-                right: 6,
-                bottom: 28,
-                left: 6,
-              ),
-              child: ValueListenableBuilder<double>(
-                valueListenable: widget.fontSizeNotifier,
-                builder: (context, fontSize, child) {
-                  return SyntaxHighlighter(
-                    code: codeString,
-                    isDarkMode: isDark,
-                    maxCharCount: widget.lineCountNotifier.value
-                        .toString()
-                        .length,
-                    fontSize: fontSize,
-                    lightColorSchema: codeTheme.selectedLightTheme,
-                    darkColorSchema: codeTheme.selectedDarkTheme,
-                  );
-                },
-              ),
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  controller: _controller.scrollController,
+                  padding: const EdgeInsets.only(top: 16, bottom: 28),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minWidth: constraints.maxWidth,
+                      ),
+                      child: IntrinsicWidth(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: ValueListenableBuilder<double>(
+                            valueListenable: widget.fontSizeNotifier,
+                            builder: (context, fontSize, child) {
+                              return DefaultTextStyle.merge(
+                                style: TextStyle(fontSize: fontSize),
+                                softWrap: false,
+                                child: SyntaxHighlighter(
+                                  code: codeString,
+                                  isDarkMode: isDark,
+                                  maxCharCount: _gutterCharCount(
+                                    context,
+                                    fontSize,
+                                  ),
+                                  fontSize: fontSize,
+                                  lightColorSchema:
+                                      codeTheme.selectedLightTheme,
+                                  darkColorSchema: codeTheme.selectedDarkTheme,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             );
           },
         ),

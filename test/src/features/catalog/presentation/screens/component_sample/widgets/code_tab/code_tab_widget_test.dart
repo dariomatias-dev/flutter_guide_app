@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_guide/src/core/constants/shared_preferences_keys.dart';
 import 'package:flutter_guide/src/core/di/shared_preferences_provider.dart';
 import 'package:flutter_guide/src/core/di/theme_notifier_provider.dart';
@@ -40,8 +41,9 @@ void main() {
     WidgetTester tester, {
     int lineCount = 3,
     double fontSize = 14,
+    List<String>? lines,
   }) async {
-    final chunk = _lines(lineCount);
+    final chunk = lines ?? _lines(lineCount);
 
     final lineCountNotifier = ValueNotifier<int>(lineCount);
     final fontSizeNotifier = ValueNotifier<double>(fontSize);
@@ -98,11 +100,44 @@ void main() {
       expect(highlighter(tester).fontSize, 30);
     });
 
+    testWidgets('keeps every line on one row of the same height', (
+      tester,
+    ) async {
+      final longLine = '${' ' * 20}${'a' * 200}';
+      await pumpCodeTab(
+        tester,
+        lineCount: 14,
+        fontSize: 12,
+        lines: [..._lines(12), '', longLine],
+      );
+
+      final heights = tester
+          .renderObjectList<RenderParagraph>(
+            find.descendant(
+              of: find.byType(SyntaxHighlighter),
+              matching: find.byType(RichText),
+            ),
+          )
+          .map((paragraph) => paragraph.size.height)
+          .toSet();
+
+      expect(heights, hasLength(1));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('sizes the line gutter from the line count', (tester) async {
       await pumpCodeTab(tester, lineCount: _chunkSize * 2);
 
-      // 100 lines, so the widest line number is three characters.
-      expect(highlighter(tester).maxCharCount, 3);
+      expect(highlighter(tester).maxCharCount, 4);
+    });
+
+    testWidgets('widens the line gutter with the text scale', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await pumpCodeTab(tester, lineCount: _chunkSize * 2);
+
+      expect(highlighter(tester).maxCharCount, 7);
     });
 
     testWidgets('renders in dark mode by default', (tester) async {
