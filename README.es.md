@@ -64,11 +64,17 @@ La app está publicada en [Google Play](https://play.google.com/store/apps/detai
 ## Vista Previa
 
 <div align="center">
-  <img src="screenshots/en/01_home.png" width="200" alt="Inicio">
-  <img src="screenshots/en/05_component_detail.png" width="200" alt="Vista previa del componente">
-  <img src="screenshots/en/06_component_code.png" width="200" alt="Código del componente">
+  <img src="screenshots/es/01_home.png" width="180" alt="Inicio">
+  <img src="screenshots/es/02_components.png" width="180" alt="Lista de componentes">
+  <img src="screenshots/es/03_search.png" width="180" alt="Búsqueda">
+  <img src="screenshots/es/04_component_code.png" width="180" alt="Código del componente">
   <br>
-  <sub>La pantalla de inicio, la vista previa de un componente y su código fuente.</sub>
+  <img src="screenshots/es/05_package_preview.png" width="180" alt="Vista previa de un paquete">
+  <img src="screenshots/es/06_code_themes.png" width="180" alt="Temas de código">
+  <img src="screenshots/es/07_ui_preview.png" width="180" alt="UI lista para usar">
+  <img src="screenshots/es/08_dark_theme.png" width="180" alt="Tema oscuro">
+  <br>
+  <sub>La pantalla de inicio, la lista de componentes, la búsqueda y el código fuente de un componente; la vista previa de un paquete, los temas de código, una UI lista para usar y el tema oscuro.</sub>
 </div>
 
 ## Características

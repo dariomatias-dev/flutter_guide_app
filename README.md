@@ -64,11 +64,17 @@ The app is published on [Google Play](https://play.google.com/store/apps/details
 ## Preview
 
 <div align="center">
-  <img src="screenshots/en/01_home.png" width="200" alt="Home">
-  <img src="screenshots/en/05_component_detail.png" width="200" alt="Component preview">
-  <img src="screenshots/en/06_component_code.png" width="200" alt="Component code">
+  <img src="screenshots/en/01_home.png" width="180" alt="Home">
+  <img src="screenshots/en/02_components.png" width="180" alt="Component list">
+  <img src="screenshots/en/03_search.png" width="180" alt="Search">
+  <img src="screenshots/en/04_component_code.png" width="180" alt="Component code">
   <br>
-  <sub>The home screen, a component preview and its source code.</sub>
+  <img src="screenshots/en/05_package_preview.png" width="180" alt="Package preview">
+  <img src="screenshots/en/06_code_themes.png" width="180" alt="Code themes">
+  <img src="screenshots/en/07_ui_preview.png" width="180" alt="Ready-made UI">
+  <img src="screenshots/en/08_dark_theme.png" width="180" alt="Dark theme">
+  <br>
+  <sub>The home screen, the component list, the search and the source code of a component; a package preview, the code themes, a ready-made UI and the dark theme.</sub>
 </div>
 
 ## Features
