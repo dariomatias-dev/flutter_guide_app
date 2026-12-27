@@ -8,7 +8,6 @@ typedef _CardColors = ({
   Color border,
   Color check,
   Color header,
-  Color selectedBorder,
   Color separator,
   Color text,
 });
@@ -18,7 +17,6 @@ final _CardColors _lightCardColors = (
   background: Colors.white,
   text: const Color(0xFF333333),
   border: Colors.grey.shade200,
-  selectedBorder: Colors.grey.shade200.withAlpha(200),
   separator: const Color(0xFFE0E0E0),
   check: Colors.black,
 );
@@ -28,7 +26,6 @@ final _CardColors _darkCardColors = (
   background: const Color(0xFF1F2228),
   text: const Color(0xFFF0F0F0),
   border: Colors.grey.shade800,
-  selectedBorder: Colors.grey.shade800.withAlpha(180),
   separator: const Color(0xFF1A1C21),
   check: Colors.white,
 );
@@ -68,6 +65,7 @@ class ThemeCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPreviewDark = themeType == ThemeType.dark;
     final cardColors = isPreviewDark ? _darkCardColors : _lightCardColors;
+    final accent = Theme.of(context).colorScheme.primary;
 
     return Semantics(
       button: true,
@@ -79,14 +77,14 @@ class ThemeCardWidget extends StatelessWidget {
           duration: AppDurations.fast,
           decoration: BoxDecoration(
             border: Border.all(
-              color: isSelected ? cardColors.selectedBorder : cardColors.border,
+              color: isSelected ? accent : cardColors.border,
               width: 2,
             ),
             borderRadius: BorderRadius.circular(AppRadius.small),
             boxShadow: <BoxShadow>[
               BoxShadow(
                 color: isSelected
-                    ? Colors.blue.shade500.withAlpha(80)
+                    ? accent.withAlpha(80)
                     : Colors.black.withAlpha(25),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
@@ -144,7 +142,7 @@ class ThemeCardWidget extends StatelessWidget {
                           ? Icon(
                               key: const ValueKey('selected'),
                               Icons.check_circle_rounded,
-                              color: Colors.blue.shade400,
+                              color: accent,
                             )
                           : const SizedBox(
                               key: ValueKey('unselected'),

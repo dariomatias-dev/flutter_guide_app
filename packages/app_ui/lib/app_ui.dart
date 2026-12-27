@@ -12,3 +12,5 @@ export 'src/widgets/dialog/dialog_widget.dart';
 export 'src/widgets/icon_button_widget.dart';
 export 'src/widgets/ink_well_button_widget.dart';
 export 'src/widgets/list_tile_item_widget.dart';
+export 'src/widgets/menu_item_label_widget.dart';
+export 'src/widgets/section_card_widget.dart';

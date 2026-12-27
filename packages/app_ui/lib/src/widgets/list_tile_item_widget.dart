@@ -1,6 +1,10 @@
+import 'package:app_ui/src/tokens/app_radius.dart';
 import 'package:app_ui/src/tokens/app_spacing.dart';
 import 'package:app_ui/src/widgets/ink_well_button_widget.dart';
 import 'package:flutter/material.dart';
+
+/// Side of the tinted square behind the leading icon.
+const _iconBadgeSize = 32.0;
 
 /// A tappable list row with an optional icon, title and trailing widgets.
 class ListTileItemWidget extends StatelessWidget {
@@ -39,7 +43,8 @@ class ListTileItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
+    final colorScheme = Theme.of(context).colorScheme;
+    final enabled = onTap != null;
 
     return InkWellButtonWidget(
       onTap: onTap,
@@ -48,34 +53,48 @@ class ListTileItemWidget extends StatelessWidget {
         padding: padding ?? EdgeInsets.zero,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.smMd,
+            horizontal: AppSpacing.md,
           ),
           child: Row(
             children: <Widget>[
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    vertical: AppSpacing.md,
+                    vertical: AppSpacing.smMd,
                   ),
                   child: Row(
                     children: <Widget>[
-                      if (icon != null)
-                        Icon(
-                          icon,
-                          color: primaryColor.withAlpha(
-                            onTap == null ? 128 : 255,
+                      if (icon != null) ...<Widget>[
+                        Container(
+                          width: _iconBadgeSize,
+                          height: _iconBadgeSize,
+                          decoration: BoxDecoration(
+                            color: colorScheme.primaryContainer.withAlpha(
+                              enabled ? 255 : 128,
+                            ),
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.extraSmall,
+                            ),
                           ),
-                          size: 20,
+                          child: Icon(
+                            icon,
+                            color: colorScheme.onPrimaryContainer.withAlpha(
+                              enabled ? 255 : 128,
+                            ),
+                            size: 18,
+                          ),
                         ),
-                      const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.md),
+                      ],
                       Flexible(
                         child: Text(
                           title,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                color: primaryColor.withAlpha(
-                                  onTap == null ? 153 : 255,
+                                fontWeight: FontWeight.w500,
+                                color: colorScheme.onSurface.withAlpha(
+                                  enabled ? 255 : 153,
                                 ),
                               ),
                         ),
@@ -89,7 +108,9 @@ class ListTileItemWidget extends StatelessWidget {
                   if (openInBrowser)
                     Icon(
                       Icons.open_in_new_rounded,
-                      color: primaryColor.withAlpha(onTap == null ? 128 : 255),
+                      color: colorScheme.onSurfaceVariant.withAlpha(
+                        enabled ? 255 : 128,
+                      ),
                       size: 18,
                     ),
                   ...?trailingWidgets,

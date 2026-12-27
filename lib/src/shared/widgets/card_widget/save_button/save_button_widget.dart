@@ -76,8 +76,10 @@ class SaveButtonWidget extends ConsumerWidget {
         );
       },
       child: Icon(
-        saved ? Icons.bookmark : Icons.bookmark_border,
-        color: Theme.of(context).colorScheme.primary,
+        saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+        color: saved
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.onSurfaceVariant,
         size: 24,
       ),
     );

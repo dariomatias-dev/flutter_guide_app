@@ -43,7 +43,7 @@ class IconButtonWidget extends StatelessWidget {
                 child ??
                 Icon(
                   icon,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                   size: 24,
                 ),
           ),

@@ -1,6 +1,11 @@
+import 'package:app_ui/src/tokens/app_radius.dart';
+import 'package:app_ui/src/tokens/app_spacing.dart';
 import 'package:flutter/material.dart';
 
-/// A pre-styled [TabBar] used across the app.
+/// A segmented [TabBar]: a rounded track with a pill over the selected tab.
+///
+/// Its colors, label styles and indicator come from the `TabBarTheme` of the
+/// app.
 class DefaultTabBarWidget extends StatelessWidget
     implements PreferredSizeWidget {
   /// Creates a [DefaultTabBarWidget].
@@ -32,14 +37,27 @@ class DefaultTabBarWidget extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    return TabBar(
-      controller: controller,
-      labelColor: Colors.blue.shade400.withAlpha(204),
-      unselectedLabelColor: Theme.of(context).colorScheme.tertiary,
-      indicatorColor: Colors.blue.shade400.withAlpha(204),
-      dividerHeight: 0,
-      onTap: onTap,
-      tabs: tabs,
+    return SizedBox(
+      height: preferredSize.height,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xs,
+        ),
+        child: Material(
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(AppRadius.full),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xxs * 2),
+            child: TabBar(
+              controller: controller,
+              onTap: onTap,
+              splashBorderRadius: BorderRadius.circular(AppRadius.full),
+              tabs: tabs,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

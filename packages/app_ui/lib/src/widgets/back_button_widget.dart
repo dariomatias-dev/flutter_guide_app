@@ -18,8 +18,9 @@ class BackButtonWidget extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.arrow_back_ios_new,
-            color: Theme.of(context).colorScheme.tertiary,
+            Icons.arrow_back_rounded,
+            color: Theme.of(context).colorScheme.onSurface,
+            size: 24,
           ),
         ),
       ),

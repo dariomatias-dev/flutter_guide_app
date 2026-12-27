@@ -29,25 +29,17 @@ class DialogButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final buttonColor =
-        backgroundColor ??
-        Colors.blue.withAlpha(
-          isDark ? 22 : 20,
-        );
+    final colorScheme = Theme.of(context).colorScheme;
+    final buttonColor = backgroundColor ?? colorScheme.primaryContainer;
+    final overlay = colorScheme.onPrimaryContainer.withAlpha(20);
 
     return SizedBox(
       height: 48,
       child: InkWell(
         onTap: onTap,
         borderRadius: borderRadius,
-        overlayColor: WidgetStatePropertyAll(
-          Colors.blue.withAlpha(
-            isDark ? 28 : 15,
-          ),
-        ),
-        hoverColor: Colors.blue.withAlpha(isDark ? 27 : 14),
+        overlayColor: WidgetStatePropertyAll(overlay),
+        hoverColor: overlay,
         child: Ink(
           decoration: BoxDecoration(
             color: buttonColor,
@@ -56,9 +48,12 @@ class DialogButtonWidget extends StatelessWidget {
           child: Center(
             child: Text(
               text,
-              style: Theme.of(
-                context,
-              ).textTheme.labelLarge?.copyWith(color: textColor ?? Colors.blue),
+              style:
+                  Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(
+                    color: textColor ?? colorScheme.onPrimaryContainer,
+                  ),
             ),
           ),
         ),

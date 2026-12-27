@@ -25,7 +25,7 @@ class DialogWidget extends StatelessWidget {
   /// Body widgets shown between the description and actions.
   final List<Widget> children;
 
-  BorderRadius get _borderRadius => BorderRadius.circular(AppRadius.medium);
+  BorderRadius get _borderRadius => BorderRadius.circular(AppRadius.extraLarge);
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,6 @@ class DialogWidget extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: _borderRadius,
       ),
-      elevation: 8,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.xxl,

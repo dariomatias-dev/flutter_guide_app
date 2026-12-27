@@ -25,12 +25,12 @@ class InkWellButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final overlay = Theme.of(context).colorScheme.primary.withAlpha(20);
+
     return InkWell(
       onTap: onTap,
-      overlayColor: WidgetStatePropertyAll(
-        Colors.blue.withAlpha(13),
-      ),
-      hoverColor: Colors.blue.withAlpha(13),
+      overlayColor: WidgetStatePropertyAll(overlay),
+      hoverColor: overlay,
       borderRadius: BorderRadius.circular(borderRadius),
       child: Ink(
         decoration: BoxDecoration(

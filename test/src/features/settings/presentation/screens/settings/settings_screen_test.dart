@@ -92,6 +92,7 @@ void main() {
           _ => l10n.privacyPolicy,
         };
 
+        await tester.ensureVisible(find.text(label));
         await tester.tap(find.text(label));
         await tester.pumpAndSettle();
 
@@ -155,6 +156,7 @@ void main() {
     testWidgets('opens with the app description', (tester) async {
       final l10n = await pumpSettings(tester);
 
+      await tester.ensureVisible(find.text(l10n.about));
       await tester.tap(find.text(l10n.about));
       await tester.pumpAndSettle();
 
@@ -173,6 +175,7 @@ void main() {
     testWidgets('opens the Play Store listing', (tester) async {
       final l10n = await pumpSettings(tester);
 
+      await tester.ensureVisible(find.text(l10n.about));
       await tester.tap(find.text(l10n.about));
       await tester.pumpAndSettle();
 

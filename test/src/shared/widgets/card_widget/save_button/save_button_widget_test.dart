@@ -54,8 +54,8 @@ void main() {
     testWidgets('shows the empty bookmark when not saved', (tester) async {
       await tester.pumpApp(scope());
 
-      expect(find.byIcon(Icons.bookmark_border), findsOneWidget);
-      expect(find.byIcon(Icons.bookmark), findsNothing);
+      expect(find.byIcon(Icons.bookmark_border_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.bookmark_rounded), findsNothing);
     });
 
     testWidgets('fills the bookmark and shows a snack bar when saved', (
@@ -73,10 +73,10 @@ void main() {
       when(
         () => repository.getSavedComponentNames(ComponentType.widget),
       ).thenReturn(['Container']);
-      await tester.tap(find.byIcon(Icons.bookmark_border));
+      await tester.tap(find.byIcon(Icons.bookmark_border_rounded));
       await tester.pump();
 
-      expect(find.byIcon(Icons.bookmark), findsOneWidget);
+      expect(find.byIcon(Icons.bookmark_rounded), findsOneWidget);
       expect(find.byType(SnackBar), findsOneWidget);
     });
 
@@ -87,8 +87,8 @@ void main() {
 
       await tester.pumpApp(scope());
 
-      expect(find.byIcon(Icons.bookmark), findsOneWidget);
-      expect(find.byIcon(Icons.bookmark_border), findsNothing);
+      expect(find.byIcon(Icons.bookmark_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.bookmark_border_rounded), findsNothing);
     });
 
     testWidgets('empties the bookmark when removed', (tester) async {
@@ -103,10 +103,10 @@ void main() {
         name: 'Container',
         saved: false,
       );
-      await tester.tap(find.byIcon(Icons.bookmark));
+      await tester.tap(find.byIcon(Icons.bookmark_rounded));
       await tester.pump();
 
-      expect(find.byIcon(Icons.bookmark_border), findsOneWidget);
+      expect(find.byIcon(Icons.bookmark_border_rounded), findsOneWidget);
       expect(find.byType(SnackBar), findsOneWidget);
     });
 
@@ -123,7 +123,7 @@ void main() {
       );
 
       stubToggle(type: ComponentType.widget, name: 'Container', saved: true);
-      await tester.tap(find.byIcon(Icons.bookmark_border));
+      await tester.tap(find.byIcon(Icons.bookmark_border_rounded));
       await tester.pump();
 
       expect(

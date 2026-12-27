@@ -78,7 +78,7 @@ class AppFailureScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      Icons.error_outline,
+                      Icons.error_outline_rounded,
                       size: 48,
                       color: theme.colorScheme.error,
                     ),

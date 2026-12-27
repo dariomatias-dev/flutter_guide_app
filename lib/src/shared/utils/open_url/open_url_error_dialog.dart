@@ -38,13 +38,13 @@ class OpenUrlErrorDialog extends StatelessWidget {
               TextSpan(
                 text: '${appLocalizations.errorOpeningLink}: ',
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               TextSpan(
                 text: url,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontWeight: FontWeight.w600,
                 ),
               ),

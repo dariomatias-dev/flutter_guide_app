@@ -22,4 +22,7 @@ abstract final class FlutterGuideColors {
 
   /// Light blue-grey (shade 200).
   static const lightBlue200 = Color(0xFFB3B9C4);
+
+  /// Brand blue, the seed every light and dark color role is derived from.
+  static const brand = Color(0xFF0175C2);
 }

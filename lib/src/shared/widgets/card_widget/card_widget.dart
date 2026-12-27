@@ -56,8 +56,10 @@ class CardWidget extends StatelessWidget {
             tooltip: AppLocalizations.of(context).watchOnYoutube,
             child: FaIcon(
               FontAwesomeIcons.youtube,
-              color: Theme.of(context).colorScheme.primary,
-              size: 24,
+              color: Theme.of(context).colorScheme.onSurfaceVariant.withAlpha(
+                150,
+              ),
+              size: 20,
             ),
             onTap: () {
               unawaited(

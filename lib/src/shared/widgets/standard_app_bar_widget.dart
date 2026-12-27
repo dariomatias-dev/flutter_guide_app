@@ -43,15 +43,9 @@ class StandardAppBarWidget extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    final secondaryColor = Theme.of(context).colorScheme.secondary;
-
     return AppBar(
-      surfaceTintColor: secondaryColor,
-      backgroundColor: secondaryColor,
       leading: showBackButton ? const BackButtonWidget() : null,
-      title:
-          title ??
-          Text(titleName!, style: Theme.of(context).textTheme.titleMedium),
+      title: title ?? Text(titleName!),
       actions: <Widget>[
         const ChangeThemeButtonWidget(),
         const SizedBox(width: 4),

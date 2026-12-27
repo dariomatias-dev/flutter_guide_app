@@ -11,7 +11,7 @@ void main() {
         ),
       );
 
-      expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
     });
 
     testWidgets('pops the current route when tapped', (tester) async {
@@ -35,13 +35,13 @@ void main() {
 
       await tester.tap(find.text('go'));
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
       await tester.pumpAndSettle();
 
       expect(find.text('go'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_back_ios_new), findsNothing);
+      expect(find.byIcon(Icons.arrow_back_rounded), findsNothing);
     });
   });
 }
