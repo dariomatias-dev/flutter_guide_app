@@ -288,9 +288,13 @@ that opens overlay content, and `pump_router_app.dart` for anything routed.
 The coverage gate is 95%, measured over `lib/` minus the generated sources and
 the catalog samples.
 
-[`integration_test/screenshot_test.dart`](../integration_test/screenshot_test.dart)
-runs on a real Android emulator in CI, in its own job. It exists for capturing
-marketing screenshots, not as a substitute for widget tests, but running it in
-CI also proves the app boots and every screen it visits renders on a real
-device: `dotenv`, `SharedPreferences` and the whole Riverpod graph run for
-real there, none of it faked.
+[`integration_test/app_test.dart`](../integration_test/app_test.dart) runs on a
+real Android emulator in CI, in its own job: `dotenv`, `SharedPreferences` and
+the whole Riverpod graph run for real there. It is the single entrypoint of the
+files in `integration_test/scenarios/`, because each file given to
+`flutter test` is built and installed separately. The scenarios, and the
+screenshot run that produces the marketing images, drive the app through the
+`AppDriver` in `integration_test/support/`.
+
+Those tests run a debug build, which skips R8, so the same job also opens the
+release APK with `scripts/smoke_release.sh`.

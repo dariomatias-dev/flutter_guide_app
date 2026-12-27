@@ -90,7 +90,7 @@ tooling can tell whether the tree still matches a run that passed.
 | `packages/app_ui` | Formatting, analysis, tests and the 98% coverage gate for the design-system package, independently of the app, uploaded to Codecov under the `app_ui` flag | Blocks |
 | `flutter_guide` | The gate above, step for step | Blocks |
 | `Build APK` | Runs after `flutter_guide` passes and builds a release APK, uploaded as a workflow artifact kept for 14 days. Without a keystore in the checkout it falls back to the debug keys | Blocks |
-| `Integration tests` | Runs after `flutter_guide` passes, boots an Android emulator and runs `integration_test/screenshot_test.dart` on it. The only check that runs the real app: real dotenv, real `SharedPreferences`, a real Android system, none of it faked the way a widget test fakes it. Enables KVM first, without which the emulator falls back to software rendering and times out | Blocks |
+| `Integration tests` | Runs after `Build APK` passes, boots an Android emulator and runs the scenarios of `integration_test/app_test.dart` and the screenshot run on it, then opens the release APK with `scripts/smoke_release.sh`. The only check that runs the real app: real dotenv, real `SharedPreferences`, a real Android system, none of it faked the way a widget test fakes it. Enables KVM first, without which the emulator falls back to software rendering and times out | Blocks |
 | Codecov upload | Reports the coverage delta on the pull request with inline annotations | Reports only |
 
 The SDK version comes from `.fvmrc`, read with `jq` at the start of each job,

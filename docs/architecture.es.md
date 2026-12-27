@@ -300,10 +300,13 @@ localizado, `pumpScopedApp` para uno que abre contenido en overlay, y
 El gate de cobertura es 95%, medido sobre `lib/` menos las fuentes generadas y
 las muestras del catálogo.
 
-[`integration_test/screenshot_test.dart`](../integration_test/screenshot_test.dart)
-se ejecuta en un emulador Android real en la CI, en su propio job. Existe
-para capturar capturas de pantalla de marketing, no como sustituto de las
-pruebas de widget, pero ejecutarlo en la CI también prueba que la app arranca
-y cada pantalla que visita se renderiza en un dispositivo real: `dotenv`,
-`SharedPreferences` y todo el grafo de Riverpod corren de verdad ahí, nada de
-eso simulado.
+[`integration_test/app_test.dart`](../integration_test/app_test.dart) se ejecuta
+en un emulador Android real en la CI, en su propio job: `dotenv`,
+`SharedPreferences` y todo el grafo de Riverpod corren de verdad ahí. Es el
+único punto de entrada de los archivos de `integration_test/scenarios/`, porque
+cada archivo que recibe `flutter test` se compila e instala por separado. Los
+escenarios, y el recorrido que genera las imágenes de marketing, manejan la app
+con el `AppDriver` de `integration_test/support/`.
+
+Esas pruebas usan un build de debug, que no pasa por R8, así que el mismo job
+también abre el APK de release con `scripts/smoke_release.sh`.

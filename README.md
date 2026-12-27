@@ -142,17 +142,19 @@ Helper scripts live under `scripts/`, in the order of use: development first, th
 | Command                                           | Description                                                                                                                                                                                                                                       |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `scripts/screenshot.sh [device-id]`               | Drives the app through its main screens on a connected device, in all three locales, saving the captures under `screenshots/<locale>/`. Run `fvm flutter devices` to list device ids.                                                             |
+| `scripts/smoke_release.sh [device-id] [apk]`      | Installs the release APK on a connected Android device and checks that it opens. Build it first with `fvm flutter build apk --release`.                                                                                                           |
 | `scripts/verify.sh [--all] [--skip-tests]`        | Runs what CI runs: regenerates code and localizations (failing if the committed output was stale), then ARB parity, format, analyze, tests and coverage. `--all` checks everything; `--skip-tests` is for mid-change checks, never the final one. |
 | `scripts/check_l10n.sh [arb-dir]`                 | Fails when the ARB files disagree on their keys or a template key has no description. `gen-l10n` falls back to the template silently, so nothing else catches it.                                                                                 |
 | `scripts/check_coverage.sh <lcov-file> <minimum>` | Fails when line coverage is below the minimum, excluding generated sources and the catalog samples, which are teaching material, not app logic.                                                                                                   |
 
 ## Testing
 
-Unit and widget tests live under `test/`, mirroring `lib/src/`, and use `mocktail` with `ProviderContainer` overrides. `packages/app_ui` tests itself, and one integration test drives the app on a device to capture the screenshots.
+Unit and widget tests live under `test/`, mirroring `lib/src/`, and use `mocktail` with `ProviderContainer` overrides. `packages/app_ui` tests itself, and `integration_test/` drives the app on a device: one entrypoint runs the scenarios (startup, component, search, favorites, settings and deep links), and another captures the screenshots. Both use the `AppDriver` in `integration_test/support/`.
 
 ```sh
 fvm flutter test                                                       # the app
 (cd packages/app_ui && fvm flutter test)                               # the design system
+fvm flutter test integration_test/app_test.dart -d <device-id>         # scenarios, on a connected device
 fvm flutter test integration_test/screenshot_test.dart -d <device-id>  # screenshots, on a connected device
 ./scripts/verify.sh                                                    # the same gate CI runs
 ```
@@ -161,7 +163,7 @@ The gate fails on stale generated code or localizations, mismatched ARB files, f
 
 ## Deployment
 
-FlutterGuide runs on Android and is published on Google Play. Every pull request and every push to `main` runs the CI pipeline, and each job blocks the merge (the quality gate for the app and for `packages/app_ui`, the dependency vulnerability scan, the release APK build and the emulator run of the integration test), except the coverage upload, which only reports.
+FlutterGuide runs on Android and is published on Google Play. Every pull request and every push to `main` runs the CI pipeline, and each job blocks the merge (the quality gate for the app and for `packages/app_ui`, the dependency vulnerability scan, the release APK build and the emulator run of the integration tests and of the release APK), except the coverage upload, which only reports.
 
 Releases are cut by release-please: it reads the Conventional Commits landed on `main`, keeps a pull request open with the next version and the `CHANGELOG.md` entry, and on merge tags the commit and attaches the signed APK and app bundle to the GitHub release. Uploading the bundle to Google Play is manual. The details are in [docs/contributing.md](docs/contributing.md).
 

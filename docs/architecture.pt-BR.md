@@ -292,9 +292,13 @@ para qualquer coisa roteada.
 O gate de cobertura é 95%, medido sobre `lib/` menos as fontes geradas e os
 samples do catálogo.
 
-O [`integration_test/screenshot_test.dart`](../integration_test/screenshot_test.dart)
-roda num emulador Android real na CI, em job próprio. Existe para capturar
-screenshots de divulgação, não como substituto dos testes de widget, mas
-rodá-lo na CI também prova que o app inicia e cada tela que visita renderiza
-num dispositivo real: `dotenv`, `SharedPreferences` e todo o grafo do Riverpod
-rodam de verdade ali, nada disso simulado.
+O [`integration_test/app_test.dart`](../integration_test/app_test.dart) roda num
+emulador Android real na CI, em job próprio: `dotenv`, `SharedPreferences` e
+todo o grafo do Riverpod rodam de verdade ali. Ele é o único ponto de entrada
+dos arquivos de `integration_test/scenarios/`, porque cada arquivo passado ao
+`flutter test` é compilado e instalado separadamente. Os cenários, e o percurso
+que gera as imagens de divulgação, conduzem o app pelo `AppDriver` de
+`integration_test/support/`.
+
+Esses testes usam um build de debug, que não passa pelo R8, então o mesmo job
+também abre o APK de release com `scripts/smoke_release.sh`.

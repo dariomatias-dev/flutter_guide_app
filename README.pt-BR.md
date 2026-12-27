@@ -142,17 +142,19 @@ Os scripts de apoio ficam em `scripts/`, na ordem de uso: primeiro desenvolvimen
 | Comando                                           | Descrição                                                                                                                                                                                                                                                                  |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `scripts/screenshot.sh [device-id]`               | Percorre as principais telas do app em um dispositivo conectado, nos três idiomas, salvando as capturas em `screenshots/<locale>/`. Rode `fvm flutter devices` para listar os ids de dispositivos.                                                                         |
+| `scripts/smoke_release.sh [device-id] [apk]`      | Instala o APK de release em um dispositivo Android conectado e verifica se ele abre. Compile antes com `fvm flutter build apk --release`.                                                                                                                                  |
 | `scripts/verify.sh [--all] [--skip-tests]`        | Roda o que a CI roda: regenera código e localizações (falhando se a saída commitada estava desatualizada), depois paridade dos ARB, format, analyze, testes e cobertura. `--all` verifica tudo; `--skip-tests` serve para checagens no meio de uma mudança, nunca a final. |
 | `scripts/check_l10n.sh [arb-dir]`                 | Falha quando os arquivos ARB divergem nas chaves ou quando uma chave do template não tem descrição. O `gen-l10n` cai no template em silêncio, então nada mais detecta isso.                                                                                                |
 | `scripts/check_coverage.sh <lcov-file> <minimum>` | Falha quando a cobertura de linhas fica abaixo do mínimo, excluindo fontes geradas e os samples do catálogo, que são material didático, não lógica do app.                                                                                                                 |
 
 ## Testes
 
-Os testes unitários e de widget ficam em `test/`, espelhando `lib/src/`, e usam `mocktail` com overrides de `ProviderContainer`. O `packages/app_ui` se testa sozinho, e um teste de integração percorre o app em um dispositivo para capturar as telas.
+Os testes unitários e de widget ficam em `test/`, espelhando `lib/src/`, e usam `mocktail` com overrides de `ProviderContainer`. O `packages/app_ui` se testa sozinho, e o `integration_test/` percorre o app em um dispositivo: um ponto de entrada roda os cenários (abertura, componente, busca, favoritos, ajustes e deep links) e outro captura as telas. Os dois usam o `AppDriver` de `integration_test/support/`.
 
 ```sh
 fvm flutter test                                                       # o app
 (cd packages/app_ui && fvm flutter test)                               # o design system
+fvm flutter test integration_test/app_test.dart -d <device-id>         # cenários, em um dispositivo conectado
 fvm flutter test integration_test/screenshot_test.dart -d <device-id>  # capturas, em um dispositivo conectado
 ./scripts/verify.sh                                                    # o mesmo gate que a CI roda
 ```
@@ -161,7 +163,7 @@ O gate falha diante de código ou localizações gerados desatualizados, arquivo
 
 ## Publicação
 
-O FlutterGuide roda em Android e está publicado no Google Play. Todo pull request e todo push para `main` executa o pipeline de CI, e cada job bloqueia o merge (o gate de qualidade do app e do `packages/app_ui`, a varredura de vulnerabilidades das dependências, o build do APK de release e a execução do teste de integração em um emulador), exceto o envio de cobertura, que apenas reporta.
+O FlutterGuide roda em Android e está publicado no Google Play. Todo pull request e todo push para `main` executa o pipeline de CI, e cada job bloqueia o merge (o gate de qualidade do app e do `packages/app_ui`, a varredura de vulnerabilidades das dependências, o build do APK de release e a execução dos testes de integração e do APK de release em um emulador), exceto o envio de cobertura, que apenas reporta.
 
 As releases são geradas pelo release-please: ele lê os Conventional Commits que chegaram em `main`, mantém aberto um pull request com a próxima versão e a entrada do `CHANGELOG.md`, e no merge marca o commit e anexa o APK assinado e o app bundle à release do GitHub. Enviar o bundle ao Google Play é manual. Os detalhes estão em [docs/contributing.pt-BR.md](docs/contributing.pt-BR.md).
 

@@ -213,14 +213,14 @@ jobs:
 
   # Boots the real app on a real Android system: dotenv, SharedPreferences,
   # the Riverpod graph and go_router all run for real here, none of it
-  # faked, which is what a widget test structurally cannot do. Runs after
-  # app passes rather than gating on it directly, since an emulator is by
-  # far the slowest and flakiest step in the pipeline.
+  # faked, which is what a widget test structurally cannot do. Runs last,
+  # since an emulator is by far the slowest and flakiest step in the pipeline,
+  # and opens the release APK that build_apk uploaded.
   integration:
     name: Integration tests
-    needs: app
+    needs: build_apk
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -268,6 +268,11 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: flutter_guide-release-apk
+          path: release-apk
+
       - name: Run integration tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -279,4 +284,6 @@ jobs:
           ram-size: 4096M
           heap-size: 1024M
           script: |
-            timeout 480 flutter test integration_test/screenshot_test.dart -d emulator-5554
+            timeout 600 flutter test integration_test/app_test.dart -d emulator-5554
+            timeout 600 flutter test integration_test/screenshot_test.dart -d emulator-5554
+            timeout 300 ./scripts/smoke_release.sh emulator-5554 release-apk/app-release.apk

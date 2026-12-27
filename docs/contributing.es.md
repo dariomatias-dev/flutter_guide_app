@@ -94,7 +94,7 @@ ejecución que pasó.
 | `packages/app_ui` | Formato, análisis, pruebas y el gate del 98% de cobertura del paquete de sistema de diseño, independiente de la app, subido a Codecov bajo la flag `app_ui` | Bloquea |
 | `flutter_guide` | El gate de arriba, paso por paso | Bloquea |
 | `Build APK` | Se ejecuta después de que `flutter_guide` pase y construye un APK de release, publicado como artefacto durante 14 días. Sin keystore en el checkout, recurre a las claves de debug | Bloquea |
-| `Integration tests` | Se ejecuta después de que `flutter_guide` pase, levanta un emulador Android y corre `integration_test/screenshot_test.dart` en él. La única verificación que corre la app real: dotenv real, `SharedPreferences` real, un sistema Android real, nada de eso simulado como en una prueba de widget. Activa KVM primero, sin lo cual el emulador cae a renderizado por software y se agota el tiempo | Bloquea |
+| `Integration tests` | Se ejecuta después de que `Build APK` pase, levanta un emulador Android y corre en él los escenarios de `integration_test/app_test.dart` y el recorrido de capturas; luego abre el APK de release con `scripts/smoke_release.sh`. La única verificación que corre la app real: dotenv real, `SharedPreferences` real, un sistema Android real, nada de eso simulado como en una prueba de widget. Activa KVM primero, sin lo cual el emulador cae a renderizado por software y se agota el tiempo | Bloquea |
 | Subida a Codecov | Reporta el delta de cobertura en el pull request, con anotaciones en línea | Solo reporta |
 
 La versión del SDK viene de `.fvmrc`, leída con `jq` al inicio de cada job, en

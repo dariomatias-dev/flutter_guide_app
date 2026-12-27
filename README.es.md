@@ -142,17 +142,19 @@ Los scripts de ayuda viven en `scripts/`, en orden de uso: primero desarrollo, l
 | Comando                                           | Descripción                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `scripts/screenshot.sh [device-id]`               | Recorre las pantallas principales de la app en un dispositivo conectado, en los tres idiomas, guardando las capturas en `screenshots/<locale>/`. Ejecuta `fvm flutter devices` para listar los ids de dispositivos.                                                              |
+| `scripts/smoke_release.sh [device-id] [apk]`      | Instala el APK de release en un dispositivo Android conectado y verifica que abra. Compílalo antes con `fvm flutter build apk --release`.                                                                                                                                        |
 | `scripts/verify.sh [--all] [--skip-tests]`        | Ejecuta lo que ejecuta la CI: regenera código y localizaciones (falla si la salida commiteada estaba desactualizada), luego paridad de ARB, format, analyze, pruebas y cobertura. `--all` verifica todo; `--skip-tests` es para revisiones a mitad de un cambio, nunca la final. |
 | `scripts/check_l10n.sh [arb-dir]`                 | Falla cuando los archivos ARB difieren en sus claves o una clave de la plantilla no tiene descripción. `gen-l10n` recurre a la plantilla en silencio, así que nada más lo detecta.                                                                                               |
 | `scripts/check_coverage.sh <lcov-file> <minimum>` | Falla cuando la cobertura de líneas queda bajo el mínimo, excluyendo las fuentes generadas y las muestras del catálogo, que son material didáctico y no lógica de la app.                                                                                                        |
 
 ## Pruebas
 
-Las pruebas unitarias y de widgets viven en `test/`, reflejando `lib/src/`, y usan `mocktail` con overrides de `ProviderContainer`. `packages/app_ui` se prueba por su cuenta, y una prueba de integración recorre la app en un dispositivo para capturar las pantallas.
+Las pruebas unitarias y de widgets viven en `test/`, reflejando `lib/src/`, y usan `mocktail` con overrides de `ProviderContainer`. `packages/app_ui` se prueba por su cuenta, e `integration_test/` recorre la app en un dispositivo: un punto de entrada ejecuta los escenarios (inicio, componente, búsqueda, favoritos, ajustes y deep links) y otro captura las pantallas. Ambos usan el `AppDriver` de `integration_test/support/`.
 
 ```sh
 fvm flutter test                                                       # la app
 (cd packages/app_ui && fvm flutter test)                               # el sistema de diseño
+fvm flutter test integration_test/app_test.dart -d <device-id>         # escenarios, en un dispositivo conectado
 fvm flutter test integration_test/screenshot_test.dart -d <device-id>  # capturas, en un dispositivo conectado
 ./scripts/verify.sh                                                    # el mismo gate que ejecuta la CI
 ```
@@ -161,7 +163,7 @@ El gate falla ante código o localizaciones generados desactualizados, archivos 
 
 ## Despliegue
 
-FlutterGuide funciona en Android y está publicada en Google Play. Cada pull request y cada push a `main` ejecuta el pipeline de CI, y cada job bloquea el merge (el gate de calidad de la app y de `packages/app_ui`, el análisis de vulnerabilidades de dependencias, la compilación del APK de release y la ejecución de la prueba de integración en un emulador), salvo la subida de cobertura, que solo reporta.
+FlutterGuide funciona en Android y está publicada en Google Play. Cada pull request y cada push a `main` ejecuta el pipeline de CI, y cada job bloquea el merge (el gate de calidad de la app y de `packages/app_ui`, el análisis de vulnerabilidades de dependencias, la compilación del APK de release y la ejecución de las pruebas de integración y del APK de release en un emulador), salvo la subida de cobertura, que solo reporta.
 
 Las publicaciones las corta release-please: lee los Conventional Commits que llegaron a `main`, mantiene abierto un pull request con la próxima versión y la entrada de `CHANGELOG.md`, y al hacer merge etiqueta el commit y adjunta el APK firmado y el app bundle a la release de GitHub. Subir el bundle a Google Play es manual. Los detalles están en [docs/contributing.es.md](docs/contributing.es.md).
 

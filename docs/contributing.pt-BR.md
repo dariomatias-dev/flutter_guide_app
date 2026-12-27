@@ -92,7 +92,7 @@ que ferramentas saibam se a árvore ainda corresponde a uma execução que passo
 | `packages/app_ui` | Formatação, análise, testes e o gate de 98% de cobertura do pacote de design system, independente do app, enviado ao Codecov sob a flag `app_ui` | Bloqueia |
 | `flutter_guide` | O gate acima, passo a passo | Bloqueia |
 | `Build APK` | Roda depois de `flutter_guide` passar e constrói um APK de release, publicado como artefato por 14 dias. Sem keystore no checkout, cai na assinatura de debug | Bloqueia |
-| `Integration tests` | Roda depois de `flutter_guide` passar, sobe um emulador Android e roda `integration_test/screenshot_test.dart` nele. A única verificação que roda o app de verdade: dotenv real, `SharedPreferences` real, sistema Android real, nada disso simulado como num teste de widget. Ativa o KVM antes, sem o qual o emulador cai para renderização por software e estoura o tempo | Bloqueia |
+| `Integration tests` | Roda depois de `Build APK` passar, sobe um emulador Android e roda nele os cenários de `integration_test/app_test.dart` e o percurso das capturas; depois abre o APK de release com `scripts/smoke_release.sh`. A única verificação que roda o app de verdade: dotenv real, `SharedPreferences` real, sistema Android real, nada disso simulado como num teste de widget. Ativa o KVM antes, sem o qual o emulador cai para renderização por software e estoura o tempo | Bloqueia |
 | Upload do Codecov | Reporta o delta de cobertura no pull request, com anotações inline | Só reporta |
 
 A versão do SDK vem do `.fvmrc`, lida com `jq` no começo de cada job, em vez de
