@@ -1,8 +1,15 @@
-import 'package:app_ui/app_ui.dart';
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/shell/widgets/bottom_navigation_bar/navigation_bar_widget.dart';
 
-/// Rounded, elevated container wrapping the [NavigationBarWidget].
+/// Edge-to-edge, translucent bottom bar wrapping the [NavigationBarWidget].
+///
+/// Sits flush with the screen's bottom edge and pads itself above the system
+/// inset (the iOS home indicator, Android's gesture or 3-button bar), so the
+/// bar's own measured height is the whole space content must clear.
+///
+/// Content scrolls under it, so its fill is blurred and partly transparent.
 class BottomNavigationBarWidget extends StatelessWidget {
   /// Creates a [BottomNavigationBarWidget].
   const BottomNavigationBarWidget({
@@ -29,28 +36,29 @@ class BottomNavigationBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colorScheme = Theme.of(context).colorScheme;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? null : FlutterGuideColors.white,
-        borderRadius: BorderRadius.circular(AppRadius.full),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            blurRadius: 0.5,
-            spreadRadius: 0.5,
-            color: isDark
-                ? Colors.grey.withAlpha(26)
-                : Colors.black.withAlpha(18),
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colorScheme.surface.withAlpha(220),
+            border: Border(
+              top: BorderSide(
+                color: colorScheme.outlineVariant.withAlpha(120),
+                width: 0.5,
+              ),
+            ),
           ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.full),
-        child: NavigationBarWidget(
-          screenIndex: screenIndex,
-          updateScreenIndex: updateScreenIndex,
-          getBottomNavigationBarName: getBottomNavigationBarName,
+          child: SafeArea(
+            top: false,
+            child: NavigationBarWidget(
+              screenIndex: screenIndex,
+              updateScreenIndex: updateScreenIndex,
+              getBottomNavigationBarName: getBottomNavigationBarName,
+            ),
+          ),
         ),
       ),
     );

@@ -7,11 +7,13 @@ import 'package:flutter_guide/src/core/di/shared_preferences_provider.dart';
 import 'package:flutter_guide/src/core/navigation/main_navigation_notifier.dart';
 import 'package:flutter_guide/src/core/shell/root_navigation.dart';
 import 'package:flutter_guide/src/core/shell/widgets/bottom_navigation_bar/bottom_navigation_bar_widget.dart';
+import 'package:flutter_guide/src/core/theme/theme.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/components/components_screen.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/elements/elements_screen.dart';
 import 'package:flutter_guide/src/features/home/home_screen.dart';
 import 'package:flutter_guide/src/features/settings/data/providers/app_version_repository_provider.dart';
 import 'package:flutter_guide/src/features/settings/presentation/screens/settings/settings_screen.dart';
+import 'package:flutter_guide/src/shared/utils/snack_bar_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,10 +54,11 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MaterialApp(
+        child: MaterialApp(
+          theme: lightMode,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: RootNavigation(),
+          home: const RootNavigation(),
         ),
       ),
     );
@@ -167,11 +170,11 @@ void main() {
           .getSize(find.byType(BottomNavigationBarWidget))
           .height;
 
-      // Margin matches the Positioned's own `bottom: 8` in root_navigation.
       expect(
         container.read(floatingBarClearanceProvider),
-        closeTo(barHeight + 8 + 48, 0.5),
+        closeTo(barHeight, 0.5),
       );
+      expect(barHeight, greaterThan(48));
     });
 
     testWidgets(
@@ -197,5 +200,25 @@ void main() {
         );
       },
     );
+
+    testWidgets('keeps snack bars above the bottom bar', (tester) async {
+      await pumpShell(tester);
+
+      SnackBarUtils.show(tester.element(find.byType(PageView)), 'Saved');
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      final snackBar = find.descendant(
+        of: find.byType(SnackBar),
+        matching: find.byType(Material),
+      );
+
+      expect(
+        tester.getBottomLeft(snackBar.first).dy,
+        lessThanOrEqualTo(
+          tester.getTopLeft(find.byType(BottomNavigationBarWidget)).dy,
+        ),
+      );
+    });
   });
 }

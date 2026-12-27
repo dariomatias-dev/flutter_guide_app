@@ -37,7 +37,7 @@ class SelectFavoriteScreenDialogWidget extends StatelessWidget {
             );
           },
           title: appLocalizations.widgets,
-          icon: Icons.extension_outlined,
+          icon: Icons.widgets_rounded,
         ),
         ListTileItemWidget(
           onTap: () {
@@ -50,7 +50,7 @@ class SelectFavoriteScreenDialogWidget extends StatelessWidget {
             );
           },
           title: appLocalizations.functions,
-          icon: Icons.extension_outlined,
+          icon: Icons.functions_rounded,
         ),
         ListTileItemWidget(
           onTap: () {
@@ -63,7 +63,7 @@ class SelectFavoriteScreenDialogWidget extends StatelessWidget {
             );
           },
           title: appLocalizations.packages,
-          icon: Icons.archive_outlined,
+          icon: Icons.archive_rounded,
         ),
       ],
     );

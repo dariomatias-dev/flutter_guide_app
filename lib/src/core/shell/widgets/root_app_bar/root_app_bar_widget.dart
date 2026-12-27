@@ -38,22 +38,22 @@ class _RootAppBarWidgetState extends State<RootAppBarWidget> {
         children: <Widget>[
           Image.asset(
             'assets/icons/flutter_guide_icon.png',
-            width: 20,
-            height: 20,
+            width: 24,
+            height: 24,
             fit: BoxFit.cover,
             excludeFromSemantics: true,
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: AppSpacing.md),
           Text(
             'FlutterGuide',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
         ],
       ),
       actions: <Widget>[
         IconButtonWidget(
           onTap: showSelectFavoriteScreenDialog,
-          icon: Icons.bookmark_border,
+          icon: Icons.bookmarks_outlined,
           tooltip: AppLocalizations.of(context).favorites,
         ),
         const SizedBox(width: 4),

@@ -29,7 +29,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(RootAppBarWidget),
-        matching: find.byIcon(Icons.bookmark_border),
+        matching: find.byIcon(Icons.bookmarks_outlined),
       ),
     );
     await tester.pumpAndSettle();

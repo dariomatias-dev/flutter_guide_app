@@ -33,6 +33,34 @@ void main() {
 
       expect(find.text('Some message'), findsNothing);
     });
+
+    testWidgets('replaces the one still on screen, then times out', (
+      tester,
+    ) async {
+      late BuildContext capturedContext;
+
+      await tester.pumpApp(
+        Builder(
+          builder: (context) {
+            capturedContext = context;
+            return const SizedBox.shrink();
+          },
+        ),
+      );
+
+      SnackBarUtils.show(capturedContext, 'First');
+      await tester.pumpAndSettle();
+      SnackBarUtils.show(capturedContext, 'Second');
+      await tester.pumpAndSettle();
+
+      expect(find.text('First'), findsNothing);
+      expect(find.text('Second'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Second'), findsNothing);
+    });
   });
 
   group('SnackBarUtils.showByKey', () {

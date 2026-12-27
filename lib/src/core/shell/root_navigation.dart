@@ -16,6 +16,9 @@ import 'package:flutter_guide/src/features/settings/presentation/screens/setting
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Root navigation shell hosting the app's four primary tabs.
+///
+/// The bottom bar sits in the slot of the `Scaffold`, so floating snack bars
+/// are placed above it.
 class RootNavigation extends ConsumerStatefulWidget {
   /// Creates a [RootNavigation].
   const RootNavigation({super.key});
@@ -55,12 +58,16 @@ class _RootNavigationState extends ConsumerState<RootNavigation> {
     super.dispose();
   }
 
-  /// Measures the floating bar's rendered height and margin, and publishes
-  /// their sum with the system inset beneath it.
+  /// Measures the bottom bar's rendered height and publishes it as the
+  /// space content must keep clear.
   ///
-  /// Scheduled from every build rather than only the first, since the bar's
-  /// height depends on the text scale factor and the tab labels, both of
-  /// which can change while the app is open.
+  /// The bar pads itself above the system inset, so its height already
+  /// includes it. Scheduled from every build rather than only the first,
+  /// since that height depends on the text scale factor, the tab labels and
+  /// the inset, all of which can change while the app is open.
+  ///
+  /// The bar can also resize without this shell rebuilding, so a change in its
+  /// size triggers a new measure too.
   void _measureFloatingBar() {
     final box = _bottomBarKey.currentContext?.findRenderObject() as RenderBox?;
     final height = box?.size.height;
@@ -68,13 +75,7 @@ class _RootNavigationState extends ConsumerState<RootNavigation> {
       return;
     }
 
-    final viewPadding = MediaQuery.viewPaddingOf(context).bottom;
-    // Matches the Positioned's own `bottom: 8` below.
-    const margin = 8.0;
-
-    ref
-        .read(floatingBarClearanceProvider.notifier)
-        .update(height + margin + viewPadding);
+    ref.read(floatingBarClearanceProvider.notifier).update(height);
   }
 
   @override
@@ -116,31 +117,41 @@ class _RootNavigationState extends ConsumerState<RootNavigation> {
 
     return Scaffold(
       appBar: const RootAppBarWidget(),
-      body: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          PageView(
-            controller: _pageController,
-            onPageChanged: (index) =>
-                ref.read(mainNavigationNotifierProvider.notifier).index = index,
-            children: screens,
-          ),
-          Positioned(
-            right: 16,
-            left: 16,
-            bottom: 8,
-            child: SafeArea(
-              child: BottomNavigationBarWidget(
-                key: _bottomBarKey,
-                screenIndex: selectedIndex,
-                updateScreenIndex: (index) =>
-                    ref.read(mainNavigationNotifierProvider.notifier).index =
-                        index,
-                getBottomNavigationBarName: (index) => tabNames[index],
-              ),
+      extendBody: true,
+      body: Builder(
+        builder: (context) {
+          return MediaQuery.removePadding(
+            context: context,
+            removeBottom: true,
+            child: PageView(
+              controller: _pageController,
+              onPageChanged: (index) =>
+                  ref.read(mainNavigationNotifierProvider.notifier).index =
+                      index,
+              children: screens,
             ),
+          );
+        },
+      ),
+      bottomNavigationBar: NotificationListener<SizeChangedLayoutNotification>(
+        onNotification: (_) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              _measureFloatingBar();
+            }
+          });
+
+          return true;
+        },
+        child: SizeChangedLayoutNotifier(
+          child: BottomNavigationBarWidget(
+            key: _bottomBarKey,
+            screenIndex: selectedIndex,
+            updateScreenIndex: (index) =>
+                ref.read(mainNavigationNotifierProvider.notifier).index = index,
+            getBottomNavigationBarName: (index) => tabNames[index],
           ),
-        ],
+        ),
       ),
     );
   }

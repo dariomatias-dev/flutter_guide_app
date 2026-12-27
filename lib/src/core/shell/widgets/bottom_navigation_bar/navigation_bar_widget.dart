@@ -1,15 +1,16 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
-import 'package:salomon_bottom_bar_extend/salomon_bottom_bar.dart';
 
-const _icons = <IconData>[
-  Icons.home_outlined,
-  Icons.widgets_outlined,
-  Icons.archive_outlined,
-  Icons.settings_outlined,
+/// Outlined at rest, filled when selected: shape as well as color marks the
+/// current tab.
+const _icons = <({IconData rest, IconData selected})>[
+  (rest: Icons.home_outlined, selected: Icons.home_rounded),
+  (rest: Icons.widgets_outlined, selected: Icons.widgets_rounded),
+  (rest: Icons.archive_outlined, selected: Icons.archive_rounded),
+  (rest: Icons.settings_outlined, selected: Icons.settings_rounded),
 ];
 
-/// Swipeable bottom navigation bar backed by [SalomonBottomBar].
+/// Swipeable row of the shell's tabs, each an icon over its label.
 class NavigationBarWidget extends StatefulWidget {
   /// Creates a [NavigationBarWidget].
   const NavigationBarWidget({
@@ -49,35 +50,92 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onHorizontalDragEnd: _onSwipe,
-      child: SalomonBottomBar(
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        currentIndex: widget.screenIndex,
-        onTap: widget.updateScreenIndex,
-        textFontSize: 13,
-        itemPadding: const EdgeInsets.only(
-          top: AppSpacing.xxs,
-          right: AppSpacing.sm,
-          bottom: AppSpacing.xxs,
-          left: AppSpacing.xxs,
-        ),
-        items: List.generate(
-          _icons.length,
-          (index) {
-            return SalomonBottomBarItem(
-              icon: Padding(
-                padding: const EdgeInsets.all(AppSpacing.xxs),
-                child: Icon(
-                  _icons[index],
+      child: Row(
+        children: List.generate(_icons.length, (index) {
+          return Expanded(
+            child: _NavigationItem(
+              icon: index == widget.screenIndex
+                  ? _icons[index].selected
+                  : _icons[index].rest,
+              label: widget.getBottomNavigationBarName(index),
+              selected: index == widget.screenIndex,
+              onTap: () => widget.updateScreenIndex(index),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _NavigationItem extends StatelessWidget {
+  const _NavigationItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: InkResponse(
+          onTap: onTap,
+          highlightShape: BoxShape.rectangle,
+          containedInkWell: true,
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                AnimatedContainer(
+                  duration: AppDurations.fast,
+                  curve: Curves.easeOut,
+                  width: 56,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? colorScheme.primaryContainer
+                        : colorScheme.primaryContainer.withAlpha(0),
+                    borderRadius: BorderRadius.circular(AppRadius.full),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 22,
+                    color: selected
+                        ? colorScheme.onPrimaryContainer
+                        : colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              title: Text(
-                widget.getBottomNavigationBarName(index),
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-              ),
-              selectedColor: Colors.blue,
-            );
-          },
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 11,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected
+                        ? colorScheme.primary
+                        : colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

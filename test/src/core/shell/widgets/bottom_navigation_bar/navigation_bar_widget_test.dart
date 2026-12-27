@@ -109,7 +109,7 @@ void main() {
         Icons.widgets_outlined,
         Icons.archive_outlined,
         Icons.settings_outlined,
-        Icons.home_outlined,
+        Icons.home_rounded,
       ]) {
         await tester.tap(find.byIcon(icon));
         await tester.pumpAndSettle();
