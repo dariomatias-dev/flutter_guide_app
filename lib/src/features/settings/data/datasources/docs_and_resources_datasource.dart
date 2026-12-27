@@ -10,27 +10,27 @@ List<DocAndResourcesModel> getDocsAndResources(BuildContext context) {
   return <DocAndResourcesModel>[
     DocAndResourcesModel(
       name: appLocalizations.flutterDocs,
-      icon: Icons.library_books,
+      icon: Icons.menu_book_rounded,
       url: AppLinks.flutterDocs,
     ),
     DocAndResourcesModel(
       name: appLocalizations.dartDocs,
-      icon: Icons.code,
+      icon: Icons.code_rounded,
       url: AppLinks.dartDocs,
     ),
     const DocAndResourcesModel(
       name: 'Dart Pad',
-      icon: Icons.edit,
+      icon: Icons.terminal_rounded,
       url: AppLinks.dartPad,
     ),
     DocAndResourcesModel(
       name: 'pub.dev - ${appLocalizations.packages}',
-      icon: Icons.shop,
+      icon: Icons.inventory_2_rounded,
       url: AppLinks.pubDev,
     ),
     DocAndResourcesModel(
       name: appLocalizations.samples,
-      icon: Icons.collections,
+      icon: Icons.collections_bookmark_rounded,
       url: AppLinks.flutterSamples,
     ),
   ];

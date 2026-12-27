@@ -16,12 +16,12 @@ class SourceCodeButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final colorScheme = Theme.of(context).colorScheme;
+    final overlay = colorScheme.onPrimaryContainer.withAlpha(20);
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.huge,
+        horizontal: AppSpacing.lg,
       ),
       child: InkWell(
         onTap: () {
@@ -33,35 +33,20 @@ class SourceCodeButtonWidget extends StatelessWidget {
           );
         },
         borderRadius: borderRadius,
-        overlayColor: WidgetStatePropertyAll(
-          Colors.blue.withAlpha(
-            isDark ? 28 : 15,
-          ),
-        ),
-        hoverColor: Colors.blue.withAlpha(
-          isDark ? 27 : 14,
-        ),
+        overlayColor: WidgetStatePropertyAll(overlay),
+        hoverColor: overlay,
         child: Ink(
           width: double.infinity,
-          height: 40,
+          height: 44,
           decoration: BoxDecoration(
-            color: theme.colorScheme.secondary,
+            color: colorScheme.primaryContainer,
             borderRadius: borderRadius,
           ),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.blue.withAlpha(
-                isDark ? 26 : 15,
-              ),
-              borderRadius: borderRadius,
-            ),
-            child: Center(
-              child: Text(
-                AppLocalizations.of(context).sourceCode,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w500,
-                  color: Colors.blue,
-                ),
+          child: Center(
+            child: Text(
+              AppLocalizations.of(context).sourceCode,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: colorScheme.onPrimaryContainer,
               ),
             ),
           ),

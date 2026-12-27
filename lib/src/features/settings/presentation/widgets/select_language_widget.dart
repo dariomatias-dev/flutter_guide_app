@@ -54,27 +54,26 @@ class SelectLanguageWidget extends ConsumerWidget {
               child: Text(
                 language.name,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             );
           },
         ),
-        elevation: 8,
       ),
     );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textColor = Theme.of(context).colorScheme.primary;
+    final textColor = Theme.of(context).colorScheme.onSurfaceVariant;
     final selectedLanguage = ref.watch(selectLanguageViewModelProvider);
 
     return ListTileItemWidget(
       onTap: () {
         _showLanguageMenu(context, ref);
       },
-      icon: Icons.language,
+      icon: Icons.translate_rounded,
       title: title,
       trailingWidgets: <Widget>[
         Row(
@@ -86,9 +85,11 @@ class SelectLanguageWidget extends ConsumerWidget {
                 context,
               ).textTheme.bodyMedium?.copyWith(color: textColor),
             ),
+            const SizedBox(width: AppSpacing.xs),
             Icon(
-              Icons.arrow_drop_down,
+              Icons.unfold_more_rounded,
               color: textColor,
+              size: 20,
             ),
           ],
         ),

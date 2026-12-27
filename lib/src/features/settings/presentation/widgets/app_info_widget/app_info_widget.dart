@@ -1,3 +1,4 @@
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/features/settings/presentation/providers/app_version_view_model_provider.dart';
@@ -11,7 +12,7 @@ class AppInfoWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textColor = Theme.of(context).textTheme.bodyMedium?.color;
+    final theme = Theme.of(context);
     final appVersion = ref.watch(appVersionViewModelProvider);
     final versionLabel =
         '${AppLocalizations.of(context).version} ${appVersion.value ?? '...'}';
@@ -19,26 +20,32 @@ class AppInfoWidget extends ConsumerWidget {
     return Center(
       child: Column(
         children: <Widget>[
-          Image.asset(
-            'assets/icons/flutter_guide_icon.png',
-            width: 52,
-            height: 52,
-            excludeFromSemantics: true,
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(AppRadius.extraLarge),
+            ),
+            child: Image.asset(
+              'assets/icons/flutter_guide_icon.png',
+              width: 48,
+              height: 48,
+              excludeFromSemantics: true,
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           Text(
             'FlutterGuide',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(color: textColor ?? Colors.black),
+            style: theme.textTheme.titleLarge,
           ),
+          const SizedBox(height: AppSpacing.xxs),
           Text(
             versionLabel,
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(color: textColor ?? Colors.black),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.xl),
           const SourceCodeButtonWidget(),
         ],
       ),
