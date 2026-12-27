@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 /// The available floating action button variants.
@@ -49,16 +47,14 @@ class FloatingActionButtonSample extends StatelessWidget {
     BuildContext context,
     FloatingActionButtonType floatingActionButtonType,
   ) {
-    unawaited(
-      Navigator.push<void>(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) {
-            return FloatingActionButtonScreen(
-              floatingActionButtonType: floatingActionButtonType,
-            );
-          },
-        ),
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) {
+          return FloatingActionButtonScreen(
+            floatingActionButtonType: floatingActionButtonType,
+          );
+        },
       ),
     );
   }

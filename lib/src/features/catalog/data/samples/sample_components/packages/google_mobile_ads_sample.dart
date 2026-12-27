@@ -26,11 +26,9 @@ class _GoogleMobileAdsSampleState extends State<GoogleMobileAdsSample> {
   void _navigateTo(
     Widget screen,
   ) {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (context) => screen,
-        ),
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (context) => screen,
       ),
     );
   }

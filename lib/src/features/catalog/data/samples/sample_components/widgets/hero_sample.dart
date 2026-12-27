@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -22,11 +20,9 @@ class HeroSample extends StatelessWidget {
       body: Center(
         child: GestureDetector(
           onTap: () {
-            unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (context) => const _HeroDetailsScreen(),
-                ),
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const _HeroDetailsScreen(),
               ),
             );
           },

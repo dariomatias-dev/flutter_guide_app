@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
@@ -33,12 +31,10 @@ class _RootNavigationState extends ConsumerState<RootNavigation> {
 
   void _handleNavigationChange(int index) {
     if (_pageController.hasClients && _pageController.page?.round() != index) {
-      unawaited(
-        _pageController.animateToPage(
-          index,
-          duration: AppDurations.base,
-          curve: Curves.easeInOut,
-        ),
+      _pageController.animateToPage(
+        index,
+        duration: AppDurations.base,
+        curve: Curves.easeInOut,
       );
     }
   }

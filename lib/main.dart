@@ -46,6 +46,10 @@ Future<void> main() async {
 /// unguarded, any of them aborts before [runApp] and leaves a black screen
 /// with nothing to act on, so a failure surfaces as a screen offering to run
 /// the whole sequence again.
+///
+/// The ads SDK is configured before it initializes: it initializes on a
+/// background thread that holds a lock while it waits for the main thread, so
+/// the reverse order blocks both and the app never draws.
 Future<void> _start() async {
   try {
     final appEnv = DotenvAppEnv();
@@ -53,12 +57,12 @@ Future<void> _start() async {
 
     final sharedPreferences = await SharedPreferences.getInstance();
 
-    unawaited(MobileAds.instance.initialize());
     unawaited(
       MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(testDeviceIds: appEnv.testDeviceIds),
       ),
     );
+    unawaited(MobileAds.instance.initialize());
 
     runApp(
       ProviderScope(

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -23,14 +21,12 @@ class LoginScreenSample extends StatelessWidget {
       body: Center(
         child: ElevatedButton(
           onPressed: () {
-            unawaited(
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const LoginScreen();
-                  },
-                ),
+            Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) {
+                  return const LoginScreen();
+                },
               ),
             );
           },

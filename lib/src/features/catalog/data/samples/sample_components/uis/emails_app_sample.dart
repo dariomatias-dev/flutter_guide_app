@@ -138,14 +138,12 @@ class EmailsAppSample extends StatelessWidget {
       body: Center(
         child: ElevatedButton(
           onPressed: () {
-            unawaited(
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const EmailsScreen();
-                  },
-                ),
+            Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) {
+                  return const EmailsScreen();
+                },
               ),
             );
           },
@@ -970,18 +968,16 @@ class _EmailWidgetState extends State<EmailWidget> {
   late String date;
 
   void _navigateToEmailScreen() {
-    unawaited(
-      Navigator.push<void>(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) {
-            return EmailScreen(
-              email: widget.email,
-              emailsNotifier: widget.emailsNotifier,
-              removeEmail: widget.removeEmail,
-            );
-          },
-        ),
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) {
+          return EmailScreen(
+            email: widget.email,
+            emailsNotifier: widget.emailsNotifier,
+            removeEmail: widget.removeEmail,
+          );
+        },
       ),
     );
   }

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -23,14 +22,12 @@ class LoginWithBackgroundImageScreenSample extends StatelessWidget {
       body: Center(
         child: ElevatedButton(
           onPressed: () {
-            unawaited(
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const LoginWitBackgroundScreen();
-                  },
-                ),
+            Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) {
+                  return const LoginWitBackgroundScreen();
+                },
               ),
             );
           },

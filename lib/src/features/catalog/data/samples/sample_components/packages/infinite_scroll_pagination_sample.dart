@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
@@ -26,48 +24,28 @@ class _InfiniteScrollPaginationSampleState
     extends State<InfiniteScrollPaginationSample> {
   static const _pageSize = 20;
   static const _maxPages = 5;
-  final PagingController<int, int> _controller = PagingController(
-    firstPageKey: 0,
-  );
-  bool _isDisposed = false;
 
-  Future<void> _fetchPage(int pageKey) async {
+  late final _controller = PagingController<int, int>(
+    getNextPageKey: (state) {
+      final isLastPage = (state.keys?.length ?? 0) >= _maxPages;
+
+      return isLastPage ? null : state.nextIntPageKey;
+    },
+    fetchPage: _fetchPage,
+  );
+
+  Future<List<int>> _fetchPage(int pageKey) async {
     await Future<void>.delayed(const Duration(seconds: 3));
 
-    if (_isDisposed) {
-      return;
-    }
-
-    final items = List.generate(_pageSize, (index) {
-      return pageKey * _pageSize + index + 1;
+    // Page keys start at 1.
+    return List.generate(_pageSize, (index) {
+      return (pageKey - 1) * _pageSize + index + 1;
     });
-
-    if (pageKey + 1 >= _maxPages) {
-      _controller.appendLastPage(items);
-    } else {
-      _controller.appendPage(items, pageKey + 1);
-    }
-  }
-
-  void _pageRequestListener(
-    int pageKey,
-  ) {
-    unawaited(_fetchPage(pageKey));
-  }
-
-  @override
-  void initState() {
-    _controller.addPageRequestListener(_pageRequestListener);
-
-    super.initState();
   }
 
   @override
   void dispose() {
-    _isDisposed = true;
-    _controller
-      ..removePageRequestListener(_pageRequestListener)
-      ..dispose();
+    _controller.dispose();
 
     super.dispose();
   }
@@ -75,15 +53,21 @@ class _InfiniteScrollPaginationSampleState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: PagedListView(
-        pagingController: _controller,
-        builderDelegate: PagedChildBuilderDelegate(
-          itemBuilder: (context, item, index) {
-            return ListTile(
-              title: Text('Item $item'),
-            );
-          },
-        ),
+      body: PagingListener(
+        controller: _controller,
+        builder: (context, state, fetchNextPage) {
+          return PagedListView<int, int>(
+            state: state,
+            fetchNextPage: fetchNextPage,
+            builderDelegate: PagedChildBuilderDelegate(
+              itemBuilder: (context, item, index) {
+                return ListTile(
+                  title: Text('Item $item'),
+                );
+              },
+            ),
+          );
+        },
       ),
     );
   }

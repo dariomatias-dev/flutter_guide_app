@@ -80,12 +80,10 @@ class ComponentSampleController {
 
     tabController.animateTo(currentTabIndex);
 
-    unawaited(
-      pageController.animateToPage(
-        currentTabIndex,
-        duration: AppDurations.base,
-        curve: Curves.easeInOut,
-      ),
+    pageController.animateToPage(
+      currentTabIndex,
+      duration: AppDurations.base,
+      curve: Curves.easeInOut,
     );
   }
 

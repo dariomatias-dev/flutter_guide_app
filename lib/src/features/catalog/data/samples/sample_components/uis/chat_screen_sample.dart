@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -159,14 +157,12 @@ class ChatScreenSample extends StatelessWidget {
       body: Center(
         child: ElevatedButton(
           onPressed: () {
-            unawaited(
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const ChatScreen();
-                  },
-                ),
+            Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) {
+                  return const ChatScreen();
+                },
               ),
             );
           },

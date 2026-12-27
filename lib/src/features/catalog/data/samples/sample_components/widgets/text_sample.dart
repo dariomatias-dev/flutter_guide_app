@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -22,14 +20,12 @@ class TextSample extends StatefulWidget {
 
 class _TextSampleState extends State<TextSample> {
   void navigateTo(StatelessWidget screen) {
-    unawaited(
-      Navigator.push<void>(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) {
-            return screen;
-          },
-        ),
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) {
+          return screen;
+        },
       ),
     );
   }

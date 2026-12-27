@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
@@ -57,9 +55,9 @@ class _ComponentGroupWidgetState extends ConsumerState<ComponentGroupWidget>
     });
 
     if (_isExpanded) {
-      unawaited(_animationController.forward());
+      _animationController.forward();
     } else {
-      unawaited(_animationController.reverse());
+      _animationController.reverse();
     }
   }
 

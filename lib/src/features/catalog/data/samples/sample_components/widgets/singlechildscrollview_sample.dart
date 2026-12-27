@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -60,14 +58,12 @@ class CustomElevatedButton extends StatelessWidget {
       height: 36,
       child: ElevatedButton(
         onPressed: () {
-          unawaited(
-            Navigator.push<void>(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) {
-                  return screenToNavigate;
-                },
-              ),
+          Navigator.push<void>(
+            context,
+            MaterialPageRoute<void>(
+              builder: (context) {
+                return screenToNavigate;
+              },
             ),
           );
         },
