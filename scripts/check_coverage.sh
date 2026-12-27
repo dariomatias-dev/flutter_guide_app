@@ -6,7 +6,7 @@
 # declarations and nothing in them can be covered by a test of the app. The
 # catalog samples under lib/src/features/catalog/data/samples/ are the
 # teaching material the app renders to the user: nearly 7000 lines of it,
-# which drag the reported figure from 95% to 24% without saying anything
+# which drag the reported figure from 95% to 26% without saying anything
 # about the app's own code.
 #
 # Usage: scripts/check_coverage.sh <lcov-file> <minimum-percent>

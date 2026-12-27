@@ -1,5 +1,8 @@
 /// Display names of the widget samples.
 abstract final class WidgetNames {
+  /// Display name of the `AbsorbPointer` component.
+  static const absorbPointerWidget = 'AbsorbPointer';
+
   /// Display name of the `ActionChip` component.
   static const actionChipMaterial = 'ActionChip';
 
@@ -11,6 +14,9 @@ abstract final class WidgetNames {
 
   /// Display name of the `AnimatedAlign` component.
   static const animatedAlignWidget = 'AnimatedAlign';
+
+  /// Display name of the `AnimatedBuilder` component.
+  static const animatedBuilderWidget = 'AnimatedBuilder';
 
   /// Display name of the `AnimatedContainer` component.
   static const animatedContainerWidget = 'AnimatedContainer';
@@ -24,11 +30,23 @@ abstract final class WidgetNames {
   /// Display name of the `AnimatedOpacity` component.
   static const animatedOpacityWidget = 'AnimatedOpacity';
 
+  /// Display name of the `AnimatedPadding` component.
+  static const animatedPaddingWidget = 'AnimatedPadding';
+
+  /// Display name of the `AnimatedPositioned` component.
+  static const animatedPositionedWidget = 'AnimatedPositioned';
+
+  /// Display name of the `AnimatedSize` component.
+  static const animatedSizeWidget = 'AnimatedSize';
+
   /// Display name of the `AnimatedSwitcher` component.
   static const animatedSwitcherWidget = 'AnimatedSwitcher';
 
   /// Display name of the `AppBar` component.
   static const appBarMaterial = 'AppBar';
+
+  /// Display name of the `AspectRatio` component.
+  static const aspectRatioWidget = 'AspectRatio';
 
   /// Display name of the `Autocomplete` component.
   static const autocompleteMaterial = 'Autocomplete';
@@ -171,6 +189,9 @@ abstract final class WidgetNames {
   /// Display name of the `CupertinoTimerPicker` component.
   static const cupertinoTimerPickerCupertino = 'CupertinoTimerPicker';
 
+  /// Display name of the `CustomPaint` component.
+  static const customPaintWidget = 'CustomPaint';
+
   /// Display name of the `CustomScrollView` component.
   static const customScrollViewWidget = 'CustomScrollView';
 
@@ -225,6 +246,9 @@ abstract final class WidgetNames {
   /// Display name of the `FilterChip` component.
   static const filterChipMaterial = 'FilterChip';
 
+  /// Display name of the `FittedBox` component.
+  static const fittedBoxWidget = 'FittedBox';
+
   /// Display name of the `Flexible` component.
   static const flexibleWidget = 'Flexible';
 
@@ -239,6 +263,9 @@ abstract final class WidgetNames {
 
   /// Display name of the `Form` component.
   static const formWidget = 'Form';
+
+  /// Display name of the `FractionallySizedBox` component.
+  static const fractionallySizedBoxWidget = 'FractionallySizedBox';
 
   /// Display name of the `FutureBuilder` component.
   static const futureBuilderWidget = 'FutureBuilder';
@@ -273,6 +300,9 @@ abstract final class WidgetNames {
   /// Display name of the `InteractiveViewer` component.
   static const interactiveViewerWidget = 'InteractiveViewer';
 
+  /// Display name of the `LayoutBuilder` component.
+  static const layoutBuilderWidget = 'LayoutBuilder';
+
   /// Display name of the `LinearProgressIndicator` component.
   static const linearProgressIndicatorMaterial = 'LinearProgressIndicator';
 
@@ -294,6 +324,9 @@ abstract final class WidgetNames {
   /// Display name of the `NavigationBar` component.
   static const navigationBarMaterial = 'NavigationBar';
 
+  /// Display name of the `NavigationDrawer` component.
+  static const navigationDrawerMaterial = 'NavigationDrawer';
+
   /// Display name of the `NavigationRail` component.
   static const navigationRailMaterial = 'NavigationRail';
 
@@ -309,6 +342,9 @@ abstract final class WidgetNames {
   /// Display name of the `OverflowBar` component.
   static const overflowBarWidget = 'OverflowBar';
 
+  /// Display name of the `Padding` component.
+  static const paddingWidget = 'Padding';
+
   /// Display name of the `PageView` component.
   static const pageViewWidget = 'PageView';
 
@@ -317,6 +353,9 @@ abstract final class WidgetNames {
 
   /// Display name of the `Placeholder` component.
   static const placeholderWidget = 'Placeholder';
+
+  /// Display name of the `PopScope` component.
+  static const popScopeWidget = 'PopScope';
 
   /// Display name of the `PopupMenuButton` component.
   static const popupMenuButtonMaterial = 'PopupMenuButton';
@@ -342,6 +381,9 @@ abstract final class WidgetNames {
   /// Display name of the `RichText` component.
   static const richTextWidget = 'RichText';
 
+  /// Display name of the `RotatedBox` component.
+  static const rotatedBoxWidget = 'RotatedBox';
+
   /// Display name of the `Row` component.
   static const rowWidget = 'Row';
 
@@ -366,6 +408,9 @@ abstract final class WidgetNames {
   /// Display name of the `SelectableText` component.
   static const selectableTextMaterial = 'SelectableText';
 
+  /// Display name of the `ShaderMask` component.
+  static const shaderMaskWidget = 'ShaderMask';
+
   /// Display name of the `SimpleDialog` component.
   static const simpleDialogMaterial = 'SimpleDialog';
 
@@ -377,6 +422,18 @@ abstract final class WidgetNames {
 
   /// Display name of the `Slider` component.
   static const sliderMaterial = 'Slider';
+
+  /// Display name of the `SliverAppBar` component.
+  static const sliverAppBarMaterial = 'SliverAppBar';
+
+  /// Display name of the `SliverGrid` component.
+  static const sliverGridWidget = 'SliverGrid';
+
+  /// Display name of the `SliverList` component.
+  static const sliverListWidget = 'SliverList';
+
+  /// Display name of the `SliverPersistentHeader` component.
+  static const sliverPersistentHeaderWidget = 'SliverPersistentHeader';
 
   /// Display name of the `SnackBar` component.
   static const snackBarMaterial = 'SnackBar';
@@ -390,11 +447,17 @@ abstract final class WidgetNames {
   /// Display name of the `Stepper` component.
   static const stepperMaterial = 'Stepper';
 
+  /// Display name of the `StreamBuilder` component.
+  static const streamBuilderWidget = 'StreamBuilder';
+
   /// Display name of the `Switch` component.
   static const switchWidget = 'Switch';
 
   /// Display name of the `SwitchListTile` component.
   static const switchListTileMaterial = 'SwitchListTile';
+
+  /// Display name of the `TabBarView` component.
+  static const tabBarViewMaterial = 'TabBarView';
 
   /// Display name of the `Table` component.
   static const tableWidget = 'Table';
@@ -422,6 +485,12 @@ abstract final class WidgetNames {
 
   /// Display name of the `Tooltip` component.
   static const tooltipMaterial = 'Tooltip';
+
+  /// Display name of the `Transform` component.
+  static const transformWidget = 'Transform';
+
+  /// Display name of the `TweenAnimationBuilder` component.
+  static const tweenAnimationBuilderWidget = 'TweenAnimationBuilder';
 
   /// Display name of the `ValueListenableBuilder` component.
   static const valueListenableBuilderWidget = 'ValueListenableBuilder';

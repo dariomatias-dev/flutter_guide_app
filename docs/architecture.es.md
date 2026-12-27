@@ -239,14 +239,14 @@ coincide con su fuente.
 ## Las muestras del catálogo
 
 [`features/catalog/data/samples/`](../lib/src/features/catalog/data/samples)
-tiene 226 archivos, y son el producto: el código que la app le muestra al
+tiene 251 archivos, y son el producto: el código que la app le muestra al
 usuario como material didáctico. Son datos, no código de la app, y siguen reglas
 distintas a propósito.
 
 - **Los literales quedan a la vista.** Una muestra que lee un token de espaciado
   enseña un token cuyo valor el lector no puede ver.
-- **Quedan fuera del gate de cobertura.** Sus 6967 líneas cubribles arrastran la
-  cifra del 95% al 24% sin decir nada sobre la app. La exclusión vive en
+- **Quedan fuera del gate de cobertura.** Sus 7412 líneas cubribles arrastran la
+  cifra del 95% al 26% sin decir nada sobre la app. La exclusión vive en
   [`check_coverage.sh`](../scripts/check_coverage.sh) y se repite en
   `codecov.yml`.
 - **Registro, no cableado.** Una muestra es un `ComponentModel` en

@@ -15,8 +15,14 @@ abstract final class FunctionNames {
   /// Display name of the `showCupertinoModalPopup` component.
   static const showCupertinoModalPopupCupertino = 'showCupertinoModalPopup';
 
+  /// Display name of the `showCupertinoSheet` component.
+  static const showCupertinoSheetCupertino = 'showCupertinoSheet';
+
   /// Display name of the `showDatePicker` component.
   static const showDatePickerMaterial = 'showDatePicker';
+
+  /// Display name of the `showDateRangePicker` component.
+  static const showDateRangePickerMaterial = 'showDateRangePicker';
 
   /// Display name of the `showDialog` component.
   static const showDialogMaterial = 'showDialog';

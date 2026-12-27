@@ -56,14 +56,14 @@ a layer it has no content for.
 
 ## The catalog samples are data, not app code
 
-`lib/src/features/catalog/data/samples/` holds 226 sample files: the code the
+`lib/src/features/catalog/data/samples/` holds 251 sample files: the code the
 app renders to the user as teaching material. They follow different rules from
 everything else, deliberately:
 
 - They keep literal values inline. A sample that reads `AppSpacing.md` teaches
   a token the reader cannot see the value of.
-- They are excluded from the coverage gate. Their 6967 coverable lines drag
-  the reported figure from 95% to 24% while saying nothing about the app.
+- They are excluded from the coverage gate. Their 7412 coverable lines drag
+  the reported figure from 95% to 26% while saying nothing about the app.
 - A sample is registered in `data/samples/sample_definitions/` and resolved by
   `presentation/samples/sample_registry.dart`. Adding a sample means adding it
   to a definition list, not wiring a new screen.

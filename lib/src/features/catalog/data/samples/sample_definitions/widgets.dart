@@ -1,16 +1,22 @@
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
 import 'package:flutter_guide/src/features/catalog/data/models/component_model.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/absorbpointer_sample.dart';
 // Samples
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/actionchip_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/alertdialog_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/align_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedalign_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedbuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedcontainer_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedcrossfade_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedlist_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedopacity_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedpadding_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedpositioned_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedsize_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/animatedswitcher_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/appbar_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/aspectratio_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/autocomplete_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/backbutton_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/backdropfilter_sample.dart';
@@ -56,6 +62,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/cupertinotabscaffold_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/cupertinotextfield_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/cupertinotimerpicker_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/custompaint_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/customscrollview_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/datatable_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/decoratedbox_sample.dart';
@@ -74,11 +81,13 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/expansiontile_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/filledbutton_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/filterchip_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/fittedbox_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/flexible_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/floatingactionbutton_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/flow_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/flutterlogo_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/form_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/fractionallysizedbox_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/futurebuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/gesturedetector_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/gridview_sample.dart';
@@ -90,6 +99,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/inkwell_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/inputchip_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/interactiveviewer_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/layoutbuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/linearprogressindicator_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/listenablebuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/listtile_sample.dart';
@@ -97,14 +107,17 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/material_banner_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/menuanchor_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/navigationbar_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/navigationdrawer_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/navigationrail_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/nestedscrollview_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/opacity_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/outlinedbutton_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/overflowbar_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/padding_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/pageview_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/paginateddatatable_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/placeholder_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/popscope_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/popupmenubutton_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/positioned_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/radio_sample.dart';
@@ -113,6 +126,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/refreshindicator_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/reorderablelistview_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/richtext_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/rotatedbox_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/row_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/safearea_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/scaffold_sample.dart';
@@ -121,17 +135,24 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/searchbar_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/segmentedbutton_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/selectabletext_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/shadermask_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/simpledialog_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/singlechildscrollview_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/sizedbox_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/slider_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/sliverappbar_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/slivergrid_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/sliverlist_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/sliverpersistentheader_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/snackbar_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/spacer_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/stack_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/stepper_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/streambuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/switch_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/switchlisttile_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/tabbar_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/tabbarview_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/table_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/text_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/textbutton_sample.dart';
@@ -140,6 +161,8 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/theme_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/togglebuttons_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/tooltip_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/transform_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/tweenanimationbuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/valuelistenablebuilder_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/visibility_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/widgets/wrap_sample.dart';
@@ -148,6 +171,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// All widget samples shown in the catalog.
 const widgets = <ComponentModel>[
+  ComponentModel(
+    name: WidgetNames.absorbPointerWidget,
+    icon: Icons.do_not_touch,
+    sample: AbsorbPointerSample(),
+    type: ComponentType.widget,
+  ),
   ComponentModel(
     name: WidgetNames.actionChipMaterial,
     icon: Icons.label_outline,
@@ -172,6 +201,12 @@ const widgets = <ComponentModel>[
     name: WidgetNames.animatedAlignWidget,
     icon: Icons.center_focus_strong,
     sample: AnimatedAlignSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.animatedBuilderWidget,
+    icon: Icons.animation,
+    sample: AnimatedBuilderSample(),
     type: ComponentType.widget,
   ),
   ComponentModel(
@@ -200,6 +235,24 @@ const widgets = <ComponentModel>[
     type: ComponentType.widget,
   ),
   ComponentModel(
+    name: WidgetNames.animatedPaddingWidget,
+    icon: Icons.padding,
+    sample: AnimatedPaddingSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.animatedPositionedWidget,
+    icon: Icons.open_with,
+    sample: AnimatedPositionedSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.animatedSizeWidget,
+    icon: Icons.open_in_full,
+    sample: AnimatedSizeSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.animatedSwitcherWidget,
     icon: Icons.swap_horiz,
     sample: AnimatedSwitcherSample(),
@@ -210,6 +263,12 @@ const widgets = <ComponentModel>[
     icon: Icons.menu,
     sample: AppBarSample(),
     type: ComponentType.material,
+  ),
+  ComponentModel(
+    name: WidgetNames.aspectRatioWidget,
+    icon: Icons.aspect_ratio,
+    sample: AspectRatioSample(),
+    type: ComponentType.widget,
   ),
   ComponentModel(
     name: WidgetNames.autocompleteMaterial,
@@ -498,6 +557,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.cupertino,
   ),
   ComponentModel(
+    name: WidgetNames.customPaintWidget,
+    icon: Icons.brush,
+    sample: CustomPaintSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.customScrollViewWidget,
     icon: Icons.view_agenda,
     sample: CustomScrollViewSample(),
@@ -612,6 +677,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.material,
   ),
   ComponentModel(
+    name: WidgetNames.fittedBoxWidget,
+    icon: Icons.fit_screen,
+    sample: FittedBoxSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.flexibleWidget,
     icon: Icons.expand,
     sample: FlexibleSample(),
@@ -640,6 +711,12 @@ const widgets = <ComponentModel>[
     name: WidgetNames.formWidget,
     icon: Icons.assignment_outlined,
     sample: FormSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.fractionallySizedBoxWidget,
+    icon: Icons.percent,
+    sample: FractionallySizedBoxSample(),
     type: ComponentType.widget,
   ),
   ComponentModel(
@@ -715,6 +792,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.widget,
   ),
   ComponentModel(
+    name: WidgetNames.layoutBuilderWidget,
+    icon: Icons.space_dashboard_outlined,
+    sample: LayoutBuilderSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.linearProgressIndicatorMaterial,
     icon: Icons.cached,
     videoId: 'O-rhXZLtpv0',
@@ -761,6 +844,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.material,
   ),
   ComponentModel(
+    name: WidgetNames.navigationDrawerMaterial,
+    icon: Icons.menu_open,
+    sample: NavigationDrawerSample(),
+    type: ComponentType.material,
+  ),
+  ComponentModel(
     name: WidgetNames.navigationRailMaterial,
     icon: Icons.view_carousel,
     videoId: 'y9xchtVTtqQ',
@@ -793,6 +882,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.widget,
   ),
   ComponentModel(
+    name: WidgetNames.paddingWidget,
+    icon: Icons.padding,
+    sample: PaddingSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.pageViewWidget,
     icon: Icons.view_carousel,
     videoId: 'J1gE9xvph-A',
@@ -810,6 +905,12 @@ const widgets = <ComponentModel>[
     icon: Icons.border_clear,
     videoId: 'LPe56fezmoo',
     sample: PlaceholderSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.popScopeWidget,
+    icon: Icons.exit_to_app,
+    sample: PopScopeSample(),
     type: ComponentType.widget,
   ),
   ComponentModel(
@@ -864,6 +965,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.widget,
   ),
   ComponentModel(
+    name: WidgetNames.rotatedBoxWidget,
+    icon: Icons.rotate_90_degrees_ccw,
+    sample: RotatedBoxSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.rowWidget,
     icon: Icons.view_week,
     sample: RowSample(),
@@ -914,6 +1021,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.material,
   ),
   ComponentModel(
+    name: WidgetNames.shaderMaskWidget,
+    icon: Icons.gradient,
+    sample: ShaderMaskSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.simpleDialogMaterial,
     icon: Icons.chat_bubble_outline,
     sample: SimpleDialogSample(),
@@ -938,6 +1051,30 @@ const widgets = <ComponentModel>[
     videoId: 'ufb4gIPDmEs',
     sample: SliderSample(),
     type: ComponentType.material,
+  ),
+  ComponentModel(
+    name: WidgetNames.sliverAppBarMaterial,
+    icon: Icons.web_asset,
+    sample: SliverAppBarSample(),
+    type: ComponentType.material,
+  ),
+  ComponentModel(
+    name: WidgetNames.sliverGridWidget,
+    icon: Icons.grid_view,
+    sample: SliverGridSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.sliverListWidget,
+    icon: Icons.view_list,
+    sample: SliverListSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.sliverPersistentHeaderWidget,
+    icon: Icons.push_pin_outlined,
+    sample: SliverPersistentHeaderSample(),
+    type: ComponentType.widget,
   ),
   ComponentModel(
     name: WidgetNames.snackBarMaterial,
@@ -967,6 +1104,12 @@ const widgets = <ComponentModel>[
     type: ComponentType.material,
   ),
   ComponentModel(
+    name: WidgetNames.streamBuilderWidget,
+    icon: Icons.stream,
+    sample: StreamBuilderSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
     name: WidgetNames.switchWidget,
     icon: Icons.toggle_on,
     sample: SwitchSample(),
@@ -983,6 +1126,12 @@ const widgets = <ComponentModel>[
     icon: Icons.view_module,
     videoId: 'POtoEH-5l40',
     sample: TabBarSample(),
+    type: ComponentType.material,
+  ),
+  ComponentModel(
+    name: WidgetNames.tabBarViewMaterial,
+    icon: Icons.tab,
+    sample: TabBarViewSample(),
     type: ComponentType.material,
   ),
   ComponentModel(
@@ -1036,6 +1185,18 @@ const widgets = <ComponentModel>[
     videoId: 'EeEfD5fI-5Q',
     sample: TooltipSample(),
     type: ComponentType.material,
+  ),
+  ComponentModel(
+    name: WidgetNames.transformWidget,
+    icon: Icons.transform,
+    sample: TransformSample(),
+    type: ComponentType.widget,
+  ),
+  ComponentModel(
+    name: WidgetNames.tweenAnimationBuilderWidget,
+    icon: Icons.timeline,
+    sample: TweenAnimationBuilderSample(),
+    type: ComponentType.widget,
   ),
   ComponentModel(
     name: WidgetNames.valueListenableBuilderWidget,

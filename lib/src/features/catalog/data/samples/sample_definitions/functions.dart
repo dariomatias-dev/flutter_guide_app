@@ -6,7 +6,9 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showbottomsheet_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showcupertinodialog_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showcupertinomodalpopup_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showcupertinosheet_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showdatepicker_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showdaterangepicker_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showdialog_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showgeneraldialog_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/functions/showlicensepage_sample.dart';
@@ -50,9 +52,21 @@ const functions = <ComponentModel>[
     type: ComponentType.function,
   ),
   ComponentModel(
+    name: FunctionNames.showCupertinoSheetCupertino,
+    icon: Icons.vertical_align_top,
+    sample: ShowCupertinoSheetSample(),
+    type: ComponentType.function,
+  ),
+  ComponentModel(
     name: FunctionNames.showDatePickerMaterial,
     icon: Icons.event_outlined,
     sample: ShowDatePickerSample(),
+    type: ComponentType.function,
+  ),
+  ComponentModel(
+    name: FunctionNames.showDateRangePickerMaterial,
+    icon: Icons.date_range_outlined,
+    sample: ShowDateRangePickerSample(),
     type: ComponentType.function,
   ),
   ComponentModel(

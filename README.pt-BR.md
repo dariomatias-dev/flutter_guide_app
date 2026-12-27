@@ -89,12 +89,12 @@ Os widgets são Material e Cupertino, as funções são funções essenciais do 
 
 | Categoria      | Quantidade |
 | -------------- | ---------- |
-| Widgets        | 142        |
+| Widgets        | 166        |
 | Pacotes        | 46         |
-| Funções        | 13         |
+| Funções        | 15         |
 | Elementos      | 9          |
 | Exemplos de UI | 5          |
-| **Total**      | **215**    |
+| **Total**      | **241**    |
 
 ## Tecnologias
 
