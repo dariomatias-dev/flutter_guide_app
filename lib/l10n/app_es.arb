@@ -99,5 +99,7 @@
   "startupErrorMessage": "Algo falló durante el inicio. Inténtalo de nuevo y reinstala la app si sigue fallando.",
   "unexpectedErrorTitle": "Algo salió mal",
   "unexpectedErrorMessage": "Esta pantalla no se cargó. Vuelve e inténtalo de nuevo.",
-  "retry": "Intentar de nuevo"
+  "retry": "Intentar de nuevo",
+  "elementsDescription": "Bloques reutilizables",
+  "uisDescription": "Pantallas completas y listas"
 }

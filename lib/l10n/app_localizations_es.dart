@@ -314,4 +314,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get retry => 'Intentar de nuevo';
+
+  @override
+  String get elementsDescription => 'Bloques reutilizables';
+
+  @override
+  String get uisDescription => 'Pantallas completas y listas';
 }

@@ -314,4 +314,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get retry => 'Tentar de novo';
+
+  @override
+  String get elementsDescription => 'Blocos reutilizáveis';
+
+  @override
+  String get uisDescription => 'Telas completas e prontas';
 }

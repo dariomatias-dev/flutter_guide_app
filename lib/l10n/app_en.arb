@@ -409,5 +409,13 @@
   "retry": "Try again",
   "@retry": {
     "description": "Button that runs the failed operation again."
+  },
+  "elementsDescription": "Reusable building blocks",
+  "@elementsDescription": {
+    "description": "Short line under the Elements entry on the home screen."
+  },
+  "uisDescription": "Complete, ready-made screens",
+  "@uisDescription": {
+    "description": "Short line under the UIs entry on the home screen."
   }
 }

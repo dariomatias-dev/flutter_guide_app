@@ -11,27 +11,30 @@ class ComponentGroupsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Padding(
           padding: const EdgeInsets.only(
-            left: AppSpacing.md,
+            left: AppSpacing.xl,
+            bottom: AppSpacing.xs,
           ),
           child: Text(
             AppLocalizations.of(context).components,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Colors.grey.shade600,
-            ),
+            style: theme.textTheme.titleLarge,
           ),
         ),
-        const SizedBox(height: 4),
-        Column(
-          children: List.generate(componentGroups.length, (index) {
-            return ComponentGroupWidget(
-              componentGroup: componentGroups[index],
-            );
-          }),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+          child: Column(
+            children: List.generate(componentGroups.length, (index) {
+              return ComponentGroupWidget(
+                componentGroup: componentGroups[index],
+              );
+            }),
+          ),
         ),
       ],
     );

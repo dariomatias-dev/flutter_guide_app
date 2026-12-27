@@ -5,7 +5,7 @@ import 'package:flutter_guide/src/features/home/widgets/component_groups/compone
 /// The predefined component groups shown on the home screen.
 final componentGroups = <ComponentGroupModel>[
   ComponentGroupModel(
-    icon: Icons.text_fields,
+    icon: Icons.text_fields_rounded,
     title: (l10n) => l10n.textGroup,
     components: <String>[
       WidgetNames.editableTextWidget,
@@ -15,7 +15,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.crop_16_9,
+    icon: Icons.smart_button_rounded,
     title: (l10n) => l10n.buttonGroup,
     components: <String>[
       WidgetNames.backButtonMaterial,
@@ -34,7 +34,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.assignment_outlined,
+    icon: Icons.edit_note_rounded,
     title: (l10n) => l10n.formGroup,
     components: <String>[
       WidgetNames.autocompleteMaterial,
@@ -61,7 +61,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.event,
+    icon: Icons.event_rounded,
     title: (l10n) => l10n.pickerGroup,
     components: <String>[
       WidgetNames.cupertinoDatePickerCupertino,
@@ -70,7 +70,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.format_list_bulleted,
+    icon: Icons.format_list_bulleted_rounded,
     title: (l10n) => l10n.listGroup,
     components: <String>[
       WidgetNames.cupertinoListTileCupertino,
@@ -85,7 +85,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.dashboard_outlined,
+    icon: Icons.dashboard_rounded,
     title: (l10n) => l10n.layoutGroup,
     components: <String>[
       WidgetNames.alignWidget,
@@ -108,7 +108,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.navigation_outlined,
+    icon: Icons.explore_rounded,
     title: (l10n) => l10n.navigationGroup,
     components: <String>[
       WidgetNames.appBarMaterial,
@@ -127,7 +127,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.chat_bubble_outline,
+    icon: Icons.chat_bubble_rounded,
     title: (l10n) => l10n.dialogAndOverlayGroup,
     components: <String>[
       WidgetNames.alertDialogMaterial,
@@ -144,7 +144,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.info_outline,
+    icon: Icons.image_rounded,
     title: (l10n) => l10n.displayGroup,
     components: <String>[
       WidgetNames.actionChipMaterial,
@@ -169,7 +169,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.auto_awesome,
+    icon: Icons.auto_awesome_rounded,
     title: (l10n) => l10n.effectsGroup,
     components: <String>[
       WidgetNames.animatedAlignWidget,
@@ -187,7 +187,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.touch_app_outlined,
+    icon: Icons.touch_app_rounded,
     title: (l10n) => l10n.interactionGroup,
     components: <String>[
       WidgetNames.dismissibleMaterial,
@@ -199,7 +199,7 @@ final componentGroups = <ComponentGroupModel>[
     ],
   ),
   ComponentGroupModel(
-    icon: Icons.autorenew,
+    icon: Icons.construction_rounded,
     title: (l10n) => l10n.builderGroup,
     components: <String>[
       WidgetNames.futureBuilderWidget,

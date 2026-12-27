@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/di/floating_bar_clearance_provider.dart';
@@ -25,31 +26,45 @@ class HomeScreen extends ConsumerWidget {
       ),
       child: ListView(
         children: <Widget>[
-          const SizedBox(height: 20),
-          BorderListTileItemWidget(
-            title: appLocalizations.elements,
-            icon: Icons.list_alt,
-            onTap: () => unawaited(
-              CatalogRoute(
-                interfaceType: InterfaceTypeEnum.element.name,
-              ).push(context),
+          const SizedBox(height: AppSpacing.lg),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: BorderListTileItemWidget(
+                      title: appLocalizations.elements,
+                      description: appLocalizations.elementsDescription,
+                      icon: Icons.extension_rounded,
+                      emphasized: true,
+                      onTap: () => unawaited(
+                        CatalogRoute(
+                          interfaceType: InterfaceTypeEnum.element.name,
+                        ).push(context),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: BorderListTileItemWidget(
+                      title: appLocalizations.uis,
+                      description: appLocalizations.uisDescription,
+                      icon: Icons.web_rounded,
+                      onTap: () => unawaited(
+                        CatalogRoute(
+                          interfaceType: InterfaceTypeEnum.ui.name,
+                        ).push(context),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 8),
-          BorderListTileItemWidget(
-            title: appLocalizations.uis,
-            icon: Icons.web,
-            onTap: () => unawaited(
-              CatalogRoute(
-                interfaceType: InterfaceTypeEnum.ui.name,
-              ).push(context),
-            ),
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.xxxl),
           const ComponentGroupsWidget(),
-          // Keeps the last item clear of the floating bottom bar, whose
-          // height depends on the text scale and whose margin depends on
-          // gesture vs. 3-button system navigation.
           SizedBox(height: floatingBarClearance),
         ],
       ),

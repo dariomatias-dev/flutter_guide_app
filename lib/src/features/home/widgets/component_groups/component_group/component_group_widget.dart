@@ -87,11 +87,28 @@ class _ComponentGroupWidgetState extends ConsumerState<ComponentGroupWidget>
           title: widget.componentGroup.title(AppLocalizations.of(context)),
           icon: widget.componentGroup.icon,
           trailingWidgets: <Widget>[
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.xxs,
+              ),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(AppRadius.full),
+              ),
+              child: Text(
+                '${widget.componentGroup.components.length}',
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
             Icon(
               _isExpanded
                   ? Icons.keyboard_arrow_down_rounded
                   : Icons.keyboard_arrow_right_rounded,
-              color: Theme.of(context).colorScheme.primary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               size: 20,
             ),
           ],
@@ -113,7 +130,7 @@ class _ComponentGroupWidgetState extends ConsumerState<ComponentGroupWidget>
               );
 
               return CardWidget(
-                icon: component.icon ?? Icons.layers,
+                icon: component.icon ?? Icons.layers_rounded,
                 componentName: component.name,
                 componentType: ComponentType.widget,
                 videoId: component.videoId,

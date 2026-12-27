@@ -699,6 +699,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retry;
+
+  /// Short line under the Elements entry on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable building blocks'**
+  String get elementsDescription;
+
+  /// Short line under the UIs entry on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete, ready-made screens'**
+  String get uisDescription;
 }
 
 class _AppLocalizationsDelegate

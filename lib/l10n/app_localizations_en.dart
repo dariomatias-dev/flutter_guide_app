@@ -315,4 +315,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get elementsDescription => 'Reusable building blocks';
+
+  @override
+  String get uisDescription => 'Complete, ready-made screens';
 }
