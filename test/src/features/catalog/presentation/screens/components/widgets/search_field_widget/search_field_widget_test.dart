@@ -51,7 +51,7 @@ void main() {
       await tester.enterText(find.byType(TextFormField), 'Center');
       await tester.pump();
 
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byIcon(Icons.close_rounded));
       await tester.pump();
 
       expect(clearCount, 1);
@@ -61,13 +61,22 @@ void main() {
     testWidgets('labels the clear button', (tester) async {
       final l10n = await pumpField(tester);
 
+      await tester.enterText(find.byType(TextFormField), 'Center');
+      await tester.pump();
+
       expect(find.byTooltip(l10n.clearSearch), findsOneWidget);
+    });
+
+    testWidgets('hides the clear button while empty', (tester) async {
+      await pumpField(tester);
+
+      expect(find.byIcon(Icons.close_rounded), findsNothing);
     });
 
     testWidgets('renders the search icon', (tester) async {
       await pumpField(tester);
 
-      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
     });
   });
 

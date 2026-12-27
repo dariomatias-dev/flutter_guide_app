@@ -417,5 +417,13 @@
   "uisDescription": "Complete, ready-made screens",
   "@uisDescription": {
     "description": "Short line under the UIs entry on the home screen."
+  },
+  "decreaseFontSize": "Decrease font size",
+  "@decreaseFontSize": {
+    "description": "Tooltip of the action that shrinks the source code text."
+  },
+  "increaseFontSize": "Increase font size",
+  "@increaseFontSize": {
+    "description": "Tooltip of the action that enlarges the source code text."
   }
 }

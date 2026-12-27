@@ -1,3 +1,4 @@
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/component_sample_screen_inherited_widget.dart';
@@ -44,8 +45,8 @@ class ComponentSampleAppBarWidget extends StatelessWidget
       titleName: title,
       actions: <Widget>[
         PopupMenuButton(
-          surfaceTintColor: Colors.white,
-          iconColor: Theme.of(context).colorScheme.tertiary,
+          icon: const Icon(Icons.more_vert_rounded),
+          position: PopupMenuPosition.under,
           itemBuilder: (context) {
             return <PopupMenuEntry<dynamic>>[
               PopupMenuItem<void>(
@@ -53,8 +54,9 @@ class ComponentSampleAppBarWidget extends StatelessWidget
                   context,
                   filePath,
                 ),
-                child: Text(
-                  AppLocalizations.of(context).copy,
+                child: MenuItemLabelWidget(
+                  icon: Icons.copy_rounded,
+                  label: AppLocalizations.of(context).copy,
                 ),
               ),
               ...?popupMenuItems,
@@ -63,8 +65,9 @@ class ComponentSampleAppBarWidget extends StatelessWidget
                   filePath,
                   componentName,
                 ),
-                child: Text(
-                  AppLocalizations.of(context).share,
+                child: MenuItemLabelWidget(
+                  icon: Icons.share_rounded,
+                  label: AppLocalizations.of(context).share,
                 ),
               ),
             ];

@@ -1,3 +1,4 @@
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
@@ -55,8 +56,11 @@ class _FavoritePopupMenuItemWidgetState
                   name: widget.componentName,
                 );
           },
-          child: Text(
-            isSaved ? appLocalizations.remove : appLocalizations.save,
+          child: MenuItemLabelWidget(
+            icon: isSaved
+                ? Icons.bookmark_remove_rounded
+                : Icons.bookmark_add_outlined,
+            label: isSaved ? appLocalizations.remove : appLocalizations.save,
           ),
         );
       },

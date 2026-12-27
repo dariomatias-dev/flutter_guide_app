@@ -1,3 +1,4 @@
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/di/floating_bar_clearance_provider.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
@@ -74,7 +75,7 @@ class _ComponentsScreenState extends ConsumerState<ComponentsScreen> {
       body: InfinityScroll<Component>(
         header: Column(
           children: <Widget>[
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg),
             SearchFieldWidget(
               componentType: widget.componentType,
               onChange: _search,
@@ -89,12 +90,13 @@ class _ComponentsScreenState extends ConsumerState<ComponentsScreen> {
         items: _items,
         itemBuilder: (value) {
           return SizedBox(
-            height: 44,
+            height: 52,
             child: CardWidget(
               componentType: widget.componentType,
-              icon: value.icon ?? Icons.layers,
+              icon: value.icon ?? Icons.layers_rounded,
               componentName: value.name,
               videoId: value.videoId,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
             ),
           );
         },

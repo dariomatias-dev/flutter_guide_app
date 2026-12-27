@@ -52,7 +52,7 @@ void main() {
   }
 
   Finder fontButton(IconData icon) {
-    return find.widgetWithIcon(ComponentSampleFontSizeSelectorWidget, icon);
+    return find.widgetWithIcon(IconButton, icon);
   }
 
   double currentFontSize(WidgetTester tester) {
@@ -90,7 +90,7 @@ void main() {
       expect(find.byType(CodeTabWidget), findsOneWidget);
       expect(
         find.byType(ComponentSampleFontSizeSelectorWidget),
-        findsNWidgets(2),
+        findsOneWidget,
       );
     });
 
@@ -102,7 +102,7 @@ void main() {
       await openCodeTab(tester, l10n);
       expect(
         find.byType(ComponentSampleFontSizeSelectorWidget),
-        findsNWidgets(2),
+        findsOneWidget,
       );
 
       await tester.tap(find.text(l10n.preview));
@@ -119,7 +119,7 @@ void main() {
 
       final initial = currentFontSize(tester);
 
-      await tester.tap(fontButton(Icons.add));
+      await tester.tap(fontButton(Icons.text_increase_rounded));
       await tester.pumpAndSettle();
 
       expect(currentFontSize(tester), initial + 1);
@@ -131,7 +131,7 @@ void main() {
 
       final initial = currentFontSize(tester);
 
-      await tester.tap(fontButton(Icons.remove));
+      await tester.tap(fontButton(Icons.text_decrease_rounded));
       await tester.pumpAndSettle();
 
       expect(currentFontSize(tester), initial - 1);
@@ -142,17 +142,17 @@ void main() {
       await openCodeTab(tester, l10n);
 
       while (currentFontSize(tester) < ComponentSampleController.maxFontSize) {
-        await tester.tap(fontButton(Icons.add));
+        await tester.tap(fontButton(Icons.text_increase_rounded));
         await tester.pumpAndSettle();
       }
 
       expect(currentFontSize(tester), ComponentSampleController.maxFontSize);
 
-      final button = tester.widget<ComponentSampleFontSizeSelectorWidget>(
-        fontButton(Icons.add),
+      final button = tester.widget<IconButton>(
+        fontButton(Icons.text_increase_rounded),
       );
 
-      expect(button.action, isNull);
+      expect(button.onPressed, isNull);
     });
 
     testWidgets('stops decreasing at the minimum font size', (tester) async {
@@ -160,17 +160,17 @@ void main() {
       await openCodeTab(tester, l10n);
 
       while (currentFontSize(tester) > ComponentSampleController.minFontSize) {
-        await tester.tap(fontButton(Icons.remove));
+        await tester.tap(fontButton(Icons.text_decrease_rounded));
         await tester.pumpAndSettle();
       }
 
       expect(currentFontSize(tester), ComponentSampleController.minFontSize);
 
-      final button = tester.widget<ComponentSampleFontSizeSelectorWidget>(
-        fontButton(Icons.remove),
+      final button = tester.widget<IconButton>(
+        fontButton(Icons.text_decrease_rounded),
       );
 
-      expect(button.action, isNull);
+      expect(button.onPressed, isNull);
     });
   });
 }

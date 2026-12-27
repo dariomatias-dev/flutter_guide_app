@@ -711,6 +711,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Complete, ready-made screens'**
   String get uisDescription;
+
+  /// Tooltip of the action that shrinks the source code text.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease font size'**
+  String get decreaseFontSize;
+
+  /// Tooltip of the action that enlarges the source code text.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase font size'**
+  String get increaseFontSize;
 }
 
 class _AppLocalizationsDelegate

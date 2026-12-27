@@ -28,6 +28,7 @@ class InterfaceCatalogScreen extends StatelessWidget {
     late final String title;
     late final String componentType;
     late final List<InterfaceModel> items;
+    late final IconData icon;
 
     final appLocalizations = AppLocalizations.of(context);
 
@@ -36,10 +37,12 @@ class InterfaceCatalogScreen extends StatelessWidget {
         title = appLocalizations.elements;
         componentType = 'elements';
         items = getElements(context);
+        icon = Icons.extension_rounded;
       case InterfaceTypeEnum.ui:
         title = appLocalizations.uis;
         componentType = 'uis';
         items = getUis(context);
+        icon = Icons.web_rounded;
     }
 
     return Scaffold(
@@ -67,10 +70,13 @@ class InterfaceCatalogScreen extends StatelessWidget {
               );
             },
             title: value.name,
-            trailingWidgets: const <Widget>[
+            icon: value.icon ?? icon,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+            trailingWidgets: <Widget>[
               Icon(
                 Icons.keyboard_arrow_right_rounded,
-                size: 26,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                size: 20,
               ),
             ],
           );

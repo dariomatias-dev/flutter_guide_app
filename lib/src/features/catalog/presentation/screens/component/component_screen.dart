@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
 import 'package:flutter_guide/src/features/catalog/data/providers/components_repository_provider.dart';
@@ -80,7 +81,10 @@ class ComponentScreen extends ConsumerWidget {
                 ),
               );
             },
-            child: const Text('YouTube'),
+            child: const MenuItemLabelWidget(
+              icon: Icons.play_circle_outline_rounded,
+              label: 'YouTube',
+            ),
           ),
         DocPopupMenuItemWidget(
           componentName: component.name,

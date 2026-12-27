@@ -321,4 +321,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uisDescription => 'Complete, ready-made screens';
+
+  @override
+  String get decreaseFontSize => 'Decrease font size';
+
+  @override
+  String get increaseFontSize => 'Increase font size';
 }

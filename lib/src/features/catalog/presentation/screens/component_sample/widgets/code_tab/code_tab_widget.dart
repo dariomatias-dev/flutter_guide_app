@@ -84,7 +84,7 @@ class _CodeTabWidgetState extends ConsumerState<CodeTabWidget> {
               builder: (context, constraints) {
                 return SingleChildScrollView(
                   controller: _controller.scrollController,
-                  padding: const EdgeInsets.only(top: 16, bottom: 28),
+                  padding: const EdgeInsets.only(top: 16, bottom: 96),
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: ConstrainedBox(

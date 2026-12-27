@@ -37,18 +37,6 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
     _searchFieldController.clear();
   }
 
-  OutlineInputBorder get _border {
-    return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.large),
-      borderSide: BorderSide(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? Colors.grey.shade500
-            : Colors.grey.shade400,
-        width: 0.5,
-      ),
-    );
-  }
-
   @override
   void dispose() {
     _searchFieldController.dispose();
@@ -74,44 +62,34 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
         hintText = appLocalizations.package;
     }
 
-    final iconColor = Theme.of(context).colorScheme.tertiary;
-
     return Container(
       width: double.infinity,
-      height: 44,
+      height: 48,
       margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
+        horizontal: AppSpacing.lg,
       ),
       child: TextFormField(
         controller: _searchFieldController,
         decoration: InputDecoration(
-          prefixIcon: Icon(
-            Icons.search,
-            color: iconColor,
+          prefixIcon: const Icon(
+            Icons.search_rounded,
             size: 20,
           ),
-          suffixIcon: GestureDetector(
-            onTap: _searchFieldClear,
-            child: Tooltip(
-              message: appLocalizations.clearSearch,
-              child: Icon(
-                Icons.close,
-                color: iconColor,
-                size: 20,
-              ),
-            ),
+          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _searchFieldController,
+            builder: (context, value, child) {
+              if (value.text.isEmpty) {
+                return const SizedBox.shrink();
+              }
+
+              return IconButton(
+                onPressed: _searchFieldClear,
+                tooltip: appLocalizations.clearSearch,
+                icon: const Icon(Icons.close_rounded, size: 20),
+              );
+            },
           ),
           hintText: '$hintText...',
-          hintStyle: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: Colors.grey.shade600),
-          border: _border,
-          enabledBorder: _border,
-          focusedBorder: _border.copyWith(
-            borderSide: BorderSide(
-              color: _border.borderSide.color,
-            ),
-          ),
         ),
         onChanged: widget.onChange,
         onTapOutside: (event) {

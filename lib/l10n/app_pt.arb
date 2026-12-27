@@ -101,5 +101,7 @@
   "unexpectedErrorMessage": "Esta tela não carregou. Volte e tente de novo.",
   "retry": "Tentar de novo",
   "elementsDescription": "Blocos reutilizáveis",
-  "uisDescription": "Telas completas e prontas"
+  "uisDescription": "Telas completas e prontas",
+  "decreaseFontSize": "Diminuir tamanho da fonte",
+  "increaseFontSize": "Aumentar tamanho da fonte"
 }

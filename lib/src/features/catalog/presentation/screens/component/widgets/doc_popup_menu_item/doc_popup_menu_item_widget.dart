@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
@@ -70,7 +71,10 @@ class _DocPopupMenuItemWidgetState extends State<DocPopupMenuItemWidget> {
           ),
         );
       },
-      child: Text(AppLocalizations.of(context).doc),
+      child: MenuItemLabelWidget(
+        icon: Icons.description_outlined,
+        label: AppLocalizations.of(context).doc,
+      ),
     );
   }
 }

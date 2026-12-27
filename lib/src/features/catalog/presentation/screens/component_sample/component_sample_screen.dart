@@ -96,27 +96,14 @@ class _ComponentSampleScreenState extends ConsumerState<ComponentSampleScreen>
               return ValueListenableBuilder(
                 valueListenable: _controller.fontSizeNotifier,
                 builder: (context, value, child) {
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      ComponentSampleFontSizeSelectorWidget(
-                        action: value < ComponentSampleController.maxFontSize
-                            ? () {
-                                _controller.fontSizeNotifier.value++;
-                              }
-                            : null,
-                        icon: Icons.add,
-                      ),
-                      const SizedBox(height: 8),
-                      ComponentSampleFontSizeSelectorWidget(
-                        action: value > ComponentSampleController.minFontSize
-                            ? () {
-                                _controller.fontSizeNotifier.value--;
-                              }
-                            : null,
-                        icon: Icons.remove,
-                      ),
-                    ],
+                  return ComponentSampleFontSizeSelectorWidget(
+                    fontSize: value,
+                    onDecrease: value > ComponentSampleController.minFontSize
+                        ? () => _controller.fontSizeNotifier.value--
+                        : null,
+                    onIncrease: value < ComponentSampleController.maxFontSize
+                        ? () => _controller.fontSizeNotifier.value++
+                        : null,
                   );
                 },
               );

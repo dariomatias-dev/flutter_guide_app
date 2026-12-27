@@ -1,43 +1,63 @@
-import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_guide/l10n/app_localizations.dart';
 
-/// Rounded button used to increase or decrease the code font size.
+/// Floating pill to decrease or increase the code font size, showing the
+/// current size between the two actions.
 class ComponentSampleFontSizeSelectorWidget extends StatelessWidget {
   /// Creates a [ComponentSampleFontSizeSelectorWidget].
   const ComponentSampleFontSizeSelectorWidget({
-    required this.action,
-    required this.icon,
+    required this.fontSize,
+    required this.onDecrease,
+    required this.onIncrease,
     super.key,
   });
 
-  /// Called when the button is tapped, or `null` to disable it.
-  final VoidCallback? action;
+  /// Current code font size.
+  final double fontSize;
 
-  /// Icon shown on the button.
-  final IconData icon;
+  /// Called to decrease the size, or `null` at the minimum.
+  final VoidCallback? onDecrease;
+
+  /// Called to increase the size, or `null` at the maximum.
+  final VoidCallback? onIncrease;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final appLocalizations = AppLocalizations.of(context);
 
-    return SizedBox(
-      width: 56,
-      height: 56,
-      child: ElevatedButton(
-        onPressed: action,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: theme.colorScheme.primary,
-          padding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.medium),
+    return Material(
+      color: colorScheme.surfaceContainerHighest,
+      elevation: 3,
+      shape: StadiumBorder(
+        side: BorderSide(color: colorScheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          IconButton(
+            onPressed: onDecrease,
+            tooltip: appLocalizations.decreaseFontSize,
+            color: colorScheme.primary,
+            icon: const Icon(Icons.text_decrease_rounded, size: 20),
           ),
-        ),
-        child: Icon(
-          icon,
-          color: theme.brightness == Brightness.dark
-              ? FlutterGuideColors.darkNeutral
-              : FlutterGuideColors.white,
-        ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 24),
+            child: Text(
+              fontSize.toStringAsFixed(0),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall,
+            ),
+          ),
+          IconButton(
+            onPressed: onIncrease,
+            tooltip: appLocalizations.increaseFontSize,
+            color: colorScheme.primary,
+            icon: const Icon(Icons.text_increase_rounded, size: 20),
+          ),
+        ],
       ),
     );
   }

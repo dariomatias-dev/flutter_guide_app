@@ -320,4 +320,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get uisDescription => 'Pantallas completas y listas';
+
+  @override
+  String get decreaseFontSize => 'Reducir tamaño de fuente';
+
+  @override
+  String get increaseFontSize => 'Aumentar tamaño de fuente';
 }

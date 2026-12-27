@@ -101,5 +101,7 @@
   "unexpectedErrorMessage": "Esta pantalla no se cargó. Vuelve e inténtalo de nuevo.",
   "retry": "Intentar de nuevo",
   "elementsDescription": "Bloques reutilizables",
-  "uisDescription": "Pantallas completas y listas"
+  "uisDescription": "Pantallas completas y listas",
+  "decreaseFontSize": "Reducir tamaño de fuente",
+  "increaseFontSize": "Aumentar tamaño de fuente"
 }

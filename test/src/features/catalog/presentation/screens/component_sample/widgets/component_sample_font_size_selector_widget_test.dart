@@ -1,5 +1,5 @@
-import 'package:app_ui/app_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/widgets/component_sample_font_size_selector_widget.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,85 +7,55 @@ import '../../../../../../../helpers/pump_app.dart';
 
 void main() {
   group('ComponentSampleFontSizeSelectorWidget', () {
-    testWidgets('renders the given icon', (tester) async {
+    testWidgets('shows the current size', (tester) async {
       await tester.pumpApp(
         const ComponentSampleFontSizeSelectorWidget(
-          action: null,
-          icon: Icons.add,
+          fontSize: 12,
+          onDecrease: null,
+          onIncrease: null,
         ),
       );
 
-      expect(find.byIcon(Icons.add), findsOneWidget);
+      expect(find.text('12'), findsOneWidget);
     });
 
-    testWidgets('calls the action when tapped', (tester) async {
-      var taps = 0;
+    testWidgets('calls the matching action through its label', (tester) async {
+      var decreases = 0;
+      var increases = 0;
 
       await tester.pumpApp(
         ComponentSampleFontSizeSelectorWidget(
-          action: () => taps++,
-          icon: Icons.remove,
+          fontSize: 12,
+          onDecrease: () => decreases++,
+          onIncrease: () => increases++,
         ),
       );
 
-      await tester.tap(find.byType(ElevatedButton));
-      await tester.pump();
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(ComponentSampleFontSizeSelectorWidget)),
+      );
 
-      expect(taps, 1);
+      await tester.tap(find.byTooltip(l10n.decreaseFontSize));
+      expect((decreases, increases), (1, 0));
+
+      await tester.tap(find.byTooltip(l10n.increaseFontSize));
+      expect((decreases, increases), (1, 1));
     });
 
-    testWidgets('is disabled when the action is null', (tester) async {
+    testWidgets('disables an action that is null', (tester) async {
       await tester.pumpApp(
-        const ComponentSampleFontSizeSelectorWidget(
-          action: null,
-          icon: Icons.add,
+        ComponentSampleFontSizeSelectorWidget(
+          fontSize: 16,
+          onDecrease: () {},
+          onIncrease: null,
         ),
       );
 
-      final button = tester.widget<ElevatedButton>(
-        find.byType(ElevatedButton),
-      );
+      IconButton button(IconData icon) =>
+          tester.widget(find.widgetWithIcon(IconButton, icon));
 
-      expect(button.onPressed, isNull);
-      expect(button.enabled, isFalse);
-    });
-
-    testWidgets('uses the light icon color under a light theme', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: ThemeData.light(),
-          home: const Scaffold(
-            body: ComponentSampleFontSizeSelectorWidget(
-              action: null,
-              icon: Icons.add,
-            ),
-          ),
-        ),
-      );
-
-      final icon = tester.widget<Icon>(find.byIcon(Icons.add));
-
-      expect(icon.color, FlutterGuideColors.white);
-    });
-
-    testWidgets('uses the dark icon color under a dark theme', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: ThemeData.dark(),
-          home: const Scaffold(
-            body: ComponentSampleFontSizeSelectorWidget(
-              action: null,
-              icon: Icons.add,
-            ),
-          ),
-        ),
-      );
-
-      final icon = tester.widget<Icon>(find.byIcon(Icons.add));
-
-      expect(icon.color, FlutterGuideColors.darkNeutral);
+      expect(button(Icons.text_decrease_rounded).onPressed, isNotNull);
+      expect(button(Icons.text_increase_rounded).onPressed, isNull);
     });
   });
 }

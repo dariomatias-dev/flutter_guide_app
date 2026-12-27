@@ -320,4 +320,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get uisDescription => 'Telas completas e prontas';
+
+  @override
+  String get decreaseFontSize => 'Diminuir tamanho da fonte';
+
+  @override
+  String get increaseFontSize => 'Aumentar tamanho da fonte';
 }
