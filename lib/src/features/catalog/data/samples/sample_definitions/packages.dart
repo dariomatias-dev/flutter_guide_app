@@ -1,4 +1,5 @@
 import 'package:flutter_guide/src/features/catalog/data/models/component_model.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/animations_sample.dart';
 // Samples
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/awesome_snackbar_content_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/battery_plus_sample.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/cached_network_image_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/carousel_slider_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/circular_countdown_timer_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/connectivity_plus_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/device_info_plus_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/dio_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/dotted_border_sample.dart';
@@ -34,17 +36,20 @@ import 'package:flutter_guide/src/features/catalog/data/samples/sample_component
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/loading_animation_widget_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/loading_indicator_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/logger_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/lottie_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/msh_checkbox_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/network_info_plus_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/package_info_plus_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/photo_view_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/pinput_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/qr_flutter_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/salomon_bottom_bar_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/scroll_infinity_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/share_plus_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/shared_preferences_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/shimmer_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/side_sheet_sample.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/skeletonizer_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/smooth_page_indicator_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/table_calendar_sample.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_components/packages/toastification_sample.dart';
@@ -57,6 +62,11 @@ import 'package:material_ui/material_ui.dart';
 
 /// All package samples shown in the catalog.
 const packages = <PackageModel>[
+  PackageModel(
+    name: PackageNames.animationsPackage,
+    icon: Icons.motion_photos_on,
+    sample: AnimationsSample(),
+  ),
   PackageModel(
     name: PackageNames.awesomeSnackbarContentPackage,
     icon: Icons.message_outlined,
@@ -86,6 +96,11 @@ const packages = <PackageModel>[
     name: PackageNames.circularCountdownTimerPackage,
     icon: Icons.hourglass_empty,
     sample: CircularCountdownTimerSample(),
+  ),
+  PackageModel(
+    name: PackageNames.connectivityPlusPackage,
+    icon: Icons.signal_wifi_4_bar,
+    sample: ConnectivityPlusSample(),
   ),
   PackageModel(
     name: PackageNames.deviceInfoPlusPackage,
@@ -232,6 +247,11 @@ const packages = <PackageModel>[
     sample: LoggerSample(),
   ),
   PackageModel(
+    name: PackageNames.lottiePackage,
+    icon: Icons.animation,
+    sample: LottieSample(),
+  ),
+  PackageModel(
     name: PackageNames.mshCheckboxPackage,
     icon: Icons.check_box_outlined,
     sample: MshCheckboxSample(),
@@ -255,6 +275,11 @@ const packages = <PackageModel>[
     name: PackageNames.pinputPackage,
     icon: Icons.password,
     sample: PinputSample(),
+  ),
+  PackageModel(
+    name: PackageNames.qrFlutterPackage,
+    icon: Icons.qr_code_2,
+    sample: QrFlutterSample(),
   ),
   PackageModel(
     name: PackageNames.salomonBottomBarPackage,
@@ -286,6 +311,11 @@ const packages = <PackageModel>[
     name: PackageNames.sideSheetPackage,
     icon: Icons.view_sidebar_outlined,
     sample: SideSheetSample(),
+  ),
+  PackageModel(
+    name: PackageNames.skeletonizerPackage,
+    icon: Icons.view_stream,
+    sample: SkeletonizerSample(),
   ),
   PackageModel(
     name: PackageNames.smoothPageIndicatorPackage,

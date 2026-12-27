@@ -31,6 +31,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  animations: ^3.0.0
   app_links: ^6.4.1
   app_ui:
     path: packages/app_ui
@@ -40,6 +41,7 @@ dependencies:
   cached_network_image: ^4.1.2
   carousel_slider: ^5.1.1
   circular_countdown_timer: ^0.2.3
+  connectivity_plus: ^7.3.1
   cupertino_icons: ^1.0.6
   cupertino_ui: ^1.1.8
   device_info_plus: ^13.1.0
@@ -75,18 +77,21 @@ dependencies:
   loading_animation_widget: ^1.2.1
   loading_indicator: ^3.1.1
   logger: ^2.3.0
+  lottie: ^3.8.2
   material_ui: ^1.14.0
   msh_checkbox: ^2.0.1
   network_info_plus: ^8.1.0
   package_info_plus: ^10.1.0
   photo_view: ^0.15.0
   pinput: ^7.0.0
+  qr_flutter: ^4.1.0
   salomon_bottom_bar_extend: ^3.3.2
   scroll_infinity: ^0.6.0
   share_plus: ^13.1.0
   shared_preferences: ^2.5.3
   shimmer: ^4.0.0
   side_sheet: ^1.0.4
+  skeletonizer: ^3.0.0
   smooth_page_indicator: ^1.1.0
   table_calendar: ^3.2.0
   toastification: ^1.2.1
@@ -140,6 +145,7 @@ flutter:
   assets:
     - .env
 
+    - assets/animations/
     - assets/images/
     - assets/images/nature/
     - assets/icons/

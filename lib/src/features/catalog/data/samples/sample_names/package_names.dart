@@ -1,5 +1,8 @@
 /// Display names of the package samples.
 abstract final class PackageNames {
+  /// Display name of the `animations` component.
+  static const animationsPackage = 'animations';
+
   /// Display name of the `awesome_snackbar_content` component.
   static const awesomeSnackbarContentPackage = 'awesome_snackbar_content';
 
@@ -17,6 +20,9 @@ abstract final class PackageNames {
 
   /// Display name of the `circular_countdown_timer` component.
   static const circularCountdownTimerPackage = 'circular_countdown_timer';
+
+  /// Display name of the `connectivity_plus` component.
+  static const connectivityPlusPackage = 'connectivity_plus';
 
   /// Display name of the `device_info_plus` component.
   static const deviceInfoPlusPackage = 'device_info_plus';
@@ -102,6 +108,9 @@ abstract final class PackageNames {
   /// Display name of the `logger` component.
   static const loggerPackage = 'logger';
 
+  /// Display name of the `lottie` component.
+  static const lottiePackage = 'lottie';
+
   /// Display name of the `msh_checkbox` component.
   static const mshCheckboxPackage = 'msh_checkbox';
 
@@ -116,6 +125,9 @@ abstract final class PackageNames {
 
   /// Display name of the `pinput` component.
   static const pinputPackage = 'pinput';
+
+  /// Display name of the `qr_flutter` component.
+  static const qrFlutterPackage = 'qr_flutter';
 
   /// Display name of the `salomon_bottom_bar` component.
   static const salomonBottomBarPackage = 'salomon_bottom_bar';
@@ -134,6 +146,9 @@ abstract final class PackageNames {
 
   /// Display name of the `side_sheet` component.
   static const sideSheetPackage = 'side_sheet';
+
+  /// Display name of the `skeletonizer` component.
+  static const skeletonizerPackage = 'skeletonizer';
 
   /// Display name of the `smooth_page_indicator` component.
   static const smoothPageIndicatorPackage = 'smooth_page_indicator';

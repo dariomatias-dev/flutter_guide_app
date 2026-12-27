@@ -233,13 +233,13 @@ sua fonte.
 ## Os samples do catálogo
 
 O [`features/catalog/data/samples/`](../lib/src/features/catalog/data/samples)
-tem 257 arquivos, e eles são o produto: o código que o app mostra ao usuário
+tem 262 arquivos, e eles são o produto: o código que o app mostra ao usuário
 como material didático. São dado, não código de app, e seguem regras diferentes
 de propósito.
 
 - **Literais ficam à vista.** Um sample que lê um token de espaçamento ensina um
   token cujo valor o leitor não consegue ver.
-- **Ficam fora do gate de cobertura.** Suas 7606 linhas cobríveis puxam o número
+- **Ficam fora do gate de cobertura.** Suas 7733 linhas cobríveis puxam o número
   de 95% para 26% sem dizer nada sobre o app. A exclusão vive no
   [`check_coverage.sh`](../scripts/check_coverage.sh) e se repete no
   `codecov.yml`.
