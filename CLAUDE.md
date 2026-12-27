@@ -91,8 +91,9 @@ by reaching into the widget tree.
 | View model, repository, service, helper | Unit test against a mock of its dependency, covering the failure path as well as the success one |
 | Screen or widget | Widget test through `pumpApp`; use `pumpScopedApp` when the widget opens a dialog, popup menu or snack bar, since overlay routes attach above the `Scaffold` |
 | Route, deep link | Test through the router helper in `test/helpers/pump_router_app.dart` |
+| A flow across screens, or one that depends on the device | A scenario in `integration_test/scenarios/`, driven by `AppDriver` and called from `app_test.dart` |
 | New ARB key | No test, but every language file gets the key and the template gets a description; `scripts/check_l10n.sh` fails otherwise |
-| New catalog sample | None of its own. `sample_registry_test.dart` already resolves every registered component, so a sample missing from a definition list fails there |
+| New catalog sample | None of its own. `sample_registry_test.dart` resolves every registered component and `samples_render_test.dart` opens it, so a sample that is missing from a definition list or throws fails there |
 
 ## Ripple effects
 

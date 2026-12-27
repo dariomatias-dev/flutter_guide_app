@@ -7,10 +7,10 @@ import 'package:flutter_guide/src/core/di/logger_provider.dart';
 import 'package:flutter_guide/src/core/di/shared_preferences_provider.dart';
 import 'package:flutter_guide/src/core/errors/error_handlers.dart';
 import 'package:flutter_guide/src/core/errors/error_reporter.dart';
+import 'package:flutter_guide/src/core/services/start_ads.dart';
 import 'package:flutter_guide/src/core/widgets/app_failure_screen.dart';
 import 'package:flutter_guide/src/flutter_guide_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,10 +46,6 @@ Future<void> main() async {
 /// unguarded, any of them aborts before [runApp] and leaves a black screen
 /// with nothing to act on, so a failure surfaces as a screen offering to run
 /// the whole sequence again.
-///
-/// The ads SDK is configured before it initializes: it initializes on a
-/// background thread that holds a lock while it waits for the main thread, so
-/// the reverse order blocks both and the app never draws.
 Future<void> _start() async {
   try {
     final appEnv = DotenvAppEnv();
@@ -57,12 +53,7 @@ Future<void> _start() async {
 
     final sharedPreferences = await SharedPreferences.getInstance();
 
-    unawaited(
-      MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(testDeviceIds: appEnv.testDeviceIds),
-      ),
-    );
-    unawaited(MobileAds.instance.initialize());
+    startAds(testDeviceIds: appEnv.testDeviceIds);
 
     runApp(
       ProviderScope(

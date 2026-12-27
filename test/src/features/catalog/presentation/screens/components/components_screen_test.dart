@@ -57,6 +57,21 @@ void main() {
     ),
   );
 
+  testWidgets('lists everything again once the search is cleared', (
+    tester,
+  ) async {
+    await tester.pumpApp(scope(_componentsA));
+    await tester.enterText(find.byType(TextFormField), 'Beta');
+    await tester.pump();
+    expect(find.text('Alpha'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pump();
+
+    expect(find.text('Alpha'), findsOneWidget);
+    expect(find.text('Beta'), findsOneWidget);
+  });
+
   testWidgets(
     'search text and filter survive when components list changes '
     'without a new key',

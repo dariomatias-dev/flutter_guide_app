@@ -66,6 +66,31 @@ void main() {
       expect(find.byType(ComponentsScreen), findsNothing);
     });
 
+    for (final type in <ComponentType>[
+      ComponentType.function,
+      ComponentType.package,
+    ]) {
+      testWidgets('names the ${type.name} category when it is empty', (
+        tester,
+      ) async {
+        when(
+          () => componentsRepository.getComponentsByType(type),
+        ).thenReturn(const <Component>[]);
+
+        await tester.pumpApp(await scope(type));
+
+        final l10n = AppLocalizations.of(
+          tester.element(find.byType(SavedComponentsScreen)),
+        );
+        final (title, message) = type == ComponentType.function
+            ? (l10n.savedFunctions, l10n.noFunctionSaved)
+            : (l10n.savedPackages, l10n.noPackageSaved);
+
+        expect(find.text(title), findsOneWidget);
+        expect(find.text(message), findsOneWidget);
+      });
+    }
+
     testWidgets('lists the saved components when there are some', (
       tester,
     ) async {
