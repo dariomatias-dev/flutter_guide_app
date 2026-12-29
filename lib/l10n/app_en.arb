@@ -426,6 +426,66 @@
   "@increaseFontSize": {
     "description": "Tooltip of the action that enlarges the source code text."
   },
+  "emptyState": "Empty State",
+  "@emptyState": {
+    "description": "Name of the 'Empty State' entry in the catalog."
+  },
+  "errorState": "Error State",
+  "@errorState": {
+    "description": "Name of the 'Error State' entry in the catalog."
+  },
+  "skeletonLoader": "Skeleton Loader",
+  "@skeletonLoader": {
+    "description": "Name of the 'keleton Loader' entry in the catalog."
+  },
+  "starRating": "Star Rating",
+  "@starRating": {
+    "description": "Name of the 'tar Rating' entry in the catalog."
+  },
+  "quantityStepper": "Quantity Stepper",
+  "@quantityStepper": {
+    "description": "Name of the 'Quantity Stepper' entry in the catalog."
+  },
+  "searchSuggestions": "Search Suggestions",
+  "@searchSuggestions": {
+    "description": "Name of the 'earch Suggestions' entry in the catalog."
+  },
+  "filterBottomSheet": "Filter Bottom Sheet",
+  "@filterBottomSheet": {
+    "description": "Name of the 'Filter Bottom Sheet' entry in the catalog."
+  },
+  "barChart": "Bar Chart",
+  "@barChart": {
+    "description": "Name of the 'Bar Chart' entry in the catalog."
+  },
+  "onboardingScreen": "Onboarding",
+  "@onboardingScreen": {
+    "description": "Name of the 'Onboarding' entry in the catalog."
+  },
+  "profileScreen": "Profile",
+  "@profileScreen": {
+    "description": "Name of the 'Profile' entry in the catalog."
+  },
+  "dashboardScreen": "Dashboard",
+  "@dashboardScreen": {
+    "description": "Name of the 'Dashboard' entry in the catalog."
+  },
+  "cartScreen": "Cart",
+  "@cartScreen": {
+    "description": "Name of the 'Cart' entry in the catalog."
+  },
+  "productDetailScreen": "Product Detail",
+  "@productDetailScreen": {
+    "description": "Name of the 'Product Detail' entry in the catalog."
+  },
+  "musicPlayerScreen": "Music Player",
+  "@musicPlayerScreen": {
+    "description": "Name of the 'Music Player' entry in the catalog."
+  },
+  "settingsScreen": "Settings",
+  "@settingsScreen": {
+    "description": "Name of the 'Settings' entry in the catalog."
+  },
   "customPopupMenuDescription": "Menu anchored to the button that opens it",
   "@customPopupMenuDescription": {
     "description": "Short line that describes an entry in the elements or UIs catalog."
@@ -462,6 +522,42 @@
   "@passwordFieldDescription": {
     "description": "Short line that describes an entry in the elements or UIs catalog."
   },
+  "customDropdownDescription": "Options that expand below a field",
+  "@customDropdownDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "emptyStateDescription": "What to show when a list has no items",
+  "@emptyStateDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "errorStateDescription": "Failure message with a way to retry",
+  "@errorStateDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "skeletonLoaderDescription": "Pulsing shapes in place of the content",
+  "@skeletonLoaderDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "starRatingDescription": "Pick a score by tapping or dragging",
+  "@starRatingDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "quantityStepperDescription": "Plus and minus buttons with limits",
+  "@quantityStepperDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "searchSuggestionsDescription": "Matches listed while typing",
+  "@searchSuggestionsDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "filterBottomSheetDescription": "Options applied from a bottom panel",
+  "@filterBottomSheetDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "barChartDescription": "Animated bars drawn without a package",
+  "@barChartDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
   "chatScreenDescription": "Conversation with a message field",
   "@chatScreenDescription": {
     "description": "Short line that describes an entry in the elements or UIs catalog."
@@ -480,6 +576,34 @@
   },
   "phoneVerificationScreenDescription": "Code sent by text message",
   "@phoneVerificationScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "onboardingScreenDescription": "Swipeable pages for new users",
+  "@onboardingScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "profileScreenDescription": "Photo, numbers and a grid of posts",
+  "@profileScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "dashboardScreenDescription": "Totals, a chart and recent activity",
+  "@dashboardScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "cartScreenDescription": "Items, quantities and the total",
+  "@cartScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "productDetailScreenDescription": "Photo, sizes and an add button",
+  "@productDetailScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "musicPlayerScreenDescription": "Cover, progress and controls",
+  "@musicPlayerScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "settingsScreenDescription": "Grouped switches and options",
+  "@settingsScreenDescription": {
     "description": "Short line that describes an entry in the elements or UIs catalog."
   },
   "groupLoading": "Loading",

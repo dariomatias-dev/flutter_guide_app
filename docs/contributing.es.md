@@ -112,8 +112,8 @@ comentario con el delta por flag y anotaciones en línea sobre las líneas
 nuevas sin cobertura. `codecov.yml` guarda los objetivos y repite las
 exclusiones del script: fuentes generadas, `lib/l10n/` y las muestras del
 catálogo en `lib/src/features/catalog/data/samples/`. Esas muestras son
-código didáctico que la app le muestra al usuario, y sus 7733 líneas
-arrastran la cifra del 95% al 26% sin decir nada sobre la app en sí.
+código didáctico que la app le muestra al usuario, y sus 8714 líneas
+arrastran la cifra del 99% al 69% sin decir nada sobre la app en sí.
 
 Las subidas se autentican con el secret `CODECOV_TOKEN`. Un pull request desde
 un fork no puede leerlo, así que el paso usa `fail_ci_if_error: false`: una

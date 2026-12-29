@@ -328,6 +328,51 @@ class AppLocalizationsPt extends AppLocalizations {
   String get increaseFontSize => 'Aumentar tamanho da fonte';
 
   @override
+  String get emptyState => 'Estado Vazio';
+
+  @override
+  String get errorState => 'Estado de Erro';
+
+  @override
+  String get skeletonLoader => 'Skeleton de Carregamento';
+
+  @override
+  String get starRating => 'Avaliação por Estrelas';
+
+  @override
+  String get quantityStepper => 'Seletor de Quantidade';
+
+  @override
+  String get searchSuggestions => 'Sugestões de Busca';
+
+  @override
+  String get filterBottomSheet => 'Painel de Filtros';
+
+  @override
+  String get barChart => 'Gráfico de Barras';
+
+  @override
+  String get onboardingScreen => 'Boas-vindas';
+
+  @override
+  String get profileScreen => 'Perfil';
+
+  @override
+  String get dashboardScreen => 'Dashboard';
+
+  @override
+  String get cartScreen => 'Carrinho';
+
+  @override
+  String get productDetailScreen => 'Produto';
+
+  @override
+  String get musicPlayerScreen => 'Player de Música';
+
+  @override
+  String get settingsScreen => 'Ajustes';
+
+  @override
   String get customPopupMenuDescription => 'Menu preso ao botão que o abre';
 
   @override
@@ -356,6 +401,36 @@ class AppLocalizationsPt extends AppLocalizations {
   String get passwordFieldDescription => 'Campo que oculta ou mostra o texto';
 
   @override
+  String get customDropdownDescription => 'Opções que abrem abaixo de um campo';
+
+  @override
+  String get emptyStateDescription => 'O que mostrar quando a lista está vazia';
+
+  @override
+  String get errorStateDescription =>
+      'Mensagem de falha com opção de tentar de novo';
+
+  @override
+  String get skeletonLoaderDescription =>
+      'Formas pulsando no lugar do conteúdo';
+
+  @override
+  String get starRatingDescription => 'Escolha uma nota tocando ou arrastando';
+
+  @override
+  String get quantityStepperDescription => 'Botões de mais e menos com limites';
+
+  @override
+  String get searchSuggestionsDescription => 'Resultados enquanto se digita';
+
+  @override
+  String get filterBottomSheetDescription =>
+      'Opções aplicadas em um painel inferior';
+
+  @override
+  String get barChartDescription => 'Barras animadas sem usar um pacote';
+
+  @override
   String get chatScreenDescription => 'Conversa com campo de mensagem';
 
   @override
@@ -370,6 +445,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get phoneVerificationScreenDescription => 'Código enviado por SMS';
+
+  @override
+  String get onboardingScreenDescription =>
+      'Páginas deslizáveis para novos usuários';
+
+  @override
+  String get profileScreenDescription => 'Foto, números e grade de publicações';
+
+  @override
+  String get dashboardScreenDescription =>
+      'Totais, um gráfico e atividade recente';
+
+  @override
+  String get cartScreenDescription => 'Itens, quantidades e o total';
+
+  @override
+  String get productDetailScreenDescription =>
+      'Foto, tamanhos e botão de compra';
+
+  @override
+  String get musicPlayerScreenDescription => 'Capa, progresso e controles';
+
+  @override
+  String get settingsScreenDescription => 'Chaves e opções agrupadas';
 
   @override
   String get groupLoading => 'Carregamento';

@@ -329,6 +329,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get increaseFontSize => 'Increase font size';
 
   @override
+  String get emptyState => 'Empty State';
+
+  @override
+  String get errorState => 'Error State';
+
+  @override
+  String get skeletonLoader => 'Skeleton Loader';
+
+  @override
+  String get starRating => 'Star Rating';
+
+  @override
+  String get quantityStepper => 'Quantity Stepper';
+
+  @override
+  String get searchSuggestions => 'Search Suggestions';
+
+  @override
+  String get filterBottomSheet => 'Filter Bottom Sheet';
+
+  @override
+  String get barChart => 'Bar Chart';
+
+  @override
+  String get onboardingScreen => 'Onboarding';
+
+  @override
+  String get profileScreen => 'Profile';
+
+  @override
+  String get dashboardScreen => 'Dashboard';
+
+  @override
+  String get cartScreen => 'Cart';
+
+  @override
+  String get productDetailScreen => 'Product Detail';
+
+  @override
+  String get musicPlayerScreen => 'Music Player';
+
+  @override
+  String get settingsScreen => 'Settings';
+
+  @override
   String get customPopupMenuDescription =>
       'Menu anchored to the button that opens it';
 
@@ -358,6 +403,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordFieldDescription => 'Field that hides or shows the text';
 
   @override
+  String get customDropdownDescription => 'Options that expand below a field';
+
+  @override
+  String get emptyStateDescription => 'What to show when a list has no items';
+
+  @override
+  String get errorStateDescription => 'Failure message with a way to retry';
+
+  @override
+  String get skeletonLoaderDescription =>
+      'Pulsing shapes in place of the content';
+
+  @override
+  String get starRatingDescription => 'Pick a score by tapping or dragging';
+
+  @override
+  String get quantityStepperDescription => 'Plus and minus buttons with limits';
+
+  @override
+  String get searchSuggestionsDescription => 'Matches listed while typing';
+
+  @override
+  String get filterBottomSheetDescription =>
+      'Options applied from a bottom panel';
+
+  @override
+  String get barChartDescription => 'Animated bars drawn without a package';
+
+  @override
   String get chatScreenDescription => 'Conversation with a message field';
 
   @override
@@ -372,6 +446,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneVerificationScreenDescription => 'Code sent by text message';
+
+  @override
+  String get onboardingScreenDescription => 'Swipeable pages for new users';
+
+  @override
+  String get profileScreenDescription => 'Photo, numbers and a grid of posts';
+
+  @override
+  String get dashboardScreenDescription =>
+      'Totals, a chart and recent activity';
+
+  @override
+  String get cartScreenDescription => 'Items, quantities and the total';
+
+  @override
+  String get productDetailScreenDescription => 'Photo, sizes and an add button';
+
+  @override
+  String get musicPlayerScreenDescription => 'Cover, progress and controls';
+
+  @override
+  String get settingsScreenDescription => 'Grouped switches and options';
 
   @override
   String get groupLoading => 'Loading';

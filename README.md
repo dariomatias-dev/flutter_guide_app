@@ -98,8 +98,8 @@ Widgets are Material and Cupertino, functions are core Dart functions, and packa
 | Widgets    | 166     |
 | Packages   | 57      |
 | Functions  | 15      |
-| Elements   | 9       |
-| UI samples | 5       |
+| Elements   | 18      |
+| UI samples | 12      |
 | **Total**  | **252** |
 
 ## Tech Stack
@@ -155,7 +155,7 @@ Helper scripts live under `scripts/`, in the order of use: development first, th
 
 ## Testing
 
-Unit and widget tests live under `test/`, mirroring `lib/src/`, and use `mocktail` with `ProviderContainer` overrides. `packages/app_ui` tests itself, and `integration_test/` drives the app on a device: one entrypoint runs the scenarios (startup, component, search, favorites, settings and deep links), and another captures the screenshots. Both use the `AppDriver` in `integration_test/support/`.
+Unit and widget tests live under `test/`, mirroring `lib/src/`, and use `mocktail` with `ProviderContainer` overrides. `packages/app_ui` tests itself, and `integration_test/` drives the app on a device: one entrypoint runs the scenarios (startup, component, search, elements and UIs, favorites, settings and deep links), and another captures the screenshots. Both use the `AppDriver` in `integration_test/support/`.
 
 ```sh
 fvm flutter test                                                       # the app

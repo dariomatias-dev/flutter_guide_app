@@ -110,7 +110,7 @@ comentário com o delta por flag e anotações inline nas linhas novas sem
 cobertura. O `codecov.yml` guarda os alvos e repete as exclusões do script:
 fontes geradas, `lib/l10n/` e os samples do catálogo em
 `lib/src/features/catalog/data/samples/`. Esses samples são código didático
-exibido ao usuário, e suas 7733 linhas puxam o número de 95% para 26% sem
+exibido ao usuário, e suas 8714 linhas puxam o número de 99% para 69% sem
 dizer nada sobre o app em si.
 
 Os uploads autenticam com o secret `CODECOV_TOKEN`. Pull request vindo de fork

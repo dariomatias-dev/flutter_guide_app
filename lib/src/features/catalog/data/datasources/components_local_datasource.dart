@@ -59,9 +59,29 @@ class ComponentsLocalDatasource {
 
     return <Component>[
       Component(
+        name: l10n.customDropdown,
+        type: ComponentType.elements,
+        fileName: 'custom_dropdown',
+      ),
+      Component(
         name: l10n.customPopupMenu,
         type: ComponentType.elements,
         fileName: 'custom_popup_menu',
+      ),
+      Component(
+        name: l10n.emptyState,
+        type: ComponentType.elements,
+        fileName: 'empty_state',
+      ),
+      Component(
+        name: l10n.errorState,
+        type: ComponentType.elements,
+        fileName: 'error_state',
+      ),
+      Component(
+        name: l10n.filterBottomSheet,
+        type: ComponentType.elements,
+        fileName: 'filter_bottom_sheet',
       ),
       Component(
         name: l10n.gaps,
@@ -103,6 +123,31 @@ class ComponentsLocalDatasource {
         type: ComponentType.elements,
         fileName: 'password_field',
       ),
+      Component(
+        name: l10n.quantityStepper,
+        type: ComponentType.elements,
+        fileName: 'quantity_stepper',
+      ),
+      Component(
+        name: l10n.searchSuggestions,
+        type: ComponentType.elements,
+        fileName: 'search_suggestions',
+      ),
+      Component(
+        name: l10n.barChart,
+        type: ComponentType.elements,
+        fileName: 'bar_chart',
+      ),
+      Component(
+        name: l10n.skeletonLoader,
+        type: ComponentType.elements,
+        fileName: 'skeleton_loader',
+      ),
+      Component(
+        name: l10n.starRating,
+        type: ComponentType.elements,
+        fileName: 'star_rating',
+      ),
     ];
   }
 
@@ -111,9 +156,19 @@ class ComponentsLocalDatasource {
 
     return <Component>[
       Component(
+        name: l10n.cartScreen,
+        type: ComponentType.uis,
+        fileName: 'cart_screen',
+      ),
+      Component(
         name: l10n.chatScreen,
         type: ComponentType.uis,
         fileName: 'chat_screen',
+      ),
+      Component(
+        name: l10n.dashboardScreen,
+        type: ComponentType.uis,
+        fileName: 'dashboard_screen',
       ),
       Component(
         name: l10n.emailsApp,
@@ -131,9 +186,34 @@ class ComponentsLocalDatasource {
         fileName: 'login_with_background_image_screen',
       ),
       Component(
+        name: l10n.musicPlayerScreen,
+        type: ComponentType.uis,
+        fileName: 'music_player_screen',
+      ),
+      Component(
+        name: l10n.onboardingScreen,
+        type: ComponentType.uis,
+        fileName: 'onboarding_screen',
+      ),
+      Component(
         name: l10n.phoneVerificationScreen,
         type: ComponentType.uis,
         fileName: 'phone_verification_screen',
+      ),
+      Component(
+        name: l10n.productDetailScreen,
+        type: ComponentType.uis,
+        fileName: 'product_detail_screen',
+      ),
+      Component(
+        name: l10n.profileScreen,
+        type: ComponentType.uis,
+        fileName: 'profile_screen',
+      ),
+      Component(
+        name: l10n.settingsScreen,
+        type: ComponentType.uis,
+        fileName: 'settings_screen',
       ),
     ];
   }

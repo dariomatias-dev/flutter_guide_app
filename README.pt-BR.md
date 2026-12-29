@@ -98,8 +98,8 @@ Os widgets são Material e Cupertino, as funções são funções essenciais do 
 | Widgets        | 166        |
 | Pacotes        | 57         |
 | Funções        | 15         |
-| Elementos      | 9          |
-| Exemplos de UI | 5          |
+| Elementos      | 18         |
+| Exemplos de UI | 12         |
 | **Total**      | **252**    |
 
 ## Tecnologias
@@ -155,7 +155,7 @@ Os scripts de apoio ficam em `scripts/`, na ordem de uso: primeiro desenvolvimen
 
 ## Testes
 
-Os testes unitários e de widget ficam em `test/`, espelhando `lib/src/`, e usam `mocktail` com overrides de `ProviderContainer`. O `packages/app_ui` se testa sozinho, e o `integration_test/` percorre o app em um dispositivo: um ponto de entrada roda os cenários (abertura, componente, busca, favoritos, ajustes e deep links) e outro captura as telas. Os dois usam o `AppDriver` de `integration_test/support/`.
+Os testes unitários e de widget ficam em `test/`, espelhando `lib/src/`, e usam `mocktail` com overrides de `ProviderContainer`. O `packages/app_ui` se testa sozinho, e o `integration_test/` percorre o app em um dispositivo: um ponto de entrada roda os cenários (abertura, componente, busca, elementos e UIs, favoritos, ajustes e deep links) e outro captura as telas. Os dois usam o `AppDriver` de `integration_test/support/`.
 
 ```sh
 fvm flutter test                                                       # o app

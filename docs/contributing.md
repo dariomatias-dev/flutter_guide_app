@@ -108,8 +108,8 @@ comment with the per-flag delta and inline annotations on uncovered new
 lines. `codecov.yml` holds the targets and repeats the script's exclusions:
 generated sources, `lib/l10n/`, and the catalog samples under
 `lib/src/features/catalog/data/samples/`. Those samples are teaching code
-the app renders to the user, and their 7733 lines drag the reported figure
-from 95% to 26% while saying nothing about the app itself.
+the app renders to the user, and their 8714 lines drag the reported figure
+from 99% to 69% while saying nothing about the app itself.
 
 Uploads authenticate with a `CODECOV_TOKEN` repository secret. A pull request
 from a fork cannot read it, so the step is set to `fail_ci_if_error: false`: a

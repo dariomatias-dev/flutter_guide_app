@@ -724,6 +724,96 @@ abstract class AppLocalizations {
   /// **'Increase font size'**
   String get increaseFontSize;
 
+  /// Name of the 'Empty State' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty State'**
+  String get emptyState;
+
+  /// Name of the 'Error State' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Error State'**
+  String get errorState;
+
+  /// Name of the 'keleton Loader' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Skeleton Loader'**
+  String get skeletonLoader;
+
+  /// Name of the 'tar Rating' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Rating'**
+  String get starRating;
+
+  /// Name of the 'Quantity Stepper' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity Stepper'**
+  String get quantityStepper;
+
+  /// Name of the 'earch Suggestions' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Suggestions'**
+  String get searchSuggestions;
+
+  /// Name of the 'Filter Bottom Sheet' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Bottom Sheet'**
+  String get filterBottomSheet;
+
+  /// Name of the 'Bar Chart' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar Chart'**
+  String get barChart;
+
+  /// Name of the 'Onboarding' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarding'**
+  String get onboardingScreen;
+
+  /// Name of the 'Profile' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileScreen;
+
+  /// Name of the 'Dashboard' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboardScreen;
+
+  /// Name of the 'Cart' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get cartScreen;
+
+  /// Name of the 'Product Detail' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Detail'**
+  String get productDetailScreen;
+
+  /// Name of the 'Music Player' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Music Player'**
+  String get musicPlayerScreen;
+
+  /// Name of the 'Settings' entry in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsScreen;
+
   /// Short line that describes an entry in the elements or UIs catalog.
   ///
   /// In en, this message translates to:
@@ -781,6 +871,60 @@ abstract class AppLocalizations {
   /// Short line that describes an entry in the elements or UIs catalog.
   ///
   /// In en, this message translates to:
+  /// **'Options that expand below a field'**
+  String get customDropdownDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'What to show when a list has no items'**
+  String get emptyStateDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure message with a way to retry'**
+  String get errorStateDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulsing shapes in place of the content'**
+  String get skeletonLoaderDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a score by tapping or dragging'**
+  String get starRatingDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus and minus buttons with limits'**
+  String get quantityStepperDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches listed while typing'**
+  String get searchSuggestionsDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Options applied from a bottom panel'**
+  String get filterBottomSheetDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated bars drawn without a package'**
+  String get barChartDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
   /// **'Conversation with a message field'**
   String get chatScreenDescription;
 
@@ -807,6 +951,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Code sent by text message'**
   String get phoneVerificationScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipeable pages for new users'**
+  String get onboardingScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, numbers and a grid of posts'**
+  String get profileScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals, a chart and recent activity'**
+  String get dashboardScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Items, quantities and the total'**
+  String get cartScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, sizes and an add button'**
+  String get productDetailScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover, progress and controls'**
+  String get musicPlayerScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouped switches and options'**
+  String get settingsScreenDescription;
 
   /// Group of the elements catalog.
   ///

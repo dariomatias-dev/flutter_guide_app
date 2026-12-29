@@ -3,6 +3,7 @@ import 'package:integration_test/integration_test.dart';
 import 'scenarios/component_scenarios.dart';
 import 'scenarios/deep_link_scenarios.dart';
 import 'scenarios/favorites_scenarios.dart';
+import 'scenarios/interface_scenarios.dart';
 import 'scenarios/search_scenarios.dart';
 import 'scenarios/settings_scenarios.dart';
 import 'scenarios/startup_scenarios.dart';
@@ -20,6 +21,7 @@ void main() {
   startupScenarios();
   componentScenarios();
   searchScenarios();
+  interfaceScenarios();
   favoritesScenarios();
   settingsScenarios();
   deepLinkScenarios();

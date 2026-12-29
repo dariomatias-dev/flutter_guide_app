@@ -231,14 +231,14 @@ matches its source.
 ## The catalog samples
 
 [`features/catalog/data/samples/`](../lib/src/features/catalog/data/samples)
-holds 262 files, and they are the product: the code the app shows the user as
+holds 277 files, and they are the product: the code the app shows the user as
 teaching material. They are data, not app code, and follow different rules on
 purpose.
 
 - **Literals stay inline.** A sample that reads a spacing token teaches a token
   the reader cannot see the value of.
-- **They are excluded from the coverage gate.** Their 7733 coverable lines drag
-  the reported figure from 95% to 26% while saying nothing about the app. The
+- **They are excluded from the coverage gate.** Their 8714 coverable lines drag
+  the reported figure from 99% to 69% while saying nothing about the app. The
   exclusion lives in [`check_coverage.sh`](../scripts/check_coverage.sh) and is
   repeated in `codecov.yml`.
 - **Registration, not wiring.** A sample is a `ComponentModel` in
