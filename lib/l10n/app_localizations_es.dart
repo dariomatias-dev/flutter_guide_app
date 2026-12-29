@@ -121,20 +121,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get system => 'Sistema';
 
   @override
-  String get loginScreen => 'Pantalla de Inicio de Sesión';
+  String get loginScreen => 'Acceso';
 
   @override
-  String get phoneVerificationScreen => 'Pantalla de Verificación Telefónica';
+  String get phoneVerificationScreen => 'Código SMS';
 
   @override
-  String get loginScreenWithBackgroundImage =>
-      'Pantalla de Inicio de Sesión con Imagen de Fondo';
+  String get loginScreenWithBackgroundImage => 'Acceso con Foto';
 
   @override
   String get emailsApp => 'App de Correos';
 
   @override
-  String get chatScreen => 'Pantalla de Chat';
+  String get chatScreen => 'Chat';
 
   @override
   String get customPopupMenu => 'Menú Emergente Personalizado';
@@ -327,4 +326,97 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get increaseFontSize => 'Aumentar tamaño de fuente';
+
+  @override
+  String get customPopupMenuDescription => 'Menú anclado al botón que lo abre';
+
+  @override
+  String get gapsDescription => 'Espacios fijos entre widgets';
+
+  @override
+  String get imageLoaderDescription => 'Marcador mientras carga una imagen';
+
+  @override
+  String get infiniteGridViewDescription =>
+      'Cuadrícula que carga más al desplazarse';
+
+  @override
+  String get loadingButtonDescription => 'Botón que muestra su propio progreso';
+
+  @override
+  String get loadingDialogDescription => 'Progreso que bloquea la pantalla';
+
+  @override
+  String get loadingScreenDescription =>
+      'Pantalla completa mientras llegan los datos';
+
+  @override
+  String get paginationDescription => 'Páginas numeradas para una lista larga';
+
+  @override
+  String get passwordFieldDescription => 'Campo que oculta o muestra el texto';
+
+  @override
+  String get chatScreenDescription => 'Conversación con campo de mensaje';
+
+  @override
+  String get emailsAppDescription => 'Bandeja, mensaje y redacción';
+
+  @override
+  String get loginScreenDescription => 'Formulario con acceso social';
+
+  @override
+  String get loginScreenWithBackgroundImageDescription =>
+      'Formulario sobre una foto';
+
+  @override
+  String get phoneVerificationScreenDescription => 'Código enviado por SMS';
+
+  @override
+  String get groupLoading => 'Carga';
+
+  @override
+  String get groupInputs => 'Entrada de datos';
+
+  @override
+  String get groupLists => 'Listas y datos';
+
+  @override
+  String get groupFeedback => 'Avisos';
+
+  @override
+  String get groupLayout => 'Diseño y menús';
+
+  @override
+  String get element => 'Elemento';
+
+  @override
+  String get ui => 'UI';
+
+  @override
+  String get noResults => 'No se encontraron resultados.';
+
+  @override
+  String get savedElement => 'Elemento Guardado';
+
+  @override
+  String get elementRemoved => 'Elemento Eliminado';
+
+  @override
+  String get savedElements => 'Elementos Guardados';
+
+  @override
+  String get noElementSaved => 'Todavía no se ha guardado ningún elemento.';
+
+  @override
+  String get savedUi => 'UI Guardada';
+
+  @override
+  String get uiRemoved => 'UI Eliminada';
+
+  @override
+  String get savedUis => 'UIs Guardadas';
+
+  @override
+  String get noUiSaved => 'Todavía no se ha guardado ninguna UI.';
 }

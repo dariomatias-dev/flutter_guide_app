@@ -56,12 +56,14 @@ void main() {
       expect(find.text(l10n.favorites), findsWidgets);
     });
 
-    testWidgets('lists the three saved component categories', (tester) async {
+    testWidgets('lists every category that can be saved', (tester) async {
       final l10n = await openDialog(tester);
 
       expect(inDialog(l10n.widgets), findsOneWidget);
       expect(inDialog(l10n.functions), findsOneWidget);
       expect(inDialog(l10n.packages), findsOneWidget);
+      expect(inDialog(l10n.elements), findsOneWidget);
+      expect(inDialog(l10n.uis), findsOneWidget);
     });
 
     testWidgets('closes without navigating when Ok is tapped', (tester) async {
@@ -79,6 +81,8 @@ void main() {
       'widgets': ComponentType.widget,
       'functions': ComponentType.function,
       'packages': ComponentType.package,
+      'elements': ComponentType.elements,
+      'UIs': ComponentType.uis,
     }.entries) {
       testWidgets('opens the saved ${entry.key} screen', (tester) async {
         final l10n = await openDialog(tester);
@@ -86,6 +90,8 @@ void main() {
         final label = switch (entry.value) {
           ComponentType.widget => l10n.widgets,
           ComponentType.function => l10n.functions,
+          ComponentType.elements => l10n.elements,
+          ComponentType.uis => l10n.uis,
           _ => l10n.packages,
         };
 

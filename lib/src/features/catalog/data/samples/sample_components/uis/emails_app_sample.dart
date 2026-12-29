@@ -131,25 +131,7 @@ class EmailsAppSample extends StatelessWidget {
   const EmailsAppSample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push<void>(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) {
-                  return const EmailsScreen();
-                },
-              ),
-            );
-          },
-          child: const Text('Access Screen'),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const EmailsScreen();
 }
 
 /// Sample demonstrating `EmailsNotifier`.

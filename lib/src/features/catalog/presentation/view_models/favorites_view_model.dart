@@ -7,6 +7,8 @@ const _trackedTypes = <ComponentType>[
   ComponentType.widget,
   ComponentType.function,
   ComponentType.package,
+  ComponentType.elements,
+  ComponentType.uis,
 ];
 
 /// Tracks which components the user has favorited, per type.

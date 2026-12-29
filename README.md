@@ -71,10 +71,10 @@ The app is published on [Google Play](https://play.google.com/store/apps/details
   <br>
   <img src="screenshots/en/05_package_preview.png" width="180" alt="Package preview">
   <img src="screenshots/en/06_code_themes.png" width="180" alt="Code themes">
-  <img src="screenshots/en/07_ui_preview.png" width="180" alt="Ready-made UI">
+  <img src="screenshots/en/07_ui_gallery.png" width="180" alt="UI gallery">
   <img src="screenshots/en/08_dark_theme.png" width="180" alt="Dark theme">
   <br>
-  <sub>The home screen, the component list, the search and the source code of a component; a package preview, the code themes, a ready-made UI and the dark theme.</sub>
+  <sub>The home screen, the component list, the search and the source code of a component; a package preview, the code themes, the UI gallery and the dark theme.</sub>
 </div>
 
 ## Features
@@ -83,7 +83,7 @@ The app is published on [Google Play](https://play.google.com/store/apps/details
 - **Elements and UI samples**: complete sample screens (login, chat, email client and others) and reusable interface elements to study or copy.
 - **Deep linking**: open a specific component or sample from a shared link.
 - **Code theme selector**: choose the syntax highlighting theme of the code samples, with light and dark variants.
-- **Favorites**: save any widget, function or package for later.
+- **Favorites**: save any widget, function, package, element or UI for later.
 - **Search**: filter each catalog by name as you type.
 - **Languages**: English, Portuguese (Brazil) and Spanish.
 - **Light and dark theme**, with the choice persisted.

@@ -67,9 +67,7 @@ void main() {
 
       await driver.launch(language: language);
       await driver.tap(find.widgetWithText(BorderListTileItemWidget, 'UIs'));
-      await driver.tap(find.text(l10n.emailsApp));
-      await driver.tap(find.text('Access Screen'));
-      await shoot('07_ui_preview');
+      await shoot('07_ui_gallery');
 
       await driver.launch(language: language, theme: ThemeMode.dark);
       await shoot('08_dark_theme');

@@ -16,25 +16,7 @@ class LoginScreenSample extends StatelessWidget {
   const LoginScreenSample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push<void>(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) {
-                  return const LoginScreen();
-                },
-              ),
-            );
-          },
-          child: const Text('Open Screen'),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const LoginScreen();
 }
 
 /// Sample demonstrating `LoginScreen`.
@@ -236,7 +218,7 @@ class _FormWidgetState extends State<FormWidget> {
           const SizedBox(height: 20),
           ButtonWidget(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.maybePop(context);
             },
             text: 'Back',
             textColor: Colors.black,

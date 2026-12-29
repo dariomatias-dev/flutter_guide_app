@@ -5,6 +5,7 @@ import 'package:flutter_guide/src/features/catalog/data/providers/components_rep
 import 'package:flutter_guide/src/features/catalog/data/providers/favorites_repository_provider.dart';
 import 'package:flutter_guide/src/features/catalog/domain/entities/component.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/components/components_screen.dart';
+import 'package:flutter_guide/src/features/catalog/presentation/screens/interface_catalog/widgets/interface_catalog_list_widget.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/saved_components/saved_components_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,6 +89,41 @@ void main() {
 
         expect(find.text(title), findsOneWidget);
         expect(find.text(message), findsOneWidget);
+      });
+    }
+
+    for (final (type, saved, other) in <(ComponentType, String, String)>[
+      (ComponentType.elements, 'gaps', 'pagination'),
+      (ComponentType.uis, 'chat_screen', 'login_screen'),
+    ]) {
+      testWidgets('lists the saved ${type.name} by file name', (tester) async {
+        when(
+          () => favoritesRepository.getSavedComponentNames(type),
+        ).thenReturn([saved]);
+
+        await tester.pumpApp(await scope(type));
+
+        final list = tester.widget<InterfaceCatalogListWidget>(
+          find.byType(InterfaceCatalogListWidget),
+        );
+
+        expect(list.items.map((item) => item.fileName), [saved]);
+        expect(list.items.map((item) => item.fileName), isNot(contains(other)));
+      });
+
+      testWidgets('says when there are no saved ${type.name}', (tester) async {
+        await tester.pumpApp(await scope(type));
+
+        final l10n = AppLocalizations.of(
+          tester.element(find.byType(SavedComponentsScreen)),
+        );
+
+        expect(
+          find.text(
+            type == ComponentType.uis ? l10n.noUiSaved : l10n.noElementSaved,
+          ),
+          findsOneWidget,
+        );
       });
     }
 

@@ -73,15 +73,13 @@ void main() {
         );
       });
 
-      test('widget, material, cupertino, elements and uis share one key', () {
+      test('widget, material and cupertino share one key', () {
         datasource.toggle(type: ComponentType.widget, name: 'Container');
 
         for (final type in [
           ComponentType.widget,
           ComponentType.material,
           ComponentType.cupertino,
-          ComponentType.elements,
-          ComponentType.uis,
         ]) {
           expect(
             datasource.contains(type: type, name: 'Container'),
@@ -89,6 +87,19 @@ void main() {
             reason: '$type should read the shared widget key',
           );
         }
+      });
+
+      test('elements and uis each have a key of their own', () {
+        datasource.toggle(type: ComponentType.elements, name: 'gaps');
+
+        expect(datasource.getSavedNames(ComponentType.elements), ['gaps']);
+        expect(datasource.getSavedNames(ComponentType.uis), isEmpty);
+        expect(datasource.getSavedNames(ComponentType.widget), isEmpty);
+
+        datasource.toggle(type: ComponentType.uis, name: 'chat_screen');
+
+        expect(datasource.getSavedNames(ComponentType.uis), ['chat_screen']);
+        expect(datasource.getSavedNames(ComponentType.elements), ['gaps']);
       });
     });
   });

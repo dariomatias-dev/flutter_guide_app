@@ -30,9 +30,11 @@ class SaveButtonWidget extends ConsumerWidget {
       case ComponentType.widget:
       case ComponentType.material:
       case ComponentType.cupertino:
-      case ComponentType.elements:
-      case ComponentType.uis:
         return l10n.savedWidget;
+      case ComponentType.elements:
+        return l10n.savedElement;
+      case ComponentType.uis:
+        return l10n.savedUi;
     }
   }
 
@@ -45,9 +47,11 @@ class SaveButtonWidget extends ConsumerWidget {
       case ComponentType.widget:
       case ComponentType.material:
       case ComponentType.cupertino:
-      case ComponentType.elements:
-      case ComponentType.uis:
         return l10n.widgetRemoved;
+      case ComponentType.elements:
+        return l10n.elementRemoved;
+      case ComponentType.uis:
+        return l10n.uiRemoved;
     }
   }
 

@@ -12,6 +12,17 @@ void main() {
       expect(find.text('Row'), findsOneWidget);
     });
 
+    testWidgets('renders the subtitle below the title', (tester) async {
+      await tester.pumpWidget(
+        wrap(const ListTileItemWidget(title: 'Row', subtitle: 'Side by side')),
+      );
+
+      expect(
+        tester.getTopLeft(find.text('Side by side')).dy,
+        greaterThan(tester.getTopLeft(find.text('Row')).dy),
+      );
+    });
+
     testWidgets('renders the leading icon when provided', (tester) async {
       await tester.pumpWidget(
         wrap(const ListTileItemWidget(title: 'Row', icon: Icons.home)),

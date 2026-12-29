@@ -71,10 +71,10 @@ O app está publicado no [Google Play](https://play.google.com/store/apps/detail
   <br>
   <img src="screenshots/pt/05_package_preview.png" width="180" alt="Prévia de um pacote">
   <img src="screenshots/pt/06_code_themes.png" width="180" alt="Temas de código">
-  <img src="screenshots/pt/07_ui_preview.png" width="180" alt="UI pronta">
+  <img src="screenshots/pt/07_ui_gallery.png" width="180" alt="Galeria de UIs">
   <img src="screenshots/pt/08_dark_theme.png" width="180" alt="Tema escuro">
   <br>
-  <sub>A tela inicial, a lista de componentes, a busca e o código-fonte de um componente; a prévia de um pacote, os temas de código, uma UI pronta e o tema escuro.</sub>
+  <sub>A tela inicial, a lista de componentes, a busca e o código-fonte de um componente; a prévia de um pacote, os temas de código, a galeria de UIs e o tema escuro.</sub>
 </div>
 
 ## Funcionalidades
@@ -83,7 +83,7 @@ O app está publicado no [Google Play](https://play.google.com/store/apps/detail
 - **Elementos e exemplos de UI**: telas de exemplo completas (login, chat, cliente de email e outras) e elementos de interface reutilizáveis para estudar ou copiar.
 - **Deep linking**: abra um componente ou exemplo específico a partir de um link compartilhado.
 - **Seletor de tema de código**: escolha o tema de destaque de sintaxe dos exemplos de código, com variantes claro e escuro.
-- **Favoritos**: salve qualquer widget, função ou pacote para depois.
+- **Favoritos**: salve qualquer widget, função, pacote, elemento ou UI para depois.
 - **Busca**: filtre cada catálogo pelo nome enquanto digita.
 - **Idiomas**: inglês, português (Brasil) e espanhol.
 - **Tema claro e escuro**, com a escolha salva.

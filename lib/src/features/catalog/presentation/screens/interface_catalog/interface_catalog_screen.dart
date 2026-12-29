@@ -1,86 +1,75 @@
-import 'dart:async';
-
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter_guide/l10n/app_localizations.dart';
+import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
 import 'package:flutter_guide/src/core/enums/interface_type_enum.dart';
-import 'package:flutter_guide/src/core/navigation/navigators/catalog_navigator.dart';
-import 'package:flutter_guide/src/features/catalog/data/models/interface_model.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_definitions/elements.dart';
 import 'package:flutter_guide/src/features/catalog/data/samples/sample_definitions/uis.dart';
-import 'package:flutter_guide/src/features/catalog/presentation/screens/component_sample/component_sample_args_resolver.dart';
-import 'package:flutter_guide/src/features/catalog/presentation/widgets/infinity_scroll.dart';
+import 'package:flutter_guide/src/features/catalog/presentation/screens/components/widgets/search_field_widget/search_field_widget.dart';
+import 'package:flutter_guide/src/features/catalog/presentation/screens/interface_catalog/widgets/interface_catalog_list_widget.dart';
 import 'package:flutter_guide/src/shared/widgets/standard_app_bar_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Lists reusable elements or full UI samples for a given interface type.
-class InterfaceCatalogScreen extends StatelessWidget {
+/// Screen listing the element or UI samples for a given type.
+class InterfaceCatalogScreen extends StatefulWidget {
   /// Creates an [InterfaceCatalogScreen].
   const InterfaceCatalogScreen({
     required this.elementType,
     super.key,
   });
 
-  /// Whether to show elements or UIs.
+  /// Whether to list elements or full UIs.
   final InterfaceTypeEnum elementType;
 
   @override
+  State<InterfaceCatalogScreen> createState() => _InterfaceCatalogScreenState();
+}
+
+class _InterfaceCatalogScreenState extends State<InterfaceCatalogScreen> {
+  String _query = '';
+
+  bool _matches(String text) =>
+      text.toLowerCase().contains(_query.trim().toLowerCase());
+
+  @override
   Widget build(BuildContext context) {
-    late final String title;
-    late final String componentType;
-    late final List<InterfaceModel> items;
-    late final IconData icon;
-
     final appLocalizations = AppLocalizations.of(context);
-
-    switch (elementType) {
-      case InterfaceTypeEnum.element:
-        title = appLocalizations.elements;
-        componentType = 'elements';
-        items = getElements(context);
-        icon = Icons.extension_rounded;
-      case InterfaceTypeEnum.ui:
-        title = appLocalizations.uis;
-        componentType = 'uis';
-        items = getUis(context);
-        icon = Icons.web_rounded;
-    }
+    final (title, componentType, entries) = switch (widget.elementType) {
+      InterfaceTypeEnum.element => (
+        appLocalizations.elements,
+        ComponentType.elements,
+        getElements(context),
+      ),
+      InterfaceTypeEnum.ui => (
+        appLocalizations.uis,
+        ComponentType.uis,
+        getUis(context),
+      ),
+    };
+    final items = entries
+        .where((item) => _matches(item.name) || _matches(item.description))
+        .toList();
 
     return Scaffold(
       appBar: StandardAppBarWidget(
         titleName: title,
       ),
-      body: InfinityScroll<InterfaceModel>(
-        padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.md,
-        ),
-        items: items,
-        itemBuilder: (value) {
-          return ListTileItemWidget(
-            onTap: () {
-              unawaited(
-                ComponentSampleRoute(
-                  $extra: ComponentSampleArgsResolver.resolve(
-                    title: value.name,
-                    folder: componentType,
-                    fileName: value.fileName,
-                    componentName: value.fileName,
-                    sample: value.sample,
+      body: Column(
+        children: <Widget>[
+          const SizedBox(height: AppSpacing.sm),
+          SearchFieldWidget(
+            componentType: componentType,
+            onChange: (value) => setState(() => _query = value),
+            searchClear: () => setState(() => _query = ''),
+          ),
+          Expanded(
+            child: items.isEmpty
+                ? Center(child: Text(appLocalizations.noResults))
+                : InterfaceCatalogListWidget(
+                    componentType: componentType,
+                    items: items,
                   ),
-                ).push(context),
-              );
-            },
-            title: value.name,
-            icon: value.icon ?? icon,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-            trailingWidgets: <Widget>[
-              Icon(
-                Icons.keyboard_arrow_right_rounded,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                size: 20,
-              ),
-            ],
-          );
-        },
+          ),
+        ],
       ),
     );
   }

@@ -121,20 +121,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get system => 'System';
 
   @override
-  String get loginScreen => 'Login Screen';
+  String get loginScreen => 'Login';
 
   @override
-  String get phoneVerificationScreen => 'Phone Verification Screen';
+  String get phoneVerificationScreen => 'SMS Code';
 
   @override
-  String get loginScreenWithBackgroundImage =>
-      'Login With Background Image Screen';
+  String get loginScreenWithBackgroundImage => 'Photo Login';
 
   @override
   String get emailsApp => 'Emails App';
 
   @override
-  String get chatScreen => 'Chat Screen';
+  String get chatScreen => 'Chat';
 
   @override
   String get customPopupMenu => 'Custom Popup Menu';
@@ -328,4 +327,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get increaseFontSize => 'Increase font size';
+
+  @override
+  String get customPopupMenuDescription =>
+      'Menu anchored to the button that opens it';
+
+  @override
+  String get gapsDescription => 'Fixed spaces between widgets';
+
+  @override
+  String get imageLoaderDescription => 'Placeholder while an image loads';
+
+  @override
+  String get infiniteGridViewDescription =>
+      'Grid that loads more as it scrolls';
+
+  @override
+  String get loadingButtonDescription => 'Button that shows its own progress';
+
+  @override
+  String get loadingDialogDescription => 'Progress that blocks the screen';
+
+  @override
+  String get loadingScreenDescription => 'Whole screen while data arrives';
+
+  @override
+  String get paginationDescription => 'Numbered pages for a long list';
+
+  @override
+  String get passwordFieldDescription => 'Field that hides or shows the text';
+
+  @override
+  String get chatScreenDescription => 'Conversation with a message field';
+
+  @override
+  String get emailsAppDescription => 'Inbox, message and compose screens';
+
+  @override
+  String get loginScreenDescription => 'Form with social sign-in';
+
+  @override
+  String get loginScreenWithBackgroundImageDescription =>
+      'Form over a full-screen photo';
+
+  @override
+  String get phoneVerificationScreenDescription => 'Code sent by text message';
+
+  @override
+  String get groupLoading => 'Loading';
+
+  @override
+  String get groupInputs => 'Inputs';
+
+  @override
+  String get groupLists => 'Lists and data';
+
+  @override
+  String get groupFeedback => 'Feedback';
+
+  @override
+  String get groupLayout => 'Layout and menus';
+
+  @override
+  String get element => 'Element';
+
+  @override
+  String get ui => 'UI';
+
+  @override
+  String get noResults => 'No results found.';
+
+  @override
+  String get savedElement => 'Saved Element';
+
+  @override
+  String get elementRemoved => 'Removed Element';
+
+  @override
+  String get savedElements => 'Saved Elements';
+
+  @override
+  String get noElementSaved => 'No element has been saved yet.';
+
+  @override
+  String get savedUi => 'Saved UI';
+
+  @override
+  String get uiRemoved => 'Removed UI';
+
+  @override
+  String get savedUis => 'Saved UIs';
+
+  @override
+  String get noUiSaved => 'No UI has been saved yet.';
 }

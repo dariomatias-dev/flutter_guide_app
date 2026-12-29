@@ -19,9 +19,11 @@ class FavoritesLocalDatasource {
       case ComponentType.widget:
       case ComponentType.material:
       case ComponentType.cupertino:
-      case ComponentType.elements:
-      case ComponentType.uis:
         return 'saved_widgets';
+      case ComponentType.elements:
+        return 'saved_elements';
+      case ComponentType.uis:
+        return 'saved_uis';
     }
   }
 

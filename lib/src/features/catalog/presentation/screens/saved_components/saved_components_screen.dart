@@ -1,8 +1,12 @@
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/enums/component_type_enum.dart';
+import 'package:flutter_guide/src/features/catalog/data/models/interface_model.dart';
 import 'package:flutter_guide/src/features/catalog/data/providers/components_repository_provider.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_definitions/elements.dart';
+import 'package:flutter_guide/src/features/catalog/data/samples/sample_definitions/uis.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/providers/favorites_view_model_provider.dart';
 import 'package:flutter_guide/src/features/catalog/presentation/screens/components/components_screen.dart';
+import 'package:flutter_guide/src/features/catalog/presentation/screens/interface_catalog/widgets/interface_catalog_list_widget.dart';
 import 'package:flutter_guide/src/shared/widgets/standard_app_bar_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,10 +38,14 @@ class SavedComponentsScreen extends ConsumerWidget {
       case ComponentType.material:
       case ComponentType.cupertino:
       case ComponentType.package:
-      case ComponentType.elements:
-      case ComponentType.uis:
         titleScreen = appLocalizations.savedPackages;
         missingElementsMessage = appLocalizations.noPackageSaved;
+      case ComponentType.elements:
+        titleScreen = appLocalizations.savedElements;
+        missingElementsMessage = appLocalizations.noElementSaved;
+      case ComponentType.uis:
+        titleScreen = appLocalizations.savedUis;
+        missingElementsMessage = appLocalizations.noUiSaved;
     }
 
     final savedNames = ref.watch(
@@ -46,25 +54,53 @@ class SavedComponentsScreen extends ConsumerWidget {
       ),
     );
 
+    final list = switch (componentType) {
+      ComponentType.elements => _buildInterfaces(
+        getElements(context),
+        savedNames,
+      ),
+      ComponentType.uis => _buildInterfaces(getUis(context), savedNames),
+      _ => _buildComponents(ref, savedNames),
+    };
+
+    return Scaffold(
+      appBar: StandardAppBarWidget(
+        titleName: titleScreen,
+      ),
+      body:
+          list ??
+          Center(
+            child: Text(missingElementsMessage),
+          ),
+    );
+  }
+
+  Widget? _buildInterfaces(List<InterfaceModel> all, Set<String> savedNames) {
+    final items = all
+        .where((item) => savedNames.contains(item.fileName))
+        .toList();
+
+    return items.isEmpty
+        ? null
+        : InterfaceCatalogListWidget(
+            componentType: componentType,
+            items: items,
+          );
+  }
+
+  Widget? _buildComponents(WidgetRef ref, Set<String> savedNames) {
     final components = ref
         .watch(componentsRepositoryProvider)
         .getComponentsByType(componentType)
         .where((component) => savedNames.contains(component.name))
         .toList();
 
-    return Scaffold(
-      appBar: StandardAppBarWidget(
-        titleName: titleScreen,
-      ),
-      body: components.isNotEmpty
-          ? ComponentsScreen(
-              key: ValueKey(componentType),
-              componentType: componentType,
-              components: components,
-            )
-          : Center(
-              child: Text(missingElementsMessage),
-            ),
-    );
+    return components.isEmpty
+        ? null
+        : ComponentsScreen(
+            key: ValueKey(componentType),
+            componentType: componentType,
+            components: components,
+          );
   }
 }

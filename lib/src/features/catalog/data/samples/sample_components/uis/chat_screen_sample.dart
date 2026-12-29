@@ -152,27 +152,7 @@ class ChatScreenSample extends StatelessWidget {
   const ChatScreenSample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push<void>(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) {
-                  return const ChatScreen();
-                },
-              ),
-            );
-          },
-          child: const Text(
-            'Show Chat Screen',
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const ChatScreen();
 }
 
 /// Sample demonstrating `ChatScreen`.
@@ -296,7 +276,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.maybePop(context),
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
         ),
         title: const Text('Chat'),
@@ -366,7 +346,7 @@ class DateSeparator extends StatelessWidget {
           horizontal: 12,
         ),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.secondary,
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
@@ -413,9 +393,7 @@ class MessageWidget extends StatelessWidget {
     final isLight = theme.brightness == Brightness.light;
 
     final sentColor = theme.colorScheme.primary;
-    final receivedColor = isLight
-        ? theme.colorScheme.secondary
-        : theme.colorScheme.surface;
+    final receivedColor = theme.colorScheme.surfaceContainerHighest;
     final sentTextColor = isLight ? Colors.white : Colors.black;
     final receivedTextColor = theme.colorScheme.onSurface;
 
@@ -524,7 +502,7 @@ class MessageInputField extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: 'Type a message',
                     filled: true,
-                    fillColor: theme.colorScheme.secondary,
+                    fillColor: theme.colorScheme.surfaceContainerHighest,
                     contentPadding: const EdgeInsets.symmetric(
                       vertical: 10,
                       horizontal: 16,

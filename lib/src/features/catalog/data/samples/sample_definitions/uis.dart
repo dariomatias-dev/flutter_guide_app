@@ -19,6 +19,7 @@ List<InterfaceModel> getUis(
   return <InterfaceModel>[
     InterfaceModel(
       name: appLocalizations.chatScreen,
+      description: appLocalizations.chatScreenDescription,
       type: ComponentType.uis,
       fileName: 'chat_screen',
       icon: Icons.chat_rounded,
@@ -26,6 +27,7 @@ List<InterfaceModel> getUis(
     ),
     InterfaceModel(
       name: appLocalizations.emailsApp,
+      description: appLocalizations.emailsAppDescription,
       type: ComponentType.uis,
       fileName: 'emails_app',
       icon: Icons.mail_rounded,
@@ -33,6 +35,7 @@ List<InterfaceModel> getUis(
     ),
     InterfaceModel(
       name: appLocalizations.loginScreen,
+      description: appLocalizations.loginScreenDescription,
       type: ComponentType.uis,
       fileName: 'login_screen',
       icon: Icons.login_rounded,
@@ -40,6 +43,7 @@ List<InterfaceModel> getUis(
     ),
     InterfaceModel(
       name: appLocalizations.loginScreenWithBackgroundImage,
+      description: appLocalizations.loginScreenWithBackgroundImageDescription,
       type: ComponentType.uis,
       fileName: 'login_with_background_image_screen',
       icon: Icons.wallpaper_rounded,
@@ -47,6 +51,7 @@ List<InterfaceModel> getUis(
     ),
     InterfaceModel(
       name: appLocalizations.phoneVerificationScreen,
+      description: appLocalizations.phoneVerificationScreenDescription,
       type: ComponentType.uis,
       fileName: 'phone_verification_screen',
       icon: Icons.sms_rounded,

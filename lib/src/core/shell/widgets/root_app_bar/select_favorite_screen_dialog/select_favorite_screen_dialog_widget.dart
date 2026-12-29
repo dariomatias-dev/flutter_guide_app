@@ -26,45 +26,38 @@ class SelectFavoriteScreenDialogWidget extends StatelessWidget {
         ),
       ],
       children: <Widget>[
-        ListTileItemWidget(
-          onTap: () {
-            Navigator.pop(context);
+        for (final (type, title, icon) in <(ComponentType, String, IconData)>[
+          (
+            ComponentType.widget,
+            appLocalizations.widgets,
+            Icons.widgets_rounded,
+          ),
+          (
+            ComponentType.function,
+            appLocalizations.functions,
+            Icons.functions_rounded,
+          ),
+          (
+            ComponentType.package,
+            appLocalizations.packages,
+            Icons.archive_rounded,
+          ),
+          (
+            ComponentType.elements,
+            appLocalizations.elements,
+            Icons.extension_rounded,
+          ),
+          (ComponentType.uis, appLocalizations.uis, Icons.web_rounded),
+        ])
+          ListTileItemWidget(
+            onTap: () {
+              Navigator.pop(context);
 
-            unawaited(
-              SavedComponentsRoute(
-                type: ComponentType.widget.name,
-              ).push(context),
-            );
-          },
-          title: appLocalizations.widgets,
-          icon: Icons.widgets_rounded,
-        ),
-        ListTileItemWidget(
-          onTap: () {
-            Navigator.pop(context);
-
-            unawaited(
-              SavedComponentsRoute(
-                type: ComponentType.function.name,
-              ).push(context),
-            );
-          },
-          title: appLocalizations.functions,
-          icon: Icons.functions_rounded,
-        ),
-        ListTileItemWidget(
-          onTap: () {
-            Navigator.pop(context);
-
-            unawaited(
-              SavedComponentsRoute(
-                type: ComponentType.package.name,
-              ).push(context),
-            );
-          },
-          title: appLocalizations.packages,
-          icon: Icons.archive_rounded,
-        ),
+              unawaited(SavedComponentsRoute(type: type.name).push(context));
+            },
+            title: title,
+            icon: icon,
+          ),
       ],
     );
   }

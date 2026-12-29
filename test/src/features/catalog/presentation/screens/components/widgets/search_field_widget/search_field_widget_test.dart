@@ -100,8 +100,6 @@ void main() {
       ComponentType.material,
       ComponentType.cupertino,
       ComponentType.package,
-      ComponentType.elements,
-      ComponentType.uis,
     ]) {
       testWidgets('falls back to the package hint for ${type.name}', (
         tester,
@@ -111,5 +109,16 @@ void main() {
         expect(find.text('${l10n.package}...'), findsOneWidget);
       });
     }
+
+    testWidgets('names elements and UIs', (tester) async {
+      var l10n = await pumpField(
+        tester,
+        componentType: ComponentType.elements,
+      );
+      expect(find.text('${l10n.element}...'), findsOneWidget);
+
+      l10n = await pumpField(tester, componentType: ComponentType.uis);
+      expect(find.text('${l10n.ui}...'), findsOneWidget);
+    });
   });
 }

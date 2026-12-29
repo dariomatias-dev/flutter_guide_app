@@ -57,9 +57,11 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
       case ComponentType.material:
       case ComponentType.cupertino:
       case ComponentType.package:
-      case ComponentType.elements:
-      case ComponentType.uis:
         hintText = appLocalizations.package;
+      case ComponentType.elements:
+        hintText = appLocalizations.element;
+      case ComponentType.uis:
+        hintText = appLocalizations.ui;
     }
 
     return Container(

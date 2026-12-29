@@ -325,19 +325,19 @@ abstract class AppLocalizations {
   /// Name of the login screen sample.
   ///
   /// In en, this message translates to:
-  /// **'Login Screen'**
+  /// **'Login'**
   String get loginScreen;
 
   /// Name of the phone verification screen sample.
   ///
   /// In en, this message translates to:
-  /// **'Phone Verification Screen'**
+  /// **'SMS Code'**
   String get phoneVerificationScreen;
 
   /// Name of the login screen sample that uses a background image.
   ///
   /// In en, this message translates to:
-  /// **'Login With Background Image Screen'**
+  /// **'Photo Login'**
   String get loginScreenWithBackgroundImage;
 
   /// Name of the email client interface sample.
@@ -349,7 +349,7 @@ abstract class AppLocalizations {
   /// Name of the chat screen sample.
   ///
   /// In en, this message translates to:
-  /// **'Chat Screen'**
+  /// **'Chat'**
   String get chatScreen;
 
   /// Name of the custom popup menu sample.
@@ -723,6 +723,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase font size'**
   String get increaseFontSize;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu anchored to the button that opens it'**
+  String get customPopupMenuDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed spaces between widgets'**
+  String get gapsDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder while an image loads'**
+  String get imageLoaderDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid that loads more as it scrolls'**
+  String get infiniteGridViewDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Button that shows its own progress'**
+  String get loadingButtonDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress that blocks the screen'**
+  String get loadingDialogDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole screen while data arrives'**
+  String get loadingScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered pages for a long list'**
+  String get paginationDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Field that hides or shows the text'**
+  String get passwordFieldDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation with a message field'**
+  String get chatScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox, message and compose screens'**
+  String get emailsAppDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Form with social sign-in'**
+  String get loginScreenDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Form over a full-screen photo'**
+  String get loginScreenWithBackgroundImageDescription;
+
+  /// Short line that describes an entry in the elements or UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent by text message'**
+  String get phoneVerificationScreenDescription;
+
+  /// Group of the elements catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get groupLoading;
+
+  /// Group of the elements catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Inputs'**
+  String get groupInputs;
+
+  /// Group of the elements catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists and data'**
+  String get groupLists;
+
+  /// Group of the elements catalog, for empty and error states.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get groupFeedback;
+
+  /// Group of the elements catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout and menus'**
+  String get groupLayout;
+
+  /// Hint of the search field in the elements catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Element'**
+  String get element;
+
+  /// Hint of the search field in the UIs catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'UI'**
+  String get ui;
+
+  /// Shown when a search in the catalog matches nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found.'**
+  String get noResults;
+
+  /// Snack bar shown after saving an element.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Element'**
+  String get savedElement;
+
+  /// Snack bar shown after removing an element from the favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed Element'**
+  String get elementRemoved;
+
+  /// Title of the favorite elements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Elements'**
+  String get savedElements;
+
+  /// Shown when there are no favorite elements.
+  ///
+  /// In en, this message translates to:
+  /// **'No element has been saved yet.'**
+  String get noElementSaved;
+
+  /// Snack bar shown after saving a UI.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved UI'**
+  String get savedUi;
+
+  /// Snack bar shown after removing a UI from the favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed UI'**
+  String get uiRemoved;
+
+  /// Title of the favorite UIs screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved UIs'**
+  String get savedUis;
+
+  /// Shown when there are no favorite UIs.
+  ///
+  /// In en, this message translates to:
+  /// **'No UI has been saved yet.'**
+  String get noUiSaved;
 }
 
 class _AppLocalizationsDelegate

@@ -148,15 +148,15 @@
   "@system": {
     "description": "Theme option that follows the device setting."
   },
-  "loginScreen": "Login Screen",
+  "loginScreen": "Login",
   "@loginScreen": {
     "description": "Name of the login screen sample."
   },
-  "phoneVerificationScreen": "Phone Verification Screen",
+  "phoneVerificationScreen": "SMS Code",
   "@phoneVerificationScreen": {
     "description": "Name of the phone verification screen sample."
   },
-  "loginScreenWithBackgroundImage": "Login With Background Image Screen",
+  "loginScreenWithBackgroundImage": "Photo Login",
   "@loginScreenWithBackgroundImage": {
     "description": "Name of the login screen sample that uses a background image."
   },
@@ -164,7 +164,7 @@
   "@emailsApp": {
     "description": "Name of the email client interface sample."
   },
-  "chatScreen": "Chat Screen",
+  "chatScreen": "Chat",
   "@chatScreen": {
     "description": "Name of the chat screen sample."
   },
@@ -425,5 +425,125 @@
   "increaseFontSize": "Increase font size",
   "@increaseFontSize": {
     "description": "Tooltip of the action that enlarges the source code text."
+  },
+  "customPopupMenuDescription": "Menu anchored to the button that opens it",
+  "@customPopupMenuDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "gapsDescription": "Fixed spaces between widgets",
+  "@gapsDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "imageLoaderDescription": "Placeholder while an image loads",
+  "@imageLoaderDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "infiniteGridViewDescription": "Grid that loads more as it scrolls",
+  "@infiniteGridViewDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "loadingButtonDescription": "Button that shows its own progress",
+  "@loadingButtonDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "loadingDialogDescription": "Progress that blocks the screen",
+  "@loadingDialogDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "loadingScreenDescription": "Whole screen while data arrives",
+  "@loadingScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "paginationDescription": "Numbered pages for a long list",
+  "@paginationDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "passwordFieldDescription": "Field that hides or shows the text",
+  "@passwordFieldDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "chatScreenDescription": "Conversation with a message field",
+  "@chatScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "emailsAppDescription": "Inbox, message and compose screens",
+  "@emailsAppDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "loginScreenDescription": "Form with social sign-in",
+  "@loginScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "loginScreenWithBackgroundImageDescription": "Form over a full-screen photo",
+  "@loginScreenWithBackgroundImageDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "phoneVerificationScreenDescription": "Code sent by text message",
+  "@phoneVerificationScreenDescription": {
+    "description": "Short line that describes an entry in the elements or UIs catalog."
+  },
+  "groupLoading": "Loading",
+  "@groupLoading": {
+    "description": "Group of the elements catalog."
+  },
+  "groupInputs": "Inputs",
+  "@groupInputs": {
+    "description": "Group of the elements catalog."
+  },
+  "groupLists": "Lists and data",
+  "@groupLists": {
+    "description": "Group of the elements catalog."
+  },
+  "groupFeedback": "Feedback",
+  "@groupFeedback": {
+    "description": "Group of the elements catalog, for empty and error states."
+  },
+  "groupLayout": "Layout and menus",
+  "@groupLayout": {
+    "description": "Group of the elements catalog."
+  },
+  "element": "Element",
+  "@element": {
+    "description": "Hint of the search field in the elements catalog."
+  },
+  "ui": "UI",
+  "@ui": {
+    "description": "Hint of the search field in the UIs catalog."
+  },
+  "noResults": "No results found.",
+  "@noResults": {
+    "description": "Shown when a search in the catalog matches nothing."
+  },
+  "savedElement": "Saved Element",
+  "@savedElement": {
+    "description": "Snack bar shown after saving an element."
+  },
+  "elementRemoved": "Removed Element",
+  "@elementRemoved": {
+    "description": "Snack bar shown after removing an element from the favorites."
+  },
+  "savedElements": "Saved Elements",
+  "@savedElements": {
+    "description": "Title of the favorite elements screen."
+  },
+  "noElementSaved": "No element has been saved yet.",
+  "@noElementSaved": {
+    "description": "Shown when there are no favorite elements."
+  },
+  "savedUi": "Saved UI",
+  "@savedUi": {
+    "description": "Snack bar shown after saving a UI."
+  },
+  "uiRemoved": "Removed UI",
+  "@uiRemoved": {
+    "description": "Snack bar shown after removing a UI from the favorites."
+  },
+  "savedUis": "Saved UIs",
+  "@savedUis": {
+    "description": "Title of the favorite UIs screen."
+  },
+  "noUiSaved": "No UI has been saved yet.",
+  "@noUiSaved": {
+    "description": "Shown when there are no favorite UIs."
   }
 }

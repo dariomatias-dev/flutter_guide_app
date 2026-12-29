@@ -224,14 +224,45 @@ void main() {
       expect(find.text(l10n.packageRemoved), findsOneWidget);
     });
 
-    // material, cupertino, elements and uis are all catalog entries the
-    // widget list happens to hold, not their own message: the switch falls
-    // through every one of them to the same widget wording.
+    testWidgets('confirms a saved and a removed element', (tester) async {
+      final l10n = await toggle(
+        tester,
+        type: ComponentType.elements,
+        name: 'gaps',
+        saved: true,
+      );
+      expect(find.text(l10n.savedElement), findsOneWidget);
+
+      await toggle(
+        tester,
+        type: ComponentType.elements,
+        name: 'gaps',
+        saved: false,
+      );
+      expect(find.text(l10n.elementRemoved), findsOneWidget);
+    });
+
+    testWidgets('confirms a saved and a removed UI', (tester) async {
+      final l10n = await toggle(
+        tester,
+        type: ComponentType.uis,
+        name: 'chat_screen',
+        saved: true,
+      );
+      expect(find.text(l10n.savedUi), findsOneWidget);
+
+      await toggle(
+        tester,
+        type: ComponentType.uis,
+        name: 'chat_screen',
+        saved: false,
+      );
+      expect(find.text(l10n.uiRemoved), findsOneWidget);
+    });
+
     for (final type in <ComponentType>[
       ComponentType.material,
       ComponentType.cupertino,
-      ComponentType.elements,
-      ComponentType.uis,
     ]) {
       testWidgets('confirms a saved $type as a widget', (tester) async {
         final l10n = await toggle(

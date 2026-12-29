@@ -17,25 +17,7 @@ class LoginWithBackgroundImageScreenSample extends StatelessWidget {
   const LoginWithBackgroundImageScreenSample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push<void>(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) {
-                  return const LoginWitBackgroundScreen();
-                },
-              ),
-            );
-          },
-          child: const Text('Navigate'),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const LoginWitBackgroundScreen();
 }
 
 /// Sample demonstrating `LoginWitBackgroundScreen`.
@@ -120,7 +102,7 @@ class LoginWitBackgroundScreen extends StatelessWidget {
                             width: double.infinity,
                             child: ElevatedButton(
                               onPressed: () {
-                                Navigator.pop(context);
+                                Navigator.maybePop(context);
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.white,

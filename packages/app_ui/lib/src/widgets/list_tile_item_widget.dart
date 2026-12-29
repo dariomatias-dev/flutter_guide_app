@@ -12,6 +12,7 @@ class ListTileItemWidget extends StatelessWidget {
   const ListTileItemWidget({
     required this.title,
     super.key,
+    this.subtitle,
     this.onTap,
     this.icon,
     this.openInBrowser = false,
@@ -25,6 +26,9 @@ class ListTileItemWidget extends StatelessWidget {
 
   /// Text shown in the row.
   final String title;
+
+  /// Optional second line, below the title.
+  final String? subtitle;
 
   /// Optional leading icon.
   final IconData? icon;
@@ -87,16 +91,32 @@ class ListTileItemWidget extends StatelessWidget {
                         const SizedBox(width: AppSpacing.md),
                       ],
                       Flexible(
-                        child: Text(
-                          title,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: colorScheme.onSurface.withAlpha(
-                                  enabled ? 255 : 153,
-                                ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              title,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    color: colorScheme.onSurface.withAlpha(
+                                      enabled ? 255 : 153,
+                                    ),
+                                  ),
+                            ),
+                            if (subtitle != null)
+                              Text(
+                                subtitle!,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
                               ),
+                          ],
                         ),
                       ),
                     ],
