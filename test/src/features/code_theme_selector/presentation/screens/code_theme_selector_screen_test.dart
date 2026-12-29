@@ -1,32 +1,37 @@
 import 'package:flutter_guide/l10n/app_localizations.dart';
 import 'package:flutter_guide/src/core/constants/shared_preferences_keys.dart';
 import 'package:flutter_guide/src/core/di/shared_preferences_provider.dart';
-import 'package:flutter_guide/src/core/enums/theme_type_enum.dart';
 import 'package:flutter_guide/src/features/code_theme_selector/domain/entities/code_theme.dart';
 import 'package:flutter_guide/src/features/code_theme_selector/presentation/screens/code_theme_selector_screen.dart';
-import 'package:flutter_guide/src/features/code_theme_selector/presentation/widgets/theme_card_widget.dart';
-import 'package:flutter_guide/src/features/code_theme_selector/presentation/widgets/theme_list_widget.dart';
+import 'package:flutter_guide/src/features/code_theme_selector/presentation/widgets/theme_preview_widget.dart';
+import 'package:flutter_guide/src/features/code_theme_selector/presentation/widgets/theme_thumbnail_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_syntax_highlighter/flutter_syntax_highlighter.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../helpers/pump_app.dart';
 import '../../../../../helpers/pump_router_app.dart';
 
-/// First entry of each list, so it renders without scrolling.
-final (String, SyntaxColorSchema) _firstLightTheme =
-    CodeTheme.lightThemes.first;
-final (String, SyntaxColorSchema) _firstDarkTheme = CodeTheme.darkThemes.first;
-
 void main() {
   late SharedPreferences prefs;
 
   setUp(() async {
-    prefs = await createMockPrefs();
+    prefs = await createMockPrefs(<String, Object>{
+      SharedPreferencesKeys.themeKey: ThemeMode.light.name,
+    });
   });
 
-  Future<AppLocalizations> pumpScreen(WidgetTester tester) async {
+  Future<AppLocalizations> pumpScreen(
+    WidgetTester tester, {
+    Size size = const Size(400, 800),
+  }) async {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
     await tester.pumpApp(
       ProviderScope(
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
@@ -40,121 +45,109 @@ void main() {
     );
   }
 
-  /// The list built for [type].
-  ///
-  /// `TabBarView` keeps both tabs in the tree, so the lists are told apart
-  /// by their `themeType` rather than by position. The cards themselves are
-  /// built lazily, so assertions target the list's inputs instead of
-  /// whichever cards happen to fit the test surface.
-  ThemeListWidget listOf(WidgetTester tester, ThemeType type) {
-    return tester
-        .widgetList<ThemeListWidget>(find.byType(ThemeListWidget))
-        .firstWhere((list) => list.themeType == type);
-  }
-
-  /// Switches tabs. `TabBarView` only builds the page it is showing, so
-  /// the other list does not exist until it has been opened once.
   Future<void> openTab(WidgetTester tester, String label) async {
     await tester.tap(find.text(label));
     await tester.pumpAndSettle();
   }
 
+  ThemePreviewWidget previewOf(WidgetTester tester) =>
+      tester.widget(find.byType(ThemePreviewWidget));
+
+  /// Thumbnail of the theme called [name] in the strip.
+  Finder thumbnail(String name) =>
+      find.widgetWithText(ThemeThumbnailWidget, name);
+
+  /// Scrolls to the theme called [name] and taps it.
+  Future<void> pick(WidgetTester tester, String name) async {
+    await tester.scrollUntilVisible(
+      thumbnail(name),
+      -80,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.ensureVisible(thumbnail(name));
+    await tester.pumpAndSettle();
+    await tester.tap(thumbnail(name));
+    await tester.pumpAndSettle();
+  }
+
   group('CodeThemeSelectorScreen', () {
-    testWidgets('titles the app bar and shows both tabs', (tester) async {
+    testWidgets('previews the light theme in use', (tester) async {
       final l10n = await pumpScreen(tester);
 
       expect(find.text(l10n.selectCodeTheme), findsOneWidget);
-      expect(find.text(l10n.light), findsOneWidget);
-      expect(find.text(l10n.dark), findsOneWidget);
+      expect(previewOf(tester).themeSchema, SyntaxThemes.vsCodeLight);
+      expect(previewOf(tester).code, sampleCode);
     });
 
-    testWidgets('lists the light themes on the first tab', (tester) async {
+    testWidgets('opens on the dark themes when the app is dark', (
+      tester,
+    ) async {
+      prefs = await createMockPrefs(<String, Object>{
+        SharedPreferencesKeys.themeKey: ThemeMode.dark.name,
+      });
       await pumpScreen(tester);
 
-      expect(listOf(tester, ThemeType.light).themes, CodeTheme.lightThemes);
-      expect(find.text(_firstLightTheme.$1), findsOneWidget);
+      expect(previewOf(tester).themeSchema, SyntaxThemes.vsCodeDark);
     });
 
-    testWidgets('lists the dark themes on the second tab', (tester) async {
+    testWidgets('opens with the theme in use in sight', (tester) async {
       final l10n = await pumpScreen(tester);
-
       await openTab(tester, l10n.dark);
 
-      expect(listOf(tester, ThemeType.dark).themes, CodeTheme.darkThemes);
-      expect(find.text(_firstDarkTheme.$1), findsOneWidget);
-    });
-
-    testWidgets('defaults to the VS Code themes', (tester) async {
-      final l10n = await pumpScreen(tester);
-
+      expect(thumbnail('VS Code Dark').hitTestable(), findsOneWidget);
       expect(
-        listOf(tester, ThemeType.light).selectedSchema,
-        SyntaxThemes.vsCodeLight,
-      );
-
-      await openTab(tester, l10n.dark);
-
-      expect(
-        listOf(tester, ThemeType.dark).selectedSchema,
-        SyntaxThemes.vsCodeDark,
+        tester.getSemantics(thumbnail('VS Code Dark')),
+        isSemantics(
+          label: 'VS Code Dark',
+          isButton: true,
+          isSelected: true,
+          hasTapAction: true,
+        ),
       );
     });
 
-    testWidgets('previews the sample code in each card', (tester) async {
+    testWidgets('scrolls the code', (tester) async {
+      await pumpScreen(tester, size: const Size(400, 500));
+      final code = find.byType(SyntaxHighlighter);
+      final top = tester.getTopLeft(code).dy;
+
+      await tester.drag(
+        find.byType(ThemePreviewWidget),
+        const Offset(0, -100),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.getTopLeft(code).dy, lessThan(top));
+    });
+
+    testWidgets('fits a short screen and a large text scale', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await pumpScreen(tester, size: const Size(800, 360));
+      expect(tester.takeException(), isNull);
+
       await pumpScreen(tester);
-
-      final card = tester
-          .widgetList<ThemeCardWidget>(
-            find.byType(ThemeCardWidget),
-          )
-          .first;
-
-      expect(card.previewCode, sampleCode);
+      expect(tester.takeException(), isNull);
     });
   });
 
   group('CodeThemeSelectorScreen selection', () {
-    testWidgets('persists a picked light theme', (tester) async {
-      await pumpScreen(tester);
-
-      await tester.tap(find.text(_firstLightTheme.$1));
-      await tester.pumpAndSettle();
-
-      expect(
-        prefs.getString(SharedPreferencesKeys.codeLightThemeKey),
-        _firstLightTheme.$1,
-      );
-    });
-
-    testWidgets('moves the selection to the picked light theme', (
+    testWidgets('applies, previews and persists a tapped theme', (
       tester,
     ) async {
       await pumpScreen(tester);
 
-      await tester.tap(find.text(_firstLightTheme.$1));
-      await tester.pumpAndSettle();
+      await pick(tester, 'GitHub Light');
 
       expect(
-        listOf(tester, ThemeType.light).selectedSchema,
-        _firstLightTheme.$2,
+        prefs.getString(SharedPreferencesKeys.codeLightThemeKey),
+        'GitHub Light',
       );
-    });
-
-    testWidgets('persists a picked dark theme', (tester) async {
-      final l10n = await pumpScreen(tester);
-
-      await openTab(tester, l10n.dark);
-      await tester.tap(find.text(_firstDarkTheme.$1));
-      await tester.pumpAndSettle();
-
-      expect(
-        prefs.getString(SharedPreferencesKeys.codeDarkThemeKey),
-        _firstDarkTheme.$1,
-      );
-      expect(
-        listOf(tester, ThemeType.dark).selectedSchema,
-        _firstDarkTheme.$2,
-      );
+      expect(previewOf(tester).themeSchema, SyntaxThemes.githubLight);
     });
 
     testWidgets('leaves the light theme untouched when picking a dark one', (
@@ -163,56 +156,50 @@ void main() {
       final l10n = await pumpScreen(tester);
 
       await openTab(tester, l10n.dark);
-      await tester.tap(find.text(_firstDarkTheme.$1));
-      await tester.pumpAndSettle();
+      await pick(tester, 'Dracula');
 
-      await openTab(tester, l10n.light);
-
+      expect(
+        prefs.getString(SharedPreferencesKeys.codeDarkThemeKey),
+        'Dracula',
+      );
       expect(
         prefs.getString(SharedPreferencesKeys.codeLightThemeKey),
         isNull,
       );
-      expect(
-        listOf(tester, ThemeType.light).selectedSchema,
-        SyntaxThemes.vsCodeLight,
-      );
+
+      await openTab(tester, l10n.light);
+
+      expect(previewOf(tester).themeSchema, SyntaxThemes.vsCodeLight);
     });
 
     testWidgets('restores the themes saved in a previous session', (
       tester,
     ) async {
       prefs = await createMockPrefs(<String, Object>{
+        SharedPreferencesKeys.themeKey: ThemeMode.light.name,
         SharedPreferencesKeys.codeLightThemeKey: 'GitHub Light',
         SharedPreferencesKeys.codeDarkThemeKey: 'Dracula',
       });
-
       final l10n = await pumpScreen(tester);
 
-      expect(
-        listOf(tester, ThemeType.light).selectedSchema,
-        SyntaxThemes.githubLight,
-      );
+      expect(previewOf(tester).themeSchema, SyntaxThemes.githubLight);
 
       await openTab(tester, l10n.dark);
 
-      expect(
-        listOf(tester, ThemeType.dark).selectedSchema,
-        SyntaxThemes.dracula,
-      );
+      expect(previewOf(tester).themeSchema, SyntaxThemes.dracula);
     });
 
     testWidgets('falls back to the last theme for an unknown saved name', (
       tester,
     ) async {
       prefs = await createMockPrefs(<String, Object>{
+        SharedPreferencesKeys.themeKey: ThemeMode.light.name,
         SharedPreferencesKeys.codeLightThemeKey: 'Nord',
       });
-
       await pumpScreen(tester);
 
-      // `Nord` is a dark theme, so it never matches in the light list.
       expect(
-        listOf(tester, ThemeType.light).selectedSchema,
+        previewOf(tester).themeSchema,
         CodeTheme.lightThemes.last.$2,
       );
     });
