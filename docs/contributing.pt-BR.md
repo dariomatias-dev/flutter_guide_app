@@ -23,8 +23,10 @@ fvm flutter pub get
 git config core.hooksPath .githooks
 ```
 
-A última linha ativa o hook `commit-msg`, que cobra a convenção de commits
-descrita abaixo.
+A última linha ativa dois hooks: `commit-msg` cobra a convenção de commits
+descrita abaixo, e `pre-push` roda `./scripts/verify.sh --all` antes de enviar
+qualquer coisa. `git push --no-verify` pula o segundo; a CI continua rodando o
+mesmo gate.
 
 O app lê os ids de anúncio de um arquivo `.env` na raiz do repositório, que não
 é versionado. As chaves só precisam existir para o app compilar e rodar:

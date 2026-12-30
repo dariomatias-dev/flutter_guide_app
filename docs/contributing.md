@@ -21,8 +21,9 @@ fvm flutter pub get
 git config core.hooksPath .githooks
 ```
 
-The last line enables the `commit-msg` hook, which enforces the commit
-convention below.
+The last line enables two hooks: `commit-msg` enforces the commit convention
+below, and `pre-push` runs `./scripts/verify.sh --all` before anything is sent.
+`git push --no-verify` skips the second one; CI still runs the same gate.
 
 The app reads its ad unit ids from a `.env` file at the repository root, which
 is not committed. The keys only have to exist for the app to build and run:
