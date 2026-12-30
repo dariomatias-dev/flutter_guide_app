@@ -518,13 +518,13 @@ class _LineChartTab extends StatelessWidget {
             subtitle: 'Income vs. expenses over the last 6 months',
           ),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 20,
+            runSpacing: 4,
             children: [
               const _LegendItem(color: Colors.green, label: 'Income'),
-              const SizedBox(width: 20),
               const _LegendItem(color: Colors.redAccent, label: 'Expense'),
-              const SizedBox(width: 20),
               _LegendItem(
                 color: theme.colorScheme.primary,
                 label: 'Saved in Jun',

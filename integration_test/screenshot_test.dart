@@ -56,6 +56,7 @@ void main() {
 
       await driver.openPackagesTab();
       await tester.enterText(find.byType(TextField).last, 'fl_chart');
+      FocusManager.instance.primaryFocus?.unfocus();
       await driver.settle();
       await driver.tap(driver.component('fl_chart'));
       await shoot('05_package_preview');

@@ -29,7 +29,7 @@ class FlutterSlidableSample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           vertical: 12,
         ),
