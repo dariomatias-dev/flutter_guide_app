@@ -20,6 +20,25 @@ void main() {
       expect(find.byIcon(Icons.star), findsOneWidget);
     });
 
+    testWidgets('is large enough to tap', (tester) async {
+      await tester.pumpWidget(
+        wrap(
+          Center(
+            child: IconButtonWidget(
+              icon: Icons.star,
+              onTap: () {},
+              tooltip: 'star',
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        tester.getSize(find.byType(IconButtonWidget)),
+        const Size.square(kMinInteractiveDimension),
+      );
+    });
+
     testWidgets('renders a custom child instead of an icon', (tester) async {
       await tester.pumpWidget(
         wrap(

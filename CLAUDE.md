@@ -90,6 +90,7 @@ by reaching into the widget tree.
 | --- | --- |
 | View model, repository, service, helper | Unit test against a mock of its dependency, covering the failure path as well as the success one |
 | Screen or widget | Widget test through `pumpApp`; use `pumpScopedApp` when the widget opens a dialog, popup menu or snack bar, since overlay routes attach above the `Scaffold` |
+| A new screen | An entry in `test/accessibility/screens_a11y_test.dart`, which holds every screen to the tap target, label and contrast guidelines, a 200% text scale and a small phone |
 | Route, deep link | Test through the router helper in `test/helpers/pump_router_app.dart` |
 | A flow across screens, or one that depends on the device | A scenario in `integration_test/scenarios/`, driven by `AppDriver` and called from `app_test.dart` |
 | New ARB key | No test, but every language file gets the key and the template gets a description; `scripts/check_l10n.sh` fails otherwise |

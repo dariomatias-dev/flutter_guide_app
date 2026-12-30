@@ -89,8 +89,8 @@ class _ComponentsScreenState extends ConsumerState<ComponentsScreen> {
         padding: EdgeInsets.only(bottom: floatingBarClearance),
         items: _items,
         itemBuilder: (value) {
-          return SizedBox(
-            height: 52,
+          return ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
             child: CardWidget(
               componentType: widget.componentType,
               icon: value.icon ?? Icons.layers_rounded,

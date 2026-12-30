@@ -37,7 +37,7 @@ class SourceCodeButtonWidget extends StatelessWidget {
         hoverColor: overlay,
         child: Ink(
           width: double.infinity,
-          height: 44,
+          height: kMinInteractiveDimension,
           decoration: BoxDecoration(
             color: colorScheme.primaryContainer,
             borderRadius: borderRadius,

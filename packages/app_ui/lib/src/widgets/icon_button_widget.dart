@@ -36,8 +36,8 @@ class IconButtonWidget extends StatelessWidget {
         onTap: onTap,
         borderRadius: 100,
         child: SizedBox(
-          width: 40,
-          height: 40,
+          width: kMinInteractiveDimension,
+          height: kMinInteractiveDimension,
           child: Center(
             child:
                 child ??
