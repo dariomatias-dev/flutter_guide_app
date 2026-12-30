@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.0](https://github.com/dariomatias-dev/flutter_guide_app/compare/flutter_guide-v1.3.0...flutter_guide-v1.4.0) (2026-12-30)
+
+
+### Features
+
+* **catalog:** add 23 widget and 2 function samples ([6073505](https://github.com/dariomatias-dev/flutter_guide_app/commit/60735058a818292b19d5d02d17d161446a6c7c9d))
+* **catalog:** add seven UIs and nine elements ([c7a9798](https://github.com/dariomatias-dev/flutter_guide_app/commit/c7a9798a1d5aeff55b565d67e3f2453e018f1023))
+* **catalog:** refine the source code controls, menu, and search ([b195563](https://github.com/dariomatias-dev/flutter_guide_app/commit/b195563720aa56b20f67c5d8eb234a6c8e02a3cc))
+* **catalog:** turn UIs into a gallery and group elements ([297bc8d](https://github.com/dariomatias-dev/flutter_guide_app/commit/297bc8d90bfb33028edae8c0835bdb69de5794bd))
+* **core:** install the error boundary and guard startup ([c3764b6](https://github.com/dariomatias-dev/flutter_guide_app/commit/c3764b68a4d6736b6f2cb12409b15387288c6463))
+* **core:** read env configuration through a contract ([ae3e7df](https://github.com/dariomatias-dev/flutter_guide_app/commit/ae3e7df95eb39cf777a466e3577b20d022541934))
+* **design-system:** extract packages/app_ui ([529166a](https://github.com/dariomatias-dev/flutter_guide_app/commit/529166aca039d470a8aa345edbc69c3c9e823545))
+* **home:** turn the entry rows into described tiles ([0761c67](https://github.com/dariomatias-dev/flutter_guide_app/commit/0761c676ff0221b7a7e0af948274eb621e1f4b38))
+* **packages:** add samples for five new packages ([85a6ac6](https://github.com/dariomatias-dev/flutter_guide_app/commit/85a6ac6b5b0fc576b8ad482f5948b927fff84b04))
+* **packages:** add samples for six packages already in use ([a24fdd3](https://github.com/dariomatias-dev/flutter_guide_app/commit/a24fdd3eca833b76a6f6bc3112160903dc9d4bdc))
+* **settings:** group the options into cards ([7e3a0b5](https://github.com/dariomatias-dev/flutter_guide_app/commit/7e3a0b5fdb77dc64fcbb9c9da8fdf14a4e1c014f))
+* **settings:** redesign the code theme selector ([4f129a4](https://github.com/dariomatias-dev/flutter_guide_app/commit/4f129a4133f418b005a99b258646e0aac33284a6))
+* **shell:** replace the floating pill with an edge-to-edge bottom bar ([63e32d0](https://github.com/dariomatias-dev/flutter_guide_app/commit/63e32d0a058c3f4b417daf96fa931c2a84807b1d))
+* **theme:** derive light and dark from one brand color ([182333e](https://github.com/dariomatias-dev/flutter_guide_app/commit/182333e8e55d39026c4da97d04fed8b396dabc63))
+* **theme:** introduce design tokens ([7ae21d2](https://github.com/dariomatias-dev/flutter_guide_app/commit/7ae21d27c860882836cbaa7600b1b525bb6548f8))
+
+
+### Bug Fixes
+
+* **app:** enlarge tap targets and support large text ([7604c08](https://github.com/dariomatias-dev/flutter_guide_app/commit/7604c0867ed491d61579ede329cb4f0219d6f8e1))
+* **catalog:** fit chart and slidable samples on small screens ([f4fb1cc](https://github.com/dariomatias-dev/flutter_guide_app/commit/f4fb1cc34ba9070f7c2ec813285cfdbac1e8432e))
+* **catalog:** stop stray blank rows in the source code view ([39b0290](https://github.com/dariomatias-dev/flutter_guide_app/commit/39b02901be46ce729a7ec17ee9eae14650717831))
+* **ios:** declare the AdMob app ID and deep link scheme ([02e78c6](https://github.com/dariomatias-dev/flutter_guide_app/commit/02e78c697b8da2ed2ee9c913472d5fa7bb242485))
+* **shell:** honor system insets under edge-to-edge ([8db4c8c](https://github.com/dariomatias-dev/flutter_guide_app/commit/8db4c8c2ca0ce89d94157695a97465895381ac52))
+* **shell:** stop narrow-screen overflow in the bottom bar and list rows ([47c4072](https://github.com/dariomatias-dev/flutter_guide_app/commit/47c4072ea79d0b5475f84945d2c3188cced71457))
+
 ## [Unreleased]
 
 ## [1.3.0] - 2026-08-01
